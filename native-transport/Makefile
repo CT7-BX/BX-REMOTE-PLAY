@@ -2,7 +2,7 @@ SDK := $(OO_PS4_TOOLCHAIN)
 CC := clang
 LD := ld.lld
 OUT := build
-CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -std=c11 -Wall -Wextra -DBX_TRANSPORT_PS4 -c -isysroot $(SDK) -isystem $(SDK)/include
+CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -std=gnu11 -Wall -Wextra -DBX_TRANSPORT_PS4 -c -isysroot $(SDK) -isystem $(SDK)/include
 OBJECTS := $(OUT)/main.o $(OUT)/bridge.o $(OUT)/socket_adapter.o $(OUT)/pair_config.o $(OUT)/pair_protocol.o
 LIBS := -lc -lkernel -lSceNet -lSceSsl -lSceHttp
 all: bx-rp-transport.elf
