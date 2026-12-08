@@ -315,4 +315,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if gh release view beta-2026-12-08 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "A beta de 08/12 já existe; manter arquivos e histórico sem sobrescrever."
+            exit 0
+          fi
           gh release create beta-2026-12-08 beta/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "BX-REMOTE-PLAY — Beta experimental 08/12/2026" --notes-file beta/RELEASE-NOTES.md
