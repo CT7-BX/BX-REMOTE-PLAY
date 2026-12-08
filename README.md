@@ -4,6 +4,14 @@ Projeto de **acesso remoto ao PS4**, desenvolvido por **CT7-BX**. Este repositó
 
 🌐 **[Abrir BX-REMOTE-PLAY](https://ct7-bx.github.io/BX-REMOTE-PLAY/)**
 
+## Beta R3 — diagnóstico do instalador e tela preta (08/12/2026)
+
+**[Release R3 experimental](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r3)**
+
+O instalador BRPM00002 **v0.03** agora informa um código específico de instalação, registra a causa em `/data/bx-rp-install-report.txt`, mantém o ELF anterior caso a atualização falhe e solicita saída para o menu PS4 após apresentar a notificação, em vez de permanecer para sempre na tela preta. O serviço **stream v16** e o cliente **v17** continuam experimentais; o cliente passa a distinguir falta de pacotes de vídeo de falta de quadros decodificados.
+
+**R3 não é garantia de funcionamento em hardware.** Se o instalador não fechar normalmente, use o botão PS para retornar ao menu e fechar o aplicativo. Não execute payloads duplicados nem elimine seu registro salvo. Consulte [o procedimento de diagnóstico](native-transport/README.md).
+
 ## Beta R2 — correção de conexão e estabilidade (08/12/2026)
 
 **[Baixar a atualização R2 — PKG v0.02, stream v16, cliente v17](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r2)**
