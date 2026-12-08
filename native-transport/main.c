@@ -73,7 +73,7 @@ int main(void){
     BXPairConfig cfg;HTTP http={.pool=-1,.ssl=-1,.http=-1,.tmpl=-1};BXBridge bridge;int failures=0;time_t last_report=0;BXInstanceGuard guard={.fd=-1};
     if(bx_instance_acquire(&guard,BX_GUARD_PATH)!=1){for(;;)sleep(1);}
     report("payload_entered",0);
-    if(!read_config(&cfg)){report("configuration_required",0);goto done;}
+    if(!read_config(&cfg)){report("configuration_required",0);bx_instance_release(&guard,BX_GUARD_PATH);for(;;)sleep(1);}
     bx_bridge_init(&bridge,&bx_socket_ops,NULL,emit);empty();report("starting",0);
     while(!stopped()){
         size_t n=0,at;unsigned i,packets,new_epoch;int status;
@@ -97,7 +97,6 @@ int main(void){
         {time_t now=time(NULL);if(now-last_report>=2){report("session_active",status);last_report=now;}}
         usleep(1000);
     }
-done:
     bx_bridge_close(&bridge);close_http(&http);memset(&cfg,0,sizeof(cfg));memset(outgoing,0,sizeof(outgoing));memset(incoming,0,sizeof(incoming));if(stopped())report("stopped",0);
     bx_instance_release(&guard,BX_GUARD_PATH);
     /* Avoid the unvalidated OpenOrbis libc exit path. */
