@@ -14,8 +14,10 @@ static int install(void){
     FILE *input=NULL,*out=NULL;unsigned char bytes[4096];size_t n,total=0;int result=0;struct stat st;BXInstanceGuard guard={.fd=-1};
     /* Never replace an actively authorized transport automatically. Stop it
        locally before upgrading; the installer cannot terminate other payloads. */
-    if(bx_instance_acquire(&guard,BX_GUARD_PATH)!=1)return 0;
-    input=fopen("/app0/bx-rp-transport.elf","rb");if(!input)return 0;
+    int guard_result=bx_instance_acquire(&guard,BX_GUARD_PATH);
+    if(guard_result!=1){bx_instance_guard_note(guard_result);return 0;}
+    (void)remove("/data/bx-rp-transport-guard.txt");
+    input=fopen("/app0/bx-rp-transport.elf","rb");if(!input)goto done;
     if(fread(bytes,1,4,input)!=4||memcmp(bytes,"\x7f""ELF",4))goto done;rewind(input);
     if(mkdir("/data/payloads",0755)!=0 && (stat("/data/payloads",&st)!=0||!S_ISDIR(st.st_mode)))goto done;
     out=fopen(TEMP,"wb");if(!out)goto done;
