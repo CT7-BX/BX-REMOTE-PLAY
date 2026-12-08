@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths: ['native-transport/**', 'wasm-client/**', 'native-pair/pair_config.*', 'native-pair/pair_protocol.*', 'ps4-agent/tools/make_icon.py', 'relay/native-stream-server.mjs', 'relay/tests/native-stream-server.test.mjs', '.github/workflows/native-transport.yml']
   workflow_dispatch:
+concurrency:
+  group: native-transport-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -38,6 +41,8 @@ jobs:
           /tmp/account-test
           cc -std=c11 -Wall -Wextra -Werror -pedantic native-transport/stream_state.c native-transport/tests/stream_state_test.c -o /tmp/stream-state-test
           /tmp/stream-state-test
+          cc -std=gnu11 -Wall -Wextra -Werror native-transport/tests/instance_guard_test.c -o /tmp/bx-instance-guard-test
+          /tmp/bx-instance-guard-test
           cc -std=c11 -Wall -Wextra -Werror -pedantic wasm-client/net-queue-test.c -o /tmp/net-queue-test
           /tmp/net-queue-test
           node --test native-transport/relay/*.test.mjs wasm-client/*.test.cjs relay/tests/native-stream-server.test.mjs
@@ -140,13 +145,13 @@ jobs:
           if grep -qE "libSce(Ssl|Http|Pad|UserService)" native-transport/direct-dynamic.txt; then exit 1; fi
           sha256sum native-transport/bx-rp-direct-v11.elf > native-transport/direct.sha256
           mkdir -p native-transport/build/direct/deps/bx-source/native-transport native-transport/build/direct/deps/bx-source/native-pair
-          cp native-transport/direct_main.c native-transport/bridge.* native-transport/socket_adapter.* native-transport/https_client.* native-transport/tls_roots.h native-transport/payload.mk native-transport/COPYING native-transport/build/direct/deps/bx-source/native-transport/
+          cp native-transport/direct_main.c native-transport/instance_guard.h native-transport/bridge.* native-transport/socket_adapter.* native-transport/https_client.* native-transport/tls_roots.h native-transport/payload.mk native-transport/COPYING native-transport/build/direct/deps/bx-source/native-transport/
           cp -R native-transport/direct native-transport/build/direct/deps/bx-source/native-transport/
           cp native-pair/pair_config.* native-pair/pair_protocol.* native-transport/build/direct/deps/bx-source/native-pair/
           tar -czf native-transport/direct-corresponding-source.tar.gz -C native-transport/build/direct/deps .
-          readelf -d native-transport/bx-rp-stream-v15.elf > native-transport/stream-dynamic.txt
+          readelf -d native-transport/bx-rp-stream-v16.elf > native-transport/stream-dynamic.txt
           if grep -qE "libSce(Ssl|Http)" native-transport/stream-dynamic.txt; then exit 1; fi
-          sha256sum native-transport/bx-rp-stream-v15.elf > native-transport/stream.sha256
+          sha256sum native-transport/bx-rp-stream-v16.elf > native-transport/stream.sha256
           readelf -h native-transport/bx-rp-transport.elf
           readelf -d native-transport/bx-rp-transport.elf | tee native-transport/payload-dynamic.txt
           grep -q libSceLibcInternal native-transport/payload-dynamic.txt
@@ -168,7 +173,7 @@ jobs:
           path: |
             native-transport/bx-rp-transport.elf
             native-transport/transport.sha256
-            native-transport/bx-rp-stream-v15.elf
+            native-transport/bx-rp-stream-v16.elf
             native-transport/stream.sha256
             native-transport/stream-dynamic.txt
             native-transport/bx-rp-direct-v11.elf
@@ -194,7 +199,10 @@ jobs:
       - name: Verify separately compiled payload
         run: |
           sha256sum -c native-transport/transport.sha256
-          touch native-transport/bx-rp-transport.elf
+          sha256sum -c native-transport/stream.sha256
+          # The installer must embed the CURRENT stream payload, not the legacy v09 diagnostic.
+          cp native-transport/bx-rp-stream-v16.elf native-transport/bx-rp-transport.elf
+          cmp -s native-transport/bx-rp-transport.elf native-transport/bx-rp-stream-v16.elf
       - name: Prepare OpenOrbis app packaging environment
         run: |
           sudo apt-get update -qq
@@ -222,6 +230,9 @@ jobs:
           python3 ps4-agent/tools/make_icon.py native-transport/sce_sys/icon0.png
           make -C native-transport pkg
           "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_validate native-transport/IV0000-BRPM00002_00-BXNATIVESTREAM01.pkg
+          # Verify the launcher embedded the new ELF, and regenerate the published hash manifest.
+          cmp -s native-transport/bx-rp-transport.elf native-transport/bx-rp-stream-v16.elf
+          sha256sum native-transport/bx-rp-transport.elf > native-transport/transport.sha256
           sha256sum native-transport/*.pkg >> native-transport/transport.sha256
       - uses: actions/upload-artifact@v4
         with:
@@ -288,21 +299,22 @@ jobs:
           (cd _client && sha256sum -c SHA256SUMS)
           mkdir -p beta
           test -s native-transport/IV0000-BRPM00002_00-BXNATIVESTREAM01.pkg
-          test -s native-payload/bx-rp-stream-v15.elf
+          test -s native-payload/bx-rp-stream-v16.elf
           test -s native-payload/bx-rp-direct-v11.elf
           test -s _client/chiaki-corresponding-source.tar.gz
           cp native-transport/IV0000-BRPM00002_00-BXNATIVESTREAM01.pkg beta/
-          cp native-payload/bx-rp-stream-v15.elf native-payload/bx-rp-direct-v11.elf beta/
+          cp native-payload/bx-rp-stream-v16.elf native-payload/bx-rp-direct-v11.elf beta/
           cp native-payload/PAYLOAD-SDK-COPYING native-payload/payload-sdk-corresponding-source.tar.gz beta/
           cp native-payload/tls-corresponding-source.tar.gz native-payload/direct-corresponding-source.tar.gz beta/
           (cd _client && zip -q -r "../beta/BX-REMOTE-PLAY-CLIENT-v17-experimental.zip" .)
           (cd beta && sha256sum *.pkg *.elf *.zip > SHA256SUMS)
           cat > beta/RELEASE-NOTES.md <<'EOF'
-          # BX-REMOTE-PLAY — Beta pública experimental (08/12/2026)
+          # BX-REMOTE-PLAY — Beta pública R2 experimental (08/12/2026)
           **PRÉ-LANÇAMENTO PARA TESTES. NÃO É UMA VERSÃO ESTÁVEL.**
           O GitHub Actions compila e executa testes automatizados, mas não comprova compatibilidade com PS4 físico, ausência de CE-34878-0, controle e áudio em todas as redes.
-          - Instalador PS4 BRPM00002 é experimental e não ativa automaticamente o serviço.
-          - Serviço stream v15 (relay) e serviço direto v11 (somente LAN) são alternativas; não executar ambos.
+          - Instalador PS4 BRPM00002 v0.02 contém o mesmo payload stream v16 do ELF disponibilizado separadamente; não ativa automaticamente o serviço.
+          - Ao migrar do v15, desligue o PS4 normalmente uma vez antes de instalar e iniciar o novo serviço.
+          - Serviço stream v16 (relay; trava de processo recuperável) e serviço direto v11 (somente LAN) são alternativas; não executar ambos.
           - Cliente web v17, áudio/vídeo/controles e 60 fps são experimentais.
           - Não compartilhe configuração privada, PIN, token, PSN ou registros exportados.
           - [Guia completo da beta](https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/BETA-PUBLICA-2026-12-08.md).
@@ -315,8 +327,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view beta-2026-12-08 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if gh release view beta-2026-12-08-r2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "A beta de 08/12 já existe; manter arquivos e histórico sem sobrescrever."
             exit 0
           fi
-          gh release create beta-2026-12-08 beta/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "BX-REMOTE-PLAY — Beta experimental 08/12/2026" --notes-file beta/RELEASE-NOTES.md
+          gh release create beta-2026-12-08-r2 beta/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "BX-REMOTE-PLAY — Beta R2 (correção de estabilidade) 08/12/2026" --notes-file beta/RELEASE-NOTES.md

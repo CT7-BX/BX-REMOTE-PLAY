@@ -4,6 +4,7 @@
 #include "socket_adapter.h"
 #include "ws_client.h"
 #include "stream_state.h"
+#include "instance_guard.h"
 #include "../native-pair/pair_config.h"
 #include <stdio.h>
 #include <string.h>
@@ -24,12 +25,16 @@ static uint64_t now_ms(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t)
 static int stopped(void){struct stat st;return stat(STOP,&st)==0;}
 static void empty(void){used=16;count=0;memcpy(outgoing,"BXN1",4);}
 static int emit(void *ctx,const uint8_t *p,size_t n){(void)ctx;if(n>LIMIT-used-4||count>=1024)return 0;wr(outgoing+used,(uint32_t)n);used+=4;memcpy(outgoing+used,p,n);used+=n;count++;return 1;}
-static void report(const char *phase,int code){FILE *f=fopen("/data/bx-rp-transport-report.txt.tmp","w");if(!f)return;fprintf(f,"BX persistent transport candidate\nbuild=v15\ntransport=wss-pipeline\nphase=%s\nerror_code=%d\nclock_ms=%llu\nstream_rtt_ms=%u\ninflight=%u\nqueue_bytes=%zu\npush_messages=%u\nphysicalValidation=required\n",phase,code,(unsigned long long)now_ms(),state.rtt_ms,state.pending,used,push_messages);fclose(f);rename("/data/bx-rp-transport-report.txt.tmp","/data/bx-rp-transport-report.txt");}
+static void report(const char *phase,int code){FILE *f=fopen("/data/bx-rp-transport-report.txt.tmp","w");if(!f)return;fprintf(f,"BX persistent transport candidate\nbuild=v16\ntransport=wss-pipeline\nphase=%s\nerror_code=%d\nclock_ms=%llu\nstream_rtt_ms=%u\ninflight=%u\nqueue_bytes=%zu\npush_messages=%u\nphysicalValidation=required\n",phase,code,(unsigned long long)now_ms(),state.rtt_ms,state.pending,used,push_messages);fclose(f);rename("/data/bx-rp-transport-report.txt.tmp","/data/bx-rp-transport-report.txt");}
 static int config(BXPairConfig *cfg){char text[1024]={0};FILE *f=fopen("/user/data/bx-rp-transport.cfg","rb");size_t n;int valid;if(!f)return 0;n=fread(text,1,sizeof(text)-1,f);valid=!ferror(f)&&n>0&&n<sizeof(text)-1;fclose(f);if(valid)valid=bx_pair_parse_config(text,cfg);memset(text,0,sizeof(text));return valid;}
-int main(void){BXPairConfig cfg;BXBridge bridge;BXWebSocket ws;char url[256],roots[sizeof(bx_tls_root_0)+sizeof(bx_tls_root_1)];int net=0;
- bx_stream_init(&state);empty();report("payload_entered",0);
- if(!config(&cfg)){report("configuration_required",0);for(;;)sleep(1);}
- {int lock=open("/data/bx-rp-transport.running",O_WRONLY|O_CREAT|O_EXCL,0600);if(lock<0){report("already_running_or_stale_lock",0);for(;;)sleep(1);}close(lock);}
+int main(void){BXPairConfig cfg;BXBridge bridge;BXWebSocket ws;char url[256],roots[sizeof(bx_tls_root_0)+sizeof(bx_tls_root_1)];int net=0;BXInstanceGuard guard={.fd=-1};
+ bx_stream_init(&state);empty();
+ /* Acquire before writing the report: a second launch must not erase the running instance's diagnostics. */
+ int guard_result=bx_instance_acquire(&guard,BX_GUARD_PATH);
+ if(guard_result!=1){bx_instance_guard_note(guard_result);for(;;)sleep(1);} 
+ (void)remove("/data/bx-rp-transport-guard.txt");
+ report("payload_entered",0);
+ if(!config(&cfg)){report("configuration_required",0);goto done;}
  snprintf(roots,sizeof(roots),"%s%s",bx_tls_root_0,bx_tls_root_1);
  if(strncmp(cfg.relay_origin,"https://",8)||snprintf(url,sizeof(url),"wss://%s/console-stream",cfg.relay_origin+8)>=(int)sizeof(url)){report("configuration_required",0);goto done;}
  bx_bridge_init(&bridge,&bx_socket_ops,NULL,emit);
@@ -78,5 +83,5 @@ int main(void){BXPairConfig cfg;BXBridge bridge;BXWebSocket ws;char url[256],roo
  }
  if(net)sceNetTerm();
 done:
- memset(&cfg,0,sizeof(cfg));memset(outgoing,0,sizeof(outgoing));memset(tx,0,sizeof(tx));memset(incoming,0,sizeof(incoming));remove("/data/bx-rp-transport.running");if(stopped())report("stopped",0);for(;;)sleep(1);
+ memset(&cfg,0,sizeof(cfg));memset(outgoing,0,sizeof(outgoing));memset(tx,0,sizeof(tx));memset(incoming,0,sizeof(incoming));bx_instance_release(&guard,BX_GUARD_PATH);if(stopped())report("stopped",0);for(;;)sleep(1);
 }

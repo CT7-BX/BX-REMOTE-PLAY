@@ -2,6 +2,7 @@
  * This executable needs physical validation while a game is running. */
 #include "bridge.h"
 #include "socket_adapter.h"
+#include "instance_guard.h"
 #include "../native-pair/pair_config.h"
 #include <stdbool.h>
 #include <stdio.h>
@@ -69,10 +70,12 @@ done:
 #endif
 static int validate(size_t length){size_t at=16;unsigned i,n;if(length<16 || memcmp(incoming,"BXN1",4))return 0;n=rd(incoming+12);if(n>1024)return 0;for(i=0;i<n;i++){size_t bytes;if(at+4>length)return 0;bytes=rd(incoming+at);at+=4;if(bytes<28 || bytes>65535 || bytes>length-at || rd(incoming+at+24)!=bytes-28)return 0;at+=bytes;}return at==length;}
 int main(void){
-    BXPairConfig cfg;HTTP http={.pool=-1,.ssl=-1,.http=-1,.tmpl=-1};BXBridge bridge;int failures=0;time_t last_report=0;
+    BXPairConfig cfg;HTTP http={.pool=-1,.ssl=-1,.http=-1,.tmpl=-1};BXBridge bridge;int failures=0;time_t last_report=0;BXInstanceGuard guard={.fd=-1};
+    int guard_result=bx_instance_acquire(&guard,BX_GUARD_PATH);
+ if(guard_result!=1){bx_instance_guard_note(guard_result);for(;;)sleep(1);} 
+ (void)remove("/data/bx-rp-transport-guard.txt");
     report("payload_entered",0);
-    if(!read_config(&cfg)){report("configuration_required",0);for(;;)sleep(1);}
-    {int lock=open("/data/bx-rp-transport.running",O_WRONLY|O_CREAT|O_EXCL,0600);if(lock<0){report("already_running_or_stale_lock",0);for(;;)sleep(1);}close(lock);}
+    if(!read_config(&cfg)){report("configuration_required",0);bx_instance_release(&guard,BX_GUARD_PATH);for(;;)sleep(1);}
     bx_bridge_init(&bridge,&bx_socket_ops,NULL,emit);empty();report("starting",0);
     while(!stopped()){
         size_t n=0,at;unsigned i,packets,new_epoch;int status;
@@ -97,7 +100,7 @@ int main(void){
         usleep(1000);
     }
     bx_bridge_close(&bridge);close_http(&http);memset(&cfg,0,sizeof(cfg));memset(outgoing,0,sizeof(outgoing));memset(incoming,0,sizeof(incoming));if(stopped())report("stopped",0);
-    remove("/data/bx-rp-transport.running");
+    bx_instance_release(&guard,BX_GUARD_PATH);
     /* Avoid the unvalidated OpenOrbis libc exit path. */
     for(;;)sleep(1);
 }

@@ -4,6 +4,16 @@ Objetivo: PS4 → iPhone/Android na LAN e pela internet, sem PC/Mac ou celular
 em casa como ponte. O PKG instala um processo separado que encaminha o
 Remote Play nativo do console. Não captura a GPU nem altera BX-HEN.
 
+## Atualização Beta R2 — payload v16 e PKG v0.02 (08/12/2026)
+
+A beta R2 corrige a origem do relatório `already_running_or_stale_lock`: o v15 criava um marcador vazio `/data/bx-rp-transport.running` que podia sobreviver a reinicializações. O **v16** adota um bloqueio de arquivo mantido pelo processo (`fcntl`), liberado pelo sistema após queda/reboot; tentativas duplicadas não sobrescrevem o relatório da instância em execução. O instalador **BRPM00002 v0.02** embute o stream v16 e usa o mesmo bloqueio para não substituir o ELF ativo. Nenhum registro do celular, token ou configuração privada é apagado.
+
+**Migração segura do v15:** (1) desligue/reinicie o PS4 normalmente, (2) instale o novo PKG R2, (3) feche o PKG e inicie `/data/payloads/bx-rp-transport.elf` **uma vez** pelo LaunchPad; (4) confira no relatório `build=v16` e `phase=wss_connected`, `relay_idle` ou `session_active`. Se preferir carregar o ELF separado, use `bx-rp-stream-v16.elf` no lugar do anterior. O instalador apaga o marcador de parada apenas depois de instalação bem-sucedida. **Não execute o novo ELF junto do antigo v15 ou do modo direto v11.**
+
+Se um arquivo vazio criado pela versão antiga ainda parecer pertencer à inicialização atual, o v16 **não assume que ele é órfão** e recusa iniciar, para não haver duas instâncias. Ele o recupera automaticamente apenas quando a data do arquivo indica claramente um boot anterior. Caso isso não ocorra, confirme o reinício completo e o estado do serviço antes de fazer qualquer limpeza manual.
+
+Isto **não comprova** a correção do CE-34878-0, compatibilidade de todos os firmwares, vídeo/áudio/controle em todos os aparelhos, reconexão e estabilidade prolongada. Os testes automatizados são separados dos testes físicos.
+
 ## Implementação e evidência
 
 - Ponte C binária interoperável com Chiaki-NG-Web, restrita a loopback TCP

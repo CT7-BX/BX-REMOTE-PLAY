@@ -4,6 +4,14 @@ Projeto de **acesso remoto ao PS4**, desenvolvido por **CT7-BX**. Este repositó
 
 🌐 **[Abrir BX-REMOTE-PLAY](https://ct7-bx.github.io/BX-REMOTE-PLAY/)**
 
+## Beta R2 — correção de conexão e estabilidade (08/12/2026)
+
+**[Baixar a atualização R2 — PKG v0.02, stream v16, cliente v17](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r2)**
+
+O serviço v16 corrige o modelo de bloqueio de inicialização que gerava `already_running_or_stale_lock`. O novo PKG integra esse mesmo serviço v16; o registro salvo no celular é preservado. Ao migrar do v15, faça um reinício normal do PS4 antes de instalar, depois inicie o novo payload uma única vez. [Guia técnico e limitações](native-transport/README.md).
+
+Esta é uma beta experimental: o código e os builds **não provam** que o jogo, som e controles funcionam em todos os consoles nem que o CE-34878-0 foi inteiramente eliminado. As credenciais privadas e o relay de único proprietário não devem ser distribuídos.
+
 ## Beta pública experimental — 08/12/2026
 
 **[Baixar PKG, ELF e cliente web v17 (GitHub Release)](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08)** · **[Abrir guia completo da beta](docs/BETA-PUBLICA-2026-12-08.md)**

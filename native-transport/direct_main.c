@@ -4,6 +4,7 @@
 #include "bridge.h"
 #include "socket_adapter.h"
 #include "https_client.h"
+#include "instance_guard.h"
 #include "../native-pair/pair_config.h"
 #include "c4f_rtc.h"
 #include <orbis/Ssl.h>
@@ -38,9 +39,11 @@ static int config(BXPairConfig *cfg,uint32_t *ip){char text[1024]={0},address[64
  f=fopen("/data/bx-rp-direct-ip.txt","rb");if(!f)return 0;n=fread(address,1,sizeof(address)-1,f);valid=!ferror(f)&&n>0&&n<sizeof(address)-1;fclose(f);if(!valid)return 0;address[strcspn(address,"\r\n")]=0;
  if(inet_pton(AF_INET,address,ip)!=1)return 0;uint32_t host=ntohl(*ip);return (host>>24)==10||(host>>20)==0xac1||(host>>16)==0xc0a8;
 }
-int main(void){BXPairConfig cfg;uint32_t local;BXHttpsClient http={0};C4fRtc rtc={.fd=-1};char roots[sizeof(bx_tls_root_0)+sizeof(bx_tls_root_1)],poll_url[256],answer_url[256],last_id[65]={0};unsigned char signal[18000],answer[16449];int net=0;
- report("payload_entered",0);if(!config(&cfg,&local)){report("configuration_required",0);for(;;)sleep(1);}
- {int lock=open("/data/bx-rp-transport.running",O_WRONLY|O_CREAT|O_EXCL,0600);if(lock<0){report("already_running_or_stale_lock",0);for(;;)sleep(1);}close(lock);}
+int main(void){BXPairConfig cfg;uint32_t local;BXHttpsClient http={0};C4fRtc rtc={.fd=-1};char roots[sizeof(bx_tls_root_0)+sizeof(bx_tls_root_1)],poll_url[256],answer_url[256],last_id[65]={0};unsigned char signal[18000],answer[16449];int net=0;BXInstanceGuard guard={.fd=-1};
+ int guard_result=bx_instance_acquire(&guard,BX_GUARD_PATH);
+ if(guard_result!=1){bx_instance_guard_note(guard_result);for(;;)sleep(1);} 
+ (void)remove("/data/bx-rp-transport-guard.txt");
+ report("payload_entered",0);if(!config(&cfg,&local)){report("configuration_required",0);goto done;}
  bx_bridge_init(&bridge,&bx_socket_ops,NULL,emit);snprintf(roots,sizeof(roots),"%s%s",bx_tls_root_0,bx_tls_root_1);
  if(sceNetInit()<0){report("network_failed",0);goto done;}net=1;
  if(!bx_https_init(&http,roots,strlen(roots))){report("https_init_failed",http.code);goto done;}
@@ -70,5 +73,5 @@ int main(void){BXPairConfig cfg;uint32_t local;BXHttpsClient http={0};C4fRtc rtc
  }
  report("stopped",0);
 done:
- c4fRtcDestroy(&rtc);bx_bridge_close(&bridge);bx_https_close(&http);if(net)sceNetTerm();memset(&cfg,0,sizeof(cfg));memset(signal,0,sizeof(signal));memset(answer,0,sizeof(answer));memset(queued,0,sizeof(queued));remove("/data/bx-rp-transport.running");if(stopped())report("stopped",0);for(;;)sleep(1);
+ c4fRtcDestroy(&rtc);bx_bridge_close(&bridge);bx_https_close(&http);if(net)sceNetTerm();memset(&cfg,0,sizeof(cfg));memset(signal,0,sizeof(signal));memset(answer,0,sizeof(answer));memset(queued,0,sizeof(queued));bx_instance_release(&guard,BX_GUARD_PATH);if(stopped())report("stopped",0);for(;;)sleep(1);
 }

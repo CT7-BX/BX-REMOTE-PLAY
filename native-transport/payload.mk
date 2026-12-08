@@ -13,7 +13,7 @@ CFLAGS += -O2 -I$(RTC_DIR)/include -I$(RTC_DIR)/vendor/mbedtls/include -DMBEDTLS
 EXTRA := $(OUT)/rtc_rtc.o $(OUT)/rtc_stun.o $(OUT)/rtc_sctp.o $(OUT)/rtc_runtime.o $(patsubst $(RTC_DIR)/vendor/mbedtls/library/%.c,$(OUT)/mbed/%.o,$(wildcard $(RTC_DIR)/vendor/mbedtls/library/*.c))
 else ifeq ($(MODE),stream)
 OUT := build/stream
-TARGET := bx-rp-stream-v15.elf
+TARGET := bx-rp-stream-v16.elf
 MAIN := stream_main
 CFLAGS += -DBX_STREAM_PUSH
 EXTRA := $(OUT)/ws_client.o $(OUT)/stream_state.o
@@ -36,7 +36,7 @@ build/compat/orbis/Net.h:
 	@test -n "$(OO_PS4_TOOLCHAIN)"
 	mkdir -p build/compat
 	cp -R "$(OO_PS4_TOOLCHAIN)/include/orbis" build/compat/
-$(OUT)/%.o: %.c bridge.h socket_adapter.h tls_roots.h | build/compat/orbis/Net.h
+$(OUT)/%.o: %.c bridge.h socket_adapter.h instance_guard.h tls_roots.h | build/compat/orbis/Net.h
 	mkdir -p $(OUT)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(OUT)/pair_config.o: ../native-pair/pair_config.c | build/compat/orbis/Net.h
