@@ -30,7 +30,9 @@ static int config(BXPairConfig *cfg){char text[1024]={0};FILE *f=fopen("/user/da
 int main(void){BXPairConfig cfg;BXBridge bridge;BXWebSocket ws;char url[256],roots[sizeof(bx_tls_root_0)+sizeof(bx_tls_root_1)];int net=0;BXInstanceGuard guard={.fd=-1};
  bx_stream_init(&state);empty();
  /* Acquire before writing the report: a second launch must not erase the running instance's diagnostics. */
- if(bx_instance_acquire(&guard,BX_GUARD_PATH)!=1){for(;;)sleep(1);}
+ int guard_result=bx_instance_acquire(&guard,BX_GUARD_PATH);
+ if(guard_result!=1){bx_instance_guard_note(guard_result);for(;;)sleep(1);} 
+ (void)remove("/data/bx-rp-transport-guard.txt");
  report("payload_entered",0);
  if(!config(&cfg)){report("configuration_required",0);goto done;}
  snprintf(roots,sizeof(roots),"%s%s",bx_tls_root_0,bx_tls_root_1);
