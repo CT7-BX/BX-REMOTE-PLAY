@@ -40,7 +40,9 @@ static int config(BXPairConfig *cfg,uint32_t *ip){char text[1024]={0},address[64
  if(inet_pton(AF_INET,address,ip)!=1)return 0;uint32_t host=ntohl(*ip);return (host>>24)==10||(host>>20)==0xac1||(host>>16)==0xc0a8;
 }
 int main(void){BXPairConfig cfg;uint32_t local;BXHttpsClient http={0};C4fRtc rtc={.fd=-1};char roots[sizeof(bx_tls_root_0)+sizeof(bx_tls_root_1)],poll_url[256],answer_url[256],last_id[65]={0};unsigned char signal[18000],answer[16449];int net=0;BXInstanceGuard guard={.fd=-1};
- if(bx_instance_acquire(&guard,BX_GUARD_PATH)!=1){for(;;)sleep(1);}
+ int guard_result=bx_instance_acquire(&guard,BX_GUARD_PATH);
+ if(guard_result!=1){bx_instance_guard_note(guard_result);for(;;)sleep(1);} 
+ (void)remove("/data/bx-rp-transport-guard.txt");
  report("payload_entered",0);if(!config(&cfg,&local)){report("configuration_required",0);goto done;}
  bx_bridge_init(&bridge,&bx_socket_ops,NULL,emit);snprintf(roots,sizeof(roots),"%s%s",bx_tls_root_0,bx_tls_root_1);
  if(sceNetInit()<0){report("network_failed",0);goto done;}net=1;
