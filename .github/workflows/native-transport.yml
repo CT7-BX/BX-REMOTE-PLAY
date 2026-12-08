@@ -2,6 +2,9 @@ name: BX Native Remote Play — transport and WASM
 on:
   pull_request:
     paths: ['native-transport/**', 'wasm-client/**', 'native-pair/pair_config.*', 'native-pair/pair_protocol.*', 'ps4-agent/tools/make_icon.py', 'relay/native-stream-server.mjs', 'relay/tests/native-stream-server.test.mjs', '.github/workflows/native-transport.yml']
+  push:
+    branches: [main]
+    paths: ['native-transport/**', 'wasm-client/**', 'native-pair/pair_config.*', 'native-pair/pair_protocol.*', 'ps4-agent/tools/make_icon.py', 'relay/native-stream-server.mjs', 'relay/tests/native-stream-server.test.mjs', '.github/workflows/native-transport.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -253,3 +256,63 @@ jobs:
         env:
           BX_TEST_NODE_MODULES: /tmp/bx-direct-playwright/node_modules
         run: node native-transport/direct/browser-test.mjs
+
+  publish-public-beta:
+    # Never release PR builds. Release only from main after all build, browser and protocol jobs succeeded.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'CT7-BX/BX-REMOTE-PLAY'
+    needs: [transport-tests, wasm, native-elf, package-native, direct-host]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bx-native-remoteplay-transport-untested
+          path: native-transport
+      - uses: actions/download-artifact@v4
+        with:
+          name: bx-native-payload-sdk-build
+          path: native-payload
+      - uses: actions/download-artifact@v4
+        with:
+          name: bx-real-remoteplay-wasm-experimental
+          path: _client
+      - name: Verify signed-off artifact manifests and assemble reproducible beta files
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c native-transport/transport.sha256
+          (cd _client && sha256sum -c SHA256SUMS)
+          mkdir -p beta
+          test -s native-transport/IV0000-BRPM00002_00-BXNATIVESTREAM01.pkg
+          test -s native-payload/bx-rp-stream-v15.elf
+          test -s native-payload/bx-rp-direct-v11.elf
+          test -s _client/chiaki-corresponding-source.tar.gz
+          cp native-transport/IV0000-BRPM00002_00-BXNATIVESTREAM01.pkg beta/
+          cp native-payload/bx-rp-stream-v15.elf native-payload/bx-rp-direct-v11.elf beta/
+          cp native-payload/PAYLOAD-SDK-COPYING native-payload/payload-sdk-corresponding-source.tar.gz beta/
+          cp native-payload/tls-corresponding-source.tar.gz native-payload/direct-corresponding-source.tar.gz beta/
+          (cd _client && zip -q -r "../beta/BX-REMOTE-PLAY-CLIENT-v17-experimental.zip" .)
+          (cd beta && sha256sum *.pkg *.elf *.zip > SHA256SUMS)
+          cat > beta/RELEASE-NOTES.md <<'EOF'
+          # BX-REMOTE-PLAY — Beta pública experimental (08/12/2026)
+          **PRÉ-LANÇAMENTO PARA TESTES. NÃO É UMA VERSÃO ESTÁVEL.**
+          O GitHub Actions compila e executa testes automatizados, mas não comprova compatibilidade com PS4 físico, ausência de CE-34878-0, controle e áudio em todas as redes.
+          - Instalador PS4 BRPM00002 é experimental e não ativa automaticamente o serviço.
+          - Serviço stream v15 (relay) e serviço direto v11 (somente LAN) são alternativas; não executar ambos.
+          - Cliente web v17, áudio/vídeo/controles e 60 fps são experimentais.
+          - Não compartilhe configuração privada, PIN, token, PSN ou registros exportados.
+          - [Guia completo da beta](https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/BETA-PUBLICA-2026-12-08.md).
+          - [Código-fonte completo](https://github.com/CT7-BX/BX-REMOTE-PLAY/tree/main).
+          - BX-HEN não foi alterado.
+          EOF
+      - name: Publish as GitHub prerelease (never mark stable)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create beta-2026-12-08 beta/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "BX-REMOTE-PLAY — Beta experimental 08/12/2026" --notes-file beta/RELEASE-NOTES.md
