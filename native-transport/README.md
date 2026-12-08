@@ -4,6 +4,16 @@ Objetivo: PS4 → iPhone/Android na LAN e pela internet, sem PC/Mac ou celular
 em casa como ponte. O PKG instala um processo separado que encaminha o
 Remote Play nativo do console. Não captura a GPU nem altera BX-HEN.
 
+## Atualização Beta R3 — instalador de diagnóstico (08/12/2026)
+
+O novo PKG **BRPM00002 v0.03** instala o mesmo stream **v16** da R2. O instalador R2 mostrava uma mensagem genérica e permanecia aberto com a tela preta. O R3 informa a causa, grava em `/data/bx-rp-install-report.txt` os campos `status`, `status_code`, `os_error` e `bytes` (sem credenciais) e tenta voltar para a tela inicial do PS4 após a notificação. Se o retorno não funcionar no console, pressione PS e feche o app pelo menu. **A tela do PKG não é a transmissão do jogo.**
+
+Códigos: 0 = instalado; 1 = ELF ausente no pacote; 2 = ELF inválido/incompleto; 3 = ELF maior que o limite; 4 = arquivo temporário indisponível; 5 = falha ao copiar; 6 = falha na substituição atômica; 7 = pasta de payloads inacessível; 8 = serviço já ativo; 9 = marcador antigo que precisa de reinício e inspeção; 10 = problema no bloqueio do arquivo. A atualização mantém o ELF antigo se a cópia não concluir.
+
+A correção também deixa de confiar no tamanho de `struct stat` retornado pelo OpenOrbis para reconhecer o marcador. O bloqueio v16 continua conservador: nunca sobrescreva payload ativo; caso apareça código 8 ou 9, reinicie o PS4 normalmente e confirme o estado do serviço antes de tentar novamente. Não apague registro, PIN ou chaves para resolver erro de instalação.
+
+Se a **tela preta for no iPhone** depois de iniciar uma sessão, confira o contador de vídeo e a nova mensagem de diagnóstico do cliente: nenhuma unidade H.264 recebida = problema de transporte; pacotes recebidos sem quadro = possível problema de decodificação, sessão ou origem de vídeo. A distinção ainda não substitui logs do console e testes físicos.
+
 ## Atualização Beta R2 — payload v16 e PKG v0.02 (08/12/2026)
 
 A beta R2 corrige a origem do relatório `already_running_or_stale_lock`: o v15 criava um marcador vazio `/data/bx-rp-transport.running` que podia sobreviver a reinicializações. O **v16** adota um bloqueio de arquivo mantido pelo processo (`fcntl`), liberado pelo sistema após queda/reboot; tentativas duplicadas não sobrescrevem o relatório da instância em execução. O instalador **BRPM00002 v0.02** embute o stream v16 e usa o mesmo bloqueio para não substituir o ELF ativo. Nenhum registro do celular, token ou configuração privada é apagado.
