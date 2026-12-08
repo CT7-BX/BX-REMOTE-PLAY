@@ -1,0 +1,68 @@
+name: "Relato de bug — BX-REMOTE-PLAY Beta"
+description: "Informe um problema na beta experimental sem publicar credenciais."
+title: "[BETA] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Beta experimental:** não compartilhe chave de console/jogador, PIN, senha PSN, endereço IP, arquivo .cfg nem registro exportado.
+        O CI não substitui testes reais no PS4; todo relato ajuda a diferenciar falha física, de rede e de navegador.
+  - type: input
+    id: console
+    attributes:
+      label: "PS4 / firmware / ambiente"
+      description: "Informe apenas firmware e versão do ambiente homebrew, sem identificadores pessoais."
+      placeholder: "Ex.: PS4 Slim, firmware 13.52, versão do GoldHEN"
+    validations:
+      required: true
+  - type: dropdown
+    id: payload
+    attributes:
+      label: "Componente testado"
+      options:
+        - "Stream v15 (relay)"
+        - "Direto v11 (somente LAN)"
+        - "Stream v13 (retorno)"
+        - "PKG BRPM00002"
+        - "Cliente web v17"
+        - "Android"
+        - "Outro / não sei"
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: "Tipo de conexão"
+      options:
+        - "Mesma rede Wi-Fi/LAN"
+        - "Outra rede / 4G / 5G"
+        - "Ainda não conectou"
+        - "Não se aplica"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Celular e navegador"
+      placeholder: "Ex.: iPhone, Safari; Android, Chrome"
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Como reproduzir o problema"
+      description: "Passos exatos, comportamento esperado e resultado observado."
+      placeholder: "1. Abrir... 2. Conectar... 3. Erro..."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Imagem, áudio, controles e métricas"
+      description: "Indique FPS, perda de quadros, RTT e duração apenas se você tiver medido. Não invente medições."
+      placeholder: "Vídeo: ... Áudio: ... Controles: ... RTT/FPS (opcional): ..."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Privacidade"
+      options:
+        - label: "Revisei o relato e não incluí credenciais, PIN, configuração privada, dados PSN nem IP pessoal."
+          required: true
