@@ -45,6 +45,14 @@ static int bx_instance_acquire(BXInstanceGuard *guard,const char *path){
     }
     guard->fd=fd;return 1;
 }
+/* Separate diagnostic: never overwrite the session report from another process. */
+static inline void bx_instance_guard_note(int status){
+    const char *phase=status==0?"already_running":status==-1?"legacy_lock_needs_restart":"guard_filesystem_error";
+    FILE *f=fopen("/data/bx-rp-transport-guard.txt.tmp","w");
+    if(!f)return;
+    fprintf(f,"BX instance guard v2\nphase=%s\nprivate_data=none\n",phase);
+    if(fclose(f)==0)(void)rename("/data/bx-rp-transport-guard.txt.tmp","/data/bx-rp-transport-guard.txt");
+}
 static void bx_instance_release(BXInstanceGuard *guard,const char *path){
     if(guard&&guard->fd>=0){(void)unlink(path);(void)close(guard->fd);guard->fd=-1;}
 }
