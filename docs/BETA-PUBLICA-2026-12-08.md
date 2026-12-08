@@ -1,0 +1,62 @@
+# BX-REMOTE-PLAY — Beta pública experimental (08/12/2026)
+
+> **BETA / NÃO É VERSÃO ESTÁVEL.** Uma compilação aprovada pelo GitHub Actions não garante que o software funcione no PS4 físico. Não é um produto oficial Sony/PlayStation.
+
+## O que está disponível nesta beta
+
+- **Cliente web v17**: registro de dispositivo, H.264, áudio PCM, controles virtuais e gamepad; perfis de qualidade com tentativa de 60 fps e recuperação experimental de quadros.
+- **Serviço PS4 v15**: candidato experimental de transporte nativo com conexão de saída via relay, separado do BX-HEN.
+- **Modo direto v11**: somente na mesma rede, em teste, e exige **payload diferente** do v15. Não execute dois payloads de transporte simultaneamente.
+- **Instalador PS4 BRPM00002**: instala componentes do transporte, mas o serviço ainda exige inicialização consciente e configuração privada. Não é uma solução automática de um toque.
+- **Modo pela internet**: depende de conectividade, relay e configuração; não é garantia de funcionamento em todas as redes.
+
+**Limitações não resolvidas/sem comprovação suficiente:** firmware/GoldHEN variados, ausência de CE-34878-0 em todas as situações, qualidade de áudio em diferentes dispositivos, 60 fps constantes, latência de ponta a ponta, modo direto em Safari, reconexão em todos os cenários, atualização automática do PKG e testes prolongados com vários consoles. Não anunciar como 100% funcional.
+
+## Downloads e proveniência
+
+Os executáveis experimentais são gerados pelos workflows `.github/workflows/native-transport.yml` e incluem hash e código-fonte correspondente.
+
+- Código-fonte: [branch experimental](https://github.com/CT7-BX/BX-REMOTE-PLAY/tree/feat/native-remoteplay-transport).
+- [Execução CI com testes aprovados (18/11/2026)](https://github.com/CT7-BX/BX-REMOTE-PLAY/actions/runs/44300184016) — download de artefatos `bx-native-remoteplay-transport-untested`, `bx-native-payload-sdk-build` e `bx-real-remoteplay-wasm-experimental`.
+- [Página web do cliente experimental](https://bx-native-stream.4rt949zpj8.workers.dev/) — a disponibilidade atual deve ser confirmada pelo organizador antes de divulgar.
+- [Registro da implementação experimental (PR #60)](https://github.com/CT7-BX/BX-REMOTE-PLAY/pull/60).
+
+**Não distribua arquivo .cfg preenchido, tokens privados, Account-ID, PIN, registro exportado nem informações da conta PSN.** Só compartilhe binários, hashes, fontes e instruções públicas. A versão de diagnóstico `pair-test-v0.25` **não** é o mesmo instalador de transporte.
+
+## Condições para participação e segurança
+
+- Faça backup dos dados de jogos e das configurações importantes antes de testar software experimental.
+- Teste exclusivamente em seu próprio console ou com autorização do dono.
+- Não envie senha PSN nem credenciais a sites de terceiros. Este cliente não deve pedir sua senha PSN.
+- Evite usar o app para sessões importantes ou tarefas em que uma desconexão possa causar perda de dados.
+- A beta não exige modificar o BX-HEN e não oferece desbloqueio do console.
+- Para parar, desconecte pelo cliente; consulte [parada e recuperação](../native-transport/README.md). O PS4 deve continuar ligado, com serviço ativo; não há wake/suspensão garantidos.
+- Se o console congelar ou apresentar CE-34878-0, interrompa o teste e registre somente informações de diagnóstico sem segredos.
+
+## Roteiro de aprovação antes de chamar de estável
+
+| Verificação | Situação pública |
+|---|---|
+| Compilação do PKG/ELF, cliente WASM e testes automatizados | Aprovados na execução CI vinculada acima; não equivalem a teste de hardware |
+| Inicialização do payload v15 sem crash | Requer confirmação no PS4 de cada testador |
+| Registro e vídeo real do PS4 | Relato limitado anterior; v17 ainda não validado fisicamente |
+| Áudio audível e controle real em jogo | Necessitam validação em diferentes aparelhos |
+| LAN e rede externa móvel (4G/5G) | Necessitam confirmação por rede/dispositivo |
+| Modo direto v11 no Safari | Experimental, não validado como opção geral |
+| Longa sessão/reconexão/estabilidade | Não validado de forma suficiente |
+| OTA instalando atualização do PKG sem problemas | Não validado fisicamente |
+
+## Como relatar bugs
+
+Abra uma [issue](https://github.com/CT7-BX/BX-REMOTE-PLAY/issues/new) com:
+1. Versão do PS4 e, se aplicável, versão do ambiente homebrew.
+2. Arquivo/payload usado (v15/v13/v11), versão cliente (v17), navegador e aparelho.
+3. Rede LAN ou móvel, opção relay ou direto, qualidade selecionada.
+4. Passos para reproduzir, comportamento esperado, comportamento visto e mensagem/código de erro.
+5. Métricas visíveis (FPS, quadros perdidos, RTT) e se o jogo tinha áudio e controles reais.
+
+**Nunca** cole tokens, chaves, PINs, IP público, `.cfg`, dados de registro, dados de conta ou arquivos de credenciais numa issue. Se houver log, confira e remova dados privados antes de anexá-lo.
+
+## Critério de publicação
+
+A designação correta é **beta experimental / hardware não homologado** até confirmação de testes reais e repetidos. Uma release de GitHub deve usar `prerelease` e não substituir a versão de diagnóstico identificada como tal. Se o CI falhar, não publique um binário novo como se tivesse sido validado.
