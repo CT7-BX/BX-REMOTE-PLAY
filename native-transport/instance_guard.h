@@ -8,6 +8,7 @@
 #define BX_INSTANCE_GUARD_H
 #include <errno.h>
 #include <fcntl.h>
+#include <sys/file.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -26,6 +27,10 @@ static int bx_instance_acquire(BXInstanceGuard *guard,const char *path){
     if(fd<0){if(errno!=EEXIST)return -2;existed=1;fd=open(path,O_RDWR);if(fd<0)return -2;}
     memset(&lock,0,sizeof(lock));lock.l_type=F_WRLCK;lock.l_whence=SEEK_SET;
     if(fcntl(fd,F_SETLK,&lock)<0){int err=errno;close(fd);return err==EACCES||err==EAGAIN?0:-2;}
+    /* POSIX fcntl locks are process-wide: another payload thread in the same
+     * host process could otherwise acquire the same lock. BSD flock is bound
+     * to the open file description and rejects the second descriptor. */
+    if(flock(fd,LOCK_EX|LOCK_NB)<0){int err=errno;close(fd);return err==EWOULDBLOCK||err==EAGAIN?0:-2;}
     if(fstat(fd,&st)!=0){close(fd);return -2;}
     if(existed && st.st_size==0){
         /* Legacy v15 used O_EXCL and kept an EMPTY marker without any OS lock.
