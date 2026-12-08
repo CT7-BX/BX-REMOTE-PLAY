@@ -21,7 +21,7 @@
 static void install_report(BXInstallResult result){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R3\\nversion=0.03\\nstatus=%s\\nstatus_code=%d\\nos_error=%d\\nbytes=%zu\\nprivate_data=none\\n",
+    fprintf(f,"BX Native installer R3\nversion=0.03\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nprivate_data=none\n",
         bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes);
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
 }
@@ -53,7 +53,7 @@ static void show_account(void){
         bx_account_id_base64(account,base64);
         snprintf(notice,sizeof(notice),"BX Native: Account-ID local: %s. Nunca compartilhe em publico.",base64);
         sceSysUtilSendSystemNotificationWithText(222,notice);
-        {FILE *f=fopen("/user/data/bx-rp-account-id.txt","w");if(f){fprintf(f,"%s\\n",base64);fclose(f);chmod("/user/data/bx-rp-account-id.txt",0600);}}
+        {FILE *f=fopen("/user/data/bx-rp-account-id.txt","w");if(f){fprintf(f,"%s\n",base64);fclose(f);chmod("/user/data/bx-rp-account-id.txt",0600);}}
         memset(base64,0,sizeof(base64));memset(notice,0,sizeof(notice));account=0;
     }else sceSysUtilSendSystemNotificationWithText(222,"BX Native: Account-ID indisponivel; nenhuma conta foi alterada.");
     if(initialized>=0)sceUserServiceTerminate();
