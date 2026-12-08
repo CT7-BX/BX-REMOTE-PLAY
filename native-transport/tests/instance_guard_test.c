@@ -21,6 +21,9 @@ int main(void){
     assert(snprintf(path,sizeof(path),"%s/marker",dir)>0);
     BXInstanceGuard first={.fd=-1},second={.fd=-1};
     assert(bx_instance_acquire(&first,path)==1);
+    /* A second descriptor in this same process must not bypass the lock. */
+    BXInstanceGuard duplicate={.fd=-1};
+    assert(bx_instance_acquire(&duplicate,path)==0);
     verify_child_blocked(path,0);
     bx_instance_release(&first,path);
     assert(bx_instance_acquire(&second,path)==1);
