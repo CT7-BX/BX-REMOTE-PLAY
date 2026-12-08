@@ -4,11 +4,24 @@ Projeto de **acesso remoto ao PS4**, desenvolvido por **CT7-BX**. Este repositó
 
 🌐 **[Abrir BX-REMOTE-PLAY](https://ct7-bx.github.io/BX-REMOTE-PLAY/)**
 
+## Beta pública experimental — 08/12/2026
+
+**[Baixar PKG, ELF e cliente web v17 (GitHub Release)](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08)** · **[Abrir guia completo da beta](docs/BETA-PUBLICA-2026-12-08.md)**
+
+O código experimental de transporte nativo foi integrado à `main`: instalador PS4 **BRPM00002**, serviço stream **v15**, modo direto LAN **v11**, cliente browser **v17** (vídeo, áudio, controles e perfis de qualidade). O CI de 08/12 aprovou compilação de PKG/ELF, WASM, testes do relay e do navegador. **Uma compilação aprovada não substitui teste físico de estabilidade ou de firmware.** A versão permanece `prerelease`.
+
+**[Abrir o cliente experimental](https://bx-native-stream.4rt949zpj8.workers.dev/)** — a interface é pública, mas o backend de sessão permanece autenticado e suporta uma única sala lógica de proprietário. Não distribua as chaves globais da sessão para outras pessoas. A beta pública distribui código e binários; uso com vários PS4 exige relays/credenciais isolados ou um futuro modelo multiusuário.
+
+O painel principal do GitHub Pages continua com diagnóstico e pareamento antigos; não confundir com o novo cliente nativo. Nenhuma modificação no BX-HEN.
+
 ## Objetivo
 
 Permitir futuramente jogar e controlar um PS4 em casa por meio de um iPhone ou MacBook em outra rede, com prioridade para o **DualShock 4 físico** e controles virtuais opcionais.
 
-## Situação real
+## Situação do painel de diagnóstico legado
+
+Os itens abaixo descrevem o painel antigo do GitHub Pages e os PKGs de diagnóstico/vínculo BRPM00001, **não** o novo instalador BRPM00002 da beta. Consulte a seção de beta acima para o cliente nativo.
+
 
 **Interface 0.8 — controles, diagnóstico LAN, vínculo guiado e checklist de testes.** A página em [remote/](remote/) possui controles de toque automáticos no celular, dois sticks multitoque, suporte a DualShock 4, layout imersivo/tela cheia, metas de qualidade e uma interface para o relay de laboratório. O vídeo do PS4 ainda não está conectado.
 
