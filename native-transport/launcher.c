@@ -7,13 +7,14 @@
 #include <orbis/SysUtil.h>
 #include <orbis/UserService.h>
 #include "account_id.h"
+#include "instance_guard.h"
 #define TARGET "/data/payloads/bx-rp-transport.elf"
 #define TEMP TARGET ".part"
 static int install(void){
-    FILE *input=NULL,*out=NULL;unsigned char bytes[4096];size_t n,total=0;int result=0;struct stat st;
+    FILE *input=NULL,*out=NULL;unsigned char bytes[4096];size_t n,total=0;int result=0;struct stat st;BXInstanceGuard guard={.fd=-1};
     /* Never replace an actively authorized transport automatically. Stop it
        locally before upgrading; the installer cannot terminate other payloads. */
-    if(stat("/data/bx-rp-transport.running",&st)==0)return 0;
+    if(bx_instance_acquire(&guard,BX_GUARD_PATH)!=1)return 0;
     input=fopen("/app0/bx-rp-transport.elf","rb");if(!input)return 0;
     if(fread(bytes,1,4,input)!=4||memcmp(bytes,"\x7f""ELF",4))goto done;rewind(input);
     if(mkdir("/data/payloads",0755)!=0 && (stat("/data/payloads",&st)!=0||!S_ISDIR(st.st_mode)))goto done;
@@ -23,7 +24,10 @@ static int install(void){
     if(fclose(out)!=0){out=NULL;goto done;}out=NULL;
     if(rename(TEMP,TARGET)!=0)goto done;result=1;
 done:
-    if(input)fclose(input);if(out)fclose(out);if(!result)remove(TEMP);memset(bytes,0,sizeof(bytes));return result;
+    if(input)fclose(input);if(out)fclose(out);if(!result)remove(TEMP);
+    if(result)(void)remove("/data/bx-rp-transport.stop"); /* Only while no active process can hold the guard. */
+    bx_instance_release(&guard,BX_GUARD_PATH);
+    memset(bytes,0,sizeof(bytes));return result;
 }
 static void show_account(void){
     int32_t user;uint64_t account=0;char base64[13],notice[140];
@@ -41,7 +45,7 @@ static void show_account(void){
 int main(void){
     /* Opening this separate installer is local consent to install its payload.
        It never starts it automatically, so a game need not keep the PKG open. */
-    if(install())sceSysUtilSendSystemNotificationWithText(222,"BX Native: Payload instalado. Feche este app pelo menu PS. Inicie bx-rp-transport.elf pelo LaunchPad apos copiar a configuracao privada.");
+    if(install())sceSysUtilSendSystemNotificationWithText(222,"BX Native: Payload atualizado (v16). Feche este app. Inicie bx-rp-transport.elf pelo LaunchPad apos copiar a configuracao privada.");
     else sceSysUtilSendSystemNotificationWithText(222,"BX Native: Falha ao instalar payload. Nao inicie o transporte; consulte o guia.");
     show_account();
     for(;;)sleep(1);
