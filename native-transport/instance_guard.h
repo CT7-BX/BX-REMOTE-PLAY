@@ -1,0 +1,51 @@
+/* BX transport instance guard v2.
+ * Process-owned advisory lock: released by the kernel on crash/reboot.
+ * An empty legacy marker may be reclaimed ONLY if its mtime proves it
+ * predates the current boot. Otherwise fail closed to avoid two payloads.
+ * All modes and the PKG installer share this one path.
+ */
+#ifndef BX_INSTANCE_GUARD_H
+#define BX_INSTANCE_GUARD_H
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+#define BX_GUARD_PATH "/data/bx-rp-transport.running"
+#define BX_GUARD_MAGIC "BXLOCK2\n"
+typedef struct {int fd;} BXInstanceGuard;
+/* 1=acquired; 0=another v2 process holds it; -1=legacy/unknown owner;
+ * -2=filesystem/clock/locking error. Never remove unknown active locks. */
+static int bx_instance_acquire(BXInstanceGuard *guard,const char *path){
+    int fd,existed=0;struct stat st;struct flock lock;
+    if(!guard||!path)return -2;
+    guard->fd=-1;
+    fd=open(path,O_RDWR|O_CREAT|O_EXCL,0600);
+    if(fd<0){if(errno!=EEXIST)return -2;existed=1;fd=open(path,O_RDWR);if(fd<0)return -2;}
+    memset(&lock,0,sizeof(lock));lock.l_type=F_WRLCK;lock.l_whence=SEEK_SET;
+    if(fcntl(fd,F_SETLK,&lock)<0){int err=errno;close(fd);return err==EACCES||err==EAGAIN?0:-2;}
+    if(fstat(fd,&st)!=0){close(fd);return -2;}
+    if(existed && st.st_size==0){
+        /* Legacy v15 used O_EXCL and kept an EMPTY marker without any OS lock.
+         * Never assume a current-boot legacy marker is stale. */
+        struct timespec uptime;time_t wall=time(NULL);
+        if(wall<=0||clock_gettime(CLOCK_MONOTONIC,&uptime)!=0||uptime.tv_sec<0
+           ||st.st_mtime >= wall-uptime.tv_sec-2){close(fd);return -1;}
+    }else if(existed){
+        char magic[sizeof(BX_GUARD_MAGIC)-1];
+        if(st.st_size!=(off_t)sizeof(magic)||lseek(fd,0,SEEK_SET)<0||
+           read(fd,magic,sizeof(magic))!=(ssize_t)sizeof(magic)||
+           memcmp(magic,BX_GUARD_MAGIC,sizeof(magic))!=0){close(fd);return -1;}
+    }
+    if(ftruncate(fd,0)!=0||lseek(fd,0,SEEK_SET)<0||
+       write(fd,BX_GUARD_MAGIC,sizeof(BX_GUARD_MAGIC)-1)!=(ssize_t)(sizeof(BX_GUARD_MAGIC)-1)){
+        close(fd);return -2;
+    }
+    guard->fd=fd;return 1;
+}
+static void bx_instance_release(BXInstanceGuard *guard,const char *path){
+    if(guard&&guard->fd>=0){(void)unlink(path);(void)close(guard->fd);guard->fd=-1;}
+}
+#endif
