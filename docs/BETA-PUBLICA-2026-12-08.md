@@ -23,6 +23,14 @@ Os executáveis experimentais são gerados pelos workflows `.github/workflows/na
 
 **Não distribua arquivo .cfg preenchido, tokens privados, Account-ID, PIN, registro exportado nem informações da conta PSN.** Só compartilhe binários, hashes, fontes e instruções públicas. A versão de diagnóstico `pair-test-v0.25` **não** é o mesmo instalador de transporte.
 
+## Importante: o relay hospedado não é multiusuário
+
+A interface web é pública, mas **as sessões de jogo continuam protegidas** por `BX_CONSOLE_KEY` e `BX_PLAYER_KEY`. O relay atual usa uma única sala lógica `owner-console`, com chaves globais de um proprietário; ele **não é uma plataforma multitenant para todos conectarem seus PS4s ao mesmo servidor**.
+
+**Não compartilhe a chave de jogador do proprietário com testadores públicos.** O acesso aberto à página não autoriza usar a sessão do console do dono do serviço. Para testes com outros consoles, cada participante precisa de credenciais e ambiente de relay isolados, ou de um fluxo de convites individualizado que ainda não foi implementado. Não publique essas credenciais em comentários, issues, lives ou vídeos.
+
+Por isso, esta distribuição é **uma beta técnica pública com binários e código-fonte**, não uma promessa de conexão imediata para qualquer usuário sem configuração.
+
 ## Condições para participação e segurança
 
 - Faça backup dos dados de jogos e das configurações importantes antes de testar software experimental.
