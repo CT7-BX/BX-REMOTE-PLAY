@@ -53,8 +53,20 @@ jobs:
           if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
             mkdir -p previous
             gh release download "$TAG" --repo "$GH_REPO" --pattern "$FILENAME" --dir previous
-            echo "$EXPECTED  previous/$FILENAME" | sha256sum -c -
-            echo "Matching immutable release already exists."
+            manifest="$(gh api "repos/$GH_REPO/contents/remote/update.txt" --jq '.content' | base64 -d)"
+            version_in_manifest="$(printf '%s\n' "$manifest" | sed -n 's/^version=//p')"
+            hash_in_manifest="$(printf '%s\n' "$manifest" | sed -n 's/^sha256=//p')"
+            if test "$version_in_manifest" = "${TAG#pair-test-v}"; then
+              [[ "$hash_in_manifest" =~ ^[0-9a-f]{64}$ ]]
+              echo "$hash_in_manifest  previous/$FILENAME" | sha256sum -c -
+              if test "$EXPECTED" != "$hash_in_manifest"; then
+                echo "::notice::O tag antigo e o manifesto permanecem imutáveis; o PKG recompilado possui hash diferente e não substituirá a release."
+              fi
+            else
+              echo "::error::O tag já existe mas não é a versão vigente no manifesto; revisão manual necessária."
+              exit 1
+            fi
+            echo "Existing release and published manifest match. No republishing."
           else
             gh release create "$TAG" "release/$FILENAME" release/SHA256SUMS \
               --repo "$GH_REPO" --target "$SOURCE_SHA" \
