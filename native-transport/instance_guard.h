@@ -31,8 +31,12 @@ static int bx_instance_acquire(BXInstanceGuard *guard,const char *path){
      * host process could otherwise acquire the same lock. BSD flock is bound
      * to the open file description and rejects the second descriptor. */
     if(flock(fd,LOCK_EX|LOCK_NB)<0){int err=errno;close(fd);return err==EWOULDBLOCK||err==EAGAIN?0:-2;}
-    if(fstat(fd,&st)!=0){close(fd);return -2;}
-    if(existed && st.st_size==0){
+    /* The OpenOrbis stat layout can misreport st_size on real consoles.
+     * Use the file descriptor's seek position to obtain actual file length.
+     * fstat remains necessary only for the conservative legacy mtime check. */
+    off_t bytes=lseek(fd,0,SEEK_END);
+    if(bytes<0 || fstat(fd,&st)!=0){close(fd);return -2;}
+    if(existed && bytes==0){
         /* Legacy v15 used O_EXCL and kept an EMPTY marker without any OS lock.
          * Never assume a current-boot legacy marker is stale. */
         struct timespec uptime;time_t wall=time(NULL);
@@ -40,7 +44,7 @@ static int bx_instance_acquire(BXInstanceGuard *guard,const char *path){
            ||st.st_mtime >= wall-uptime.tv_sec-2){close(fd);return -1;}
     }else if(existed){
         char magic[sizeof(BX_GUARD_MAGIC)-1];
-        if(st.st_size!=(off_t)sizeof(magic)||lseek(fd,0,SEEK_SET)<0||
+        if(bytes!=(off_t)sizeof(magic)||lseek(fd,0,SEEK_SET)<0||
            read(fd,magic,sizeof(magic))!=(ssize_t)sizeof(magic)||
            memcmp(magic,BX_GUARD_MAGIC,sizeof(magic))!=0){close(fd);return -1;}
     }

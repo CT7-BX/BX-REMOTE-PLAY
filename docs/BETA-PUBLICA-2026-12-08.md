@@ -1,5 +1,11 @@
 # BX-REMOTE-PLAY — Beta pública experimental (08/12/2026)
 
+## Atualização R3 — diagnóstico aprimorado
+
+O [pacote R3](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r3) inclui o instalador **v0.03**, com aviso de status e saída para o menu PS4 após a instalação. Se ocorrer erro, consulte `/data/bx-rp-install-report.txt`; esse relatório não inclui PIN nem tokens. O cliente web distingue tela preta sem vídeo recebido de vídeo recebido sem quadro decodificado. Esses são **diagnósticos**, não uma garantia de que a transmissão ou a instalação já foi validada em seu console.
+
+O PKG não tem uma tela de jogo. Se não retornar ao menu, pressione PS e feche o app. Não execute duas instâncias do payload nem distribua as chaves do relay.
+
 ## Atualização R2 — recomendada para novos testes
 
 **[Release R2](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r2)**: PKG BRPM00002 v0.02 inclui stream v16 com guarda contra instâncias duplicadas e recuperação segura de bloqueio após queda/reboot. O cliente v17 e modo direto v11 continuam experimentais. Ao atualizar do v15, reinicie normalmente o PS4, instale o PKG R2, feche o instalador e inicie o arquivo `/data/payloads/bx-rp-transport.elf` uma vez. A tela do cliente hospedado pode ainda mostrar texto da beta anterior; o relatório no PS4 deve indicar `build=v16` após iniciar a atualização.

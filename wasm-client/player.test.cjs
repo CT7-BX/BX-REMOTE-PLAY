@@ -176,3 +176,20 @@ test('custom bitrate is passed unchanged and invalid settings cannot start a ses
 test('video loss diagnostics count only bounded native loss values and reset for a new playback',async()=>{
  const h=harness(),v=videoHarness(h);let now=1000;h.context.Date={now:()=>now};await beginPlayback(h);v.feed();const key=[0,0,1,0x67,100,0,40,0,0,1,0x68,1,0,0,1,0x65,2];h.context.Module.HEAPU8.set(key);h.context.Module.onVideo(0,key.length,3);h.context.Module.onVideo(0,key.length,-1);h.context.Module.onVideo(0,key.length,Infinity);h.context.Module.onVideo(0,key.length,999999);const canvas=h.element('screen');canvas.getContext=()=>({drawImage(){}});now+=500;v.decoders[0].callbacks.output({displayWidth:640,displayHeight:360,close(){}});assert.match(h.element('metrics').textContent,/Quadros perdidos: 3/);h.context.Module.onEvent('quit',0);await flush();await h.element('play').onclick();v.feed();now+=500;v.decoders.at(-1).callbacks.output({displayWidth:640,displayHeight:360,close(){}});assert.match(h.element('metrics').textContent,/Quadros perdidos: 0/);
 });
+
+
+test('black video diagnostics distinguish absent packets from undecodable packets without deleting registration',async()=>{
+  const absent=harness();await beginPlayback(absent);
+  absent.context.Date={now:()=>Date.now()+20000};
+  const check=absent.intervals.get(1500);
+  assert.equal(typeof check,'function');check();
+  assert.match(absent.element('status').textContent,/nenhum pacote de vídeo/);
+  assert.equal(absent.saved.value,null);
+  const undecoded=harness();await beginPlayback(undecoded);
+  undecoded.context.Module.HEAPU8=Uint8Array.from([0,0,1,0x41,0x01]);
+  undecoded.context.Module.onVideo(0,5);
+  undecoded.context.Date={now:()=>Date.now()+20000};
+  undecoded.intervals.get(1500)();
+  assert.match(undecoded.element('status').textContent,/H\.264/);
+  assert.match(undecoded.element('status').textContent,/registro foi preservado/);
+});
