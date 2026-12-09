@@ -17,6 +17,7 @@ typedef enum {
  BX_HEALTH_RELAY_STALLED,
  BX_HEALTH_INSTALL_FAILED,
  BX_HEALTH_VIDEO_NOT_RECEIVED,
+ BX_HEALTH_INSTALLED_PENDING_START,
  BX_HEALTH_UNKNOWN
 } BXHealthCode;
 typedef struct {
@@ -54,13 +55,14 @@ static int bx_health_read(const char *path,char *buf,size_t cap){
  fclose(f);buf[n]=0;return 1;
 }
 static BXHealth bx_health_from_reports(const char *transport,const char *guard,const char *install){
- BXHealth h={.code=BX_HEALTH_UNKNOWN,.installation_status=-1},x;
+ BXHealth h={.code=BX_HEALTH_UNKNOWN,.installation_status=-1};
  char temp[32],status[48];
- (void)x;
  if(install&&bx_health_value(install,"status",status,sizeof(status))){
-   if(strcmp(status,"installed")&&strcmp(status,"never_started")){
-     h.code=BX_HEALTH_INSTALL_FAILED;
+   if(strcmp(status,"never_started")){
      if(bx_health_value(install,"status_code",temp,sizeof(temp)))h.installation_status=atoi(temp);
+     h.code=!strcmp(status,"installed")?BX_HEALTH_INSTALLED_PENDING_START:BX_HEALTH_INSTALL_FAILED;
+     /* A successful installation does not prove a stream is active.
+      * Avoid reporting obsolete state from a previous ELF log. */
      return h;
    }
  }
@@ -90,6 +92,7 @@ static const char *bx_health_action(BXHealthCode code){
  case BX_HEALTH_RELAY_STALLED:return "stop_session_then_restart_once_collect_report";
  case BX_HEALTH_INSTALL_FAILED:return "check_installer_report_do_not_delete_registration";
  case BX_HEALTH_VIDEO_NOT_RECEIVED:return "check_browser_decoder_and_transport";
+ case BX_HEALTH_INSTALLED_PENDING_START:return "launch_installed_payload_once_then_check_transport";
  default:return "collect_new_report_without_credentials";
  }
 }
