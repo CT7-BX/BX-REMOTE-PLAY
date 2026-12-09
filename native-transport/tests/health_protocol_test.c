@@ -14,7 +14,7 @@ int main(void){
  assert(h.code==BX_HEALTH_ALREADY_RUNNING);
  h=bx_health_from_reports("phase=session_active\n",NULL,"status=copy_or_sync_failed\nstatus_code=5\n");
  assert(h.code==BX_HEALTH_INSTALL_FAILED&&h.installation_status==5);
- h=bx_health_from_reports("phase=already_running_or_stale_lock\\n",NULL,"status=installed\\nstatus_code=0\\n");
+ h=bx_health_from_reports("phase=already_running_or_stale_lock\n",NULL,"status=installed\nstatus_code=0\n");
  assert(h.code==BX_HEALTH_INSTALLED_PENDING_START&&h.installation_status==0);
  h=bx_health_from_reports("phase=configuration_required\n",NULL,NULL);
  assert(h.code==BX_HEALTH_NEEDS_CONFIG);
