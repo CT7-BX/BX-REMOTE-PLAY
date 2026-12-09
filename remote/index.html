@@ -303,12 +303,12 @@
           <span class="bx-panel-note">Escolha uma função abaixo. O vínculo e os testes não iniciam automaticamente uma transmissão dos jogos.</span>
           <details class="relay-config pkg-updates" id="nativeUpdatePanel" open>
             <summary>BX Native — atualização e diagnóstico automáticos</summary>
-            <p class="field-note">Consulta automática da última beta pública nativa (BRPM00002). Só aceita links oficiais e um SHA-256 declarado pelo GitHub. <strong>O site não pode instalar PKGs no PS4 sozinho</strong>: a instalação exige um gerenciador autorizado no próprio console.</p>
+            <p class="field-note">Consulta automática da última beta pública nativa (BRPM00002). Só aceita links oficiais e mostra o SHA-256 declarado pelo GitHub. O arquivo precisa ser conferido antes da instalação. <strong>O site não pode instalar PKGs no PS4 sozinho</strong>: a instalação exige um gerenciador autorizado no próprio console.</p>
             <p id="nativeUpdateStatus" role="status" aria-live="polite">Carregando atualizações…</p>
             <p class="field-note"><strong>SHA-256:</strong> <code id="nativeUpdateHash">Não consultado</code></p>
             <div class="toolbar-left">
               <button type="button" id="nativeUpdateCheck" class="action plain">Verificar novamente</button>
-              <a id="nativeUpdateDownload" class="action primary" target="_blank" rel="noopener noreferrer" hidden>Baixar atualização nativa verificada</a>
+              <a id="nativeUpdateDownload" class="action primary" target="_blank" rel="noopener noreferrer" hidden>Baixar atualização nativa oficial</a>
               <a id="nativeUpdateRelease" class="action plain" target="_blank" rel="noopener noreferrer" hidden>Ver notas da release</a>
             </div>
             <p class="field-note"><strong>Reparo local:</strong> o PKG gera <code>/data/bx-rp-health-report.txt</code> com o diagnóstico sem tokens. Apenas correções conhecidas e seguras são automáticas; erros desconhecidos precisam de análise, não de alterações arbitrárias.</p>
