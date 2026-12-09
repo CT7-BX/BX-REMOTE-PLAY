@@ -30,8 +30,8 @@
     temporary_file_unavailable:'Não foi possível criar o arquivo temporário. Confira armazenamento e permissões.',
     atomic_rename_failed:'Não foi possível concluir a instalação. O ELF antigo foi preservado.',
     payload_directory_unavailable:'A pasta de payloads não pôde ser criada. Confira o ambiente homebrew.',
-    legacy_lock_needs_restart:'Marcador antigo. Reinicie o console para encerrar o payload anterior com segurança.',
-    guard_filesystem_error:'Falha no bloqueio do serviço. Não force duas instâncias; preserve o relatório.'
+    guard_filesystem_error:'Falha no bloqueio do serviço. Não force duas instâncias; preserve o relatório.',
+    launch_installed_payload_once_then_check_transport:'Instalação concluída; inicie o serviço uma única vez pelo LaunchPad e confira o relatório de transporte.'
   });
   function parse(text){
     if(typeof text!=='string'||text.length>8192)throw Error('invalid_report');
