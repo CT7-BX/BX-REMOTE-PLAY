@@ -4,6 +4,12 @@ Objetivo: PS4 → iPhone/Android na LAN e pela internet, sem PC/Mac ou celular
 em casa como ponte. O PKG instala um processo separado que encaminha o
 Remote Play nativo do console. Não captura a GPU nem altera BX-HEN.
 
+## Atualização Beta R4 — diagnóstico local e protocolo de reparo (08/12/2026)
+
+O instalador BRPM00002 **v0.04** passa a ler os relatórios locais do transporte, da trava e da instalação para gerar `/data/bx-rp-health-report.txt`. O arquivo mostra um código e uma ação segura sugerida, sem chaves ou logs completos. O site oferece análise local desse arquivo e procura automaticamente a release nativa mais recente (sem instalar no console).
+
+**O reparo não é universal.** A R4 recupera apenas arquivos temporários do BX e falhas previamente identificadas; não executa comandos arbitrários recebidos do servidor e não altera os arquivos de conta. A atualização automática de PKG no PS4 continua pendente de agente residente e testes físicos. Consulte [protocolo e limitações](../docs/HEALTH-OTA-R4.md).
+
 ## Atualização Beta R3 — instalador de diagnóstico (08/12/2026)
 
 O novo PKG **BRPM00002 v0.03** instala o mesmo stream **v16** da R2. O instalador R2 mostrava uma mensagem genérica e permanecia aberto com a tela preta. O R3 informa a causa, grava em `/data/bx-rp-install-report.txt` os campos `status`, `status_code`, `os_error` e `bytes` (sem credenciais) e tenta voltar para a tela inicial do PS4 após a notificação. Se o retorno não funcionar no console, pressione PS e feche o app pelo menu. **A tela do PKG não é a transmissão do jogo.**
