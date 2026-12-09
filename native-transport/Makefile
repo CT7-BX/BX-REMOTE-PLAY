@@ -6,7 +6,7 @@ CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -std=gnu11 -Wal
 OBJECTS := $(OUT)/main.o $(OUT)/bridge.o $(OUT)/socket_adapter.o $(OUT)/pair_config.o $(OUT)/pair_protocol.o
 LIBS := -lc -lkernel -lSceNet -lSceSsl -lSceHttp
 all: bx-rp-transport.elf
-$(OUT)/%.o: %.c bridge.h socket_adapter.h account_id.h instance_guard.h installer_core.h
+$(OUT)/%.o: %.c bridge.h socket_adapter.h account_id.h instance_guard.h installer_core.h health_protocol.h
 	@mkdir -p $(OUT)
 	$(CC) $(CFLAGS) $< -o $@
 bx-rp-transport.elf: instance_guard.h main.c https_client.c https_client.h bridge.c socket_adapter.c payload.mk tls_roots.h bridge.h socket_adapter.h ../native-pair/pair_config.c ../native-pair/pair_protocol.c
@@ -21,7 +21,7 @@ sce_sys/param.sfo:
 	@mkdir -p sce_sys
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_new $@
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ APP_TYPE --type Integer --maxsize 4 --value 1
-	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ APP_VER --type Utf8 --maxsize 8 --value '0.03'
+	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ APP_VER --type Utf8 --maxsize 8 --value '0.04'
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ ATTRIBUTE --type Integer --maxsize 4 --value 0
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ CATEGORY --type Utf8 --maxsize 4 --value 'gd'
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ CONTENT_ID --type Utf8 --maxsize 48 --value '$(CONTENT_ID)'
@@ -29,7 +29,7 @@ sce_sys/param.sfo:
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ SYSTEM_VER --type Integer --maxsize 4 --value 0
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ TITLE --type Utf8 --maxsize 128 --value 'BX Native - Remote Play Transport'
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ TITLE_ID --type Utf8 --maxsize 12 --value 'BRPM00002'
-	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ VERSION --type Utf8 --maxsize 8 --value '0.03'
+	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" sfo_setentry $@ VERSION --type Utf8 --maxsize 8 --value '0.04'
 pkg: eboot.bin bx-rp-transport.elf sce_sys/param.sfo
 	"$(SDK)/bin/$(PLATFORM)/create-gp4" -out pkg.gp4 --content-id=$(CONTENT_ID) --files "eboot.bin bx-rp-transport.elf sce_sys/param.sfo sce_sys/icon0.png sce_sys/about/right.sprx sce_module/libc.prx sce_module/libSceFios2.prx"
 	"$(SDK)/bin/$(PLATFORM)/PkgTool.Core" pkg_build pkg.gp4 .
