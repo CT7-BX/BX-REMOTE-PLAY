@@ -45,6 +45,8 @@ jobs:
           /tmp/bx-instance-guard-test
           cc -std=gnu11 -Wall -Wextra -Werror native-transport/tests/installer_core_test.c -o /tmp/bx-installer-core-test
           /tmp/bx-installer-core-test
+          cc -std=gnu11 -Wall -Wextra -Werror native-transport/tests/health_protocol_test.c -o /tmp/bx-health-protocol-test
+          /tmp/bx-health-protocol-test
           cc -std=c11 -Wall -Wextra -Werror -pedantic wasm-client/net-queue-test.c -o /tmp/net-queue-test
           /tmp/net-queue-test
           node --test native-transport/relay/*.test.mjs wasm-client/*.test.cjs relay/tests/native-stream-server.test.mjs
@@ -147,7 +149,7 @@ jobs:
           if grep -qE "libSce(Ssl|Http|Pad|UserService)" native-transport/direct-dynamic.txt; then exit 1; fi
           sha256sum native-transport/bx-rp-direct-v11.elf > native-transport/direct.sha256
           mkdir -p native-transport/build/direct/deps/bx-source/native-transport native-transport/build/direct/deps/bx-source/native-pair
-          cp native-transport/direct_main.c native-transport/instance_guard.h native-transport/bridge.* native-transport/socket_adapter.* native-transport/https_client.* native-transport/tls_roots.h native-transport/payload.mk native-transport/COPYING native-transport/build/direct/deps/bx-source/native-transport/
+          cp native-transport/direct_main.c native-transport/instance_guard.h native-transport/health_protocol.h native-transport/installer_core.h native-transport/bridge.* native-transport/socket_adapter.* native-transport/https_client.* native-transport/tls_roots.h native-transport/payload.mk native-transport/COPYING native-transport/build/direct/deps/bx-source/native-transport/
           cp -R native-transport/direct native-transport/build/direct/deps/bx-source/native-transport/
           cp native-pair/pair_config.* native-pair/pair_protocol.* native-transport/build/direct/deps/bx-source/native-pair/
           tar -czf native-transport/direct-corresponding-source.tar.gz -C native-transport/build/direct/deps .
@@ -311,11 +313,13 @@ jobs:
           (cd _client && zip -q -r "../beta/BX-REMOTE-PLAY-CLIENT-v17-experimental.zip" .)
           (cd beta && sha256sum *.pkg *.elf *.zip > SHA256SUMS)
           cat > beta/RELEASE-NOTES.md <<'EOF'
-          # BX-REMOTE-PLAY — Beta pública R3 experimental (08/12/2026)
+          # BX-REMOTE-PLAY — Beta pública R4 experimental (08/12/2026)
           **PRÉ-LANÇAMENTO PARA TESTES. NÃO É UMA VERSÃO ESTÁVEL.**
           O GitHub Actions compila e executa testes automatizados, mas não comprova compatibilidade com PS4 físico, ausência de CE-34878-0, controle e áudio em todas as redes.
-          - Instalador PS4 BRPM00002 v0.03 contém o mesmo payload stream v16 do ELF disponibilizado separadamente; não ativa automaticamente o serviço.
+          - Instalador PS4 BRPM00002 v0.04 contém o mesmo payload stream v16 do ELF disponibilizado separadamente; não ativa automaticamente o serviço.
           - O instalador R3 registra status de erro em /data/bx-rp-install-report.txt, preserva o arquivo ELF antigo caso a instalação falhe e tenta retornar ao menu PS4.
+          - O instalador R4 gera /data/bx-rp-health-report.txt a partir de logs locais limitados e sem credenciais. Correções automáticas limitadas a arquivos temporários do próprio BX.
+          - O site verifica automaticamente lançamentos oficiais e seus hashes SHA256, mas ainda não controla a instalação de PKG remotamente.
           - Ao migrar do v15, desligue o PS4 normalmente uma vez antes de instalar e iniciar o novo serviço.
           - Serviço stream v16 (relay; trava de processo recuperável) e serviço direto v11 (somente LAN) são alternativas; não executar ambos.
           - Cliente web v17, áudio/vídeo/controles e 60 fps são experimentais.
@@ -330,8 +334,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view beta-2026-12-08-r3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if gh release view beta-2026-12-08-r4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "A beta de 08/12 já existe; manter arquivos e histórico sem sobrescrever."
             exit 0
           fi
-          gh release create beta-2026-12-08-r3 beta/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "BX-REMOTE-PLAY — Beta R3 (instalador e diagnóstico) 08/12/2026" --notes-file beta/RELEASE-NOTES.md
+          gh release create beta-2026-12-08-r4 beta/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title "BX-REMOTE-PLAY — Beta R4 (diagnóstico e atualizações verificadas) 08/12/2026" --notes-file beta/RELEASE-NOTES.md
