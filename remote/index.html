@@ -312,6 +312,9 @@
               <a id="nativeUpdateRelease" class="action plain" target="_blank" rel="noopener noreferrer" hidden>Ver notas da release</a>
             </div>
             <p class="field-note"><strong>Reparo local:</strong> o PKG gera <code>/data/bx-rp-health-report.txt</code> com o diagnóstico sem tokens. Apenas correções conhecidas e seguras são automáticas; erros desconhecidos precisam de análise, não de alterações arbitrárias.</p>
+            <label class="field" for="healthLogUpload">Analisar um relatório do PS4 no navegador (sem enviar dados)</label>
+            <input id="healthLogUpload" type="file" accept=".txt,text/plain">
+            <p id="healthLogAnalysis" role="status" aria-live="polite">Selecione bx-rp-health-report.txt, bx-rp-install-report.txt ou bx-rp-transport-report.txt. Revise o conteúdo antes: nunca compartilhe informações privadas.</p>
           </details>
           <details class="relay-config pkg-updates" id="pkgUpdatesSection">
             <summary>Atualizar PKG do PS4 — versão oficial</summary>
@@ -668,6 +671,7 @@
   <script src="./first-tests.js"></script>
   <script src="./pkg-updates.js?v=0.21"></script>
   <script src="./native-updates.js?v=0.01"></script>
+  <script src="./health-center.js?v=0.01"></script>
   <script src="./input-transport.js?v=0.27"></script>
   <script src="./bridge-p2p.js?v=0.27"></script>
   <script src="./p2p-viewer.js?v=0.27"></script>
