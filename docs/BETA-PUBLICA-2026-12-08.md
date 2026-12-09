@@ -1,5 +1,11 @@
 # BX-REMOTE-PLAY — Beta pública experimental (08/12/2026)
 
+## Atualização R4 — central de diagnóstico e atualização
+
+A [Beta R4](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r4) inclui um protocolo de leitura de erros locais e relatório de saúde em `/data/bx-rp-health-report.txt`. O site pode analisar o arquivo localmente e verificar automaticamente se há uma release nativa nova com URL oficial e digest publicado.
+
+**Não há instalação automática do PKG em segundo plano no PS4.** O download pelo site não executa comandos no console. Veja os detalhes em [Health & Updates](HEALTH-OTA-R4.md).
+
 ## Atualização R3 — diagnóstico aprimorado
 
 O [pacote R3](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r3) inclui o instalador **v0.03**, com aviso de status e saída para o menu PS4 após a instalação. Se ocorrer erro, consulte `/data/bx-rp-install-report.txt`; esse relatório não inclui PIN nem tokens. O cliente web distingue tela preta sem vídeo recebido de vídeo recebido sem quadro decodificado. Esses são **diagnósticos**, não uma garantia de que a transmissão ou a instalação já foi validada em seu console.

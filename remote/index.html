@@ -173,9 +173,9 @@
         <p>Prepare o PS4, escolha como deseja se conectar e acompanhe o que realmente está disponível. A imagem direta dos jogos no BX ainda precisa de um cliente Remote Play; os testes não simulam streaming.</p>
       </div>
       <aside id="nativePublicBeta" role="region" aria-label="Beta pública do Remote Play nativo" style="background:#191923;border:1px solid #915161;border-radius:14px;padding:16px;margin:12px 0 22px;color:#f5f1f5">
-        <strong>Beta R3 — diagnóstico do instalador · 08/12/2026</strong>
+        <strong>Beta R4 — reparo e atualizações · 08/12/2026</strong>
         <p>Quer testar o cliente PS4 → celular sem computador? O cliente nativo v17 e o novo transporte PS4 v16 estão em testes separados deste painel de diagnóstico. O funcionamento em cada PS4, áudio, controles e estabilidade ainda precisa de validação. Não compartilhe chaves, PIN ou dados da conta. O relay público permanece vinculado a um proprietário e não permite múltiplas contas independentes; para testar com outro PS4 é necessário um ambiente isolado.</p>
-        <p><a href="https://bx-native-stream.4rt949zpj8.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir o cliente nativo experimental</a> · <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/BETA-PUBLICA-2026-12-08.md" target="_blank" rel="noopener noreferrer">Guia e limitações da beta</a> · <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r3" target="_blank" rel="noopener noreferrer">Pacotes de teste (quando publicados)</a></p>
+        <p><a href="https://bx-native-stream.4rt949zpj8.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir o cliente nativo experimental</a> · <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/BETA-PUBLICA-2026-12-08.md" target="_blank" rel="noopener noreferrer">Guia e limitações da beta</a> · <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r4" target="_blank" rel="noopener noreferrer">Pacotes de teste (quando publicados)</a></p>
       </aside>
       <section class="bx-command-center" id="bxCommandCenter" aria-label="Central de conexão BX">
         <div class="bx-cockpit-main">
@@ -301,6 +301,21 @@
         <aside class="panel" id="sessionPanel" aria-label="Configurações da sessão">
           <h2>Central de controle</h2>
           <span class="bx-panel-note">Escolha uma função abaixo. O vínculo e os testes não iniciam automaticamente uma transmissão dos jogos.</span>
+          <details class="relay-config pkg-updates" id="nativeUpdatePanel" open>
+            <summary>BX Native — atualização e diagnóstico automáticos</summary>
+            <p class="field-note">Consulta automática da última beta pública nativa (BRPM00002). Só aceita links oficiais e mostra o SHA-256 declarado pelo GitHub. O arquivo precisa ser conferido antes da instalação. <strong>O site não pode instalar PKGs no PS4 sozinho</strong>: a instalação exige um gerenciador autorizado no próprio console.</p>
+            <p id="nativeUpdateStatus" role="status" aria-live="polite">Carregando atualizações…</p>
+            <p class="field-note"><strong>SHA-256:</strong> <code id="nativeUpdateHash">Não consultado</code></p>
+            <div class="toolbar-left">
+              <button type="button" id="nativeUpdateCheck" class="action plain">Verificar novamente</button>
+              <a id="nativeUpdateDownload" class="action primary" target="_blank" rel="noopener noreferrer" hidden>Baixar atualização nativa oficial</a>
+              <a id="nativeUpdateRelease" class="action plain" target="_blank" rel="noopener noreferrer" hidden>Ver notas da release</a>
+            </div>
+            <p class="field-note"><strong>Reparo local:</strong> o PKG gera <code>/data/bx-rp-health-report.txt</code> com o diagnóstico sem tokens. Apenas correções conhecidas e seguras são automáticas; erros desconhecidos precisam de análise, não de alterações arbitrárias.</p>
+            <label class="field" for="healthLogUpload">Analisar um relatório do PS4 no navegador (sem enviar dados)</label>
+            <input id="healthLogUpload" type="file" accept=".txt,text/plain">
+            <p id="healthLogAnalysis" role="status" aria-live="polite">Selecione bx-rp-health-report.txt, bx-rp-install-report.txt ou bx-rp-transport-report.txt. Revise o conteúdo antes: nunca compartilhe informações privadas.</p>
+          </details>
           <details class="relay-config pkg-updates" id="pkgUpdatesSection">
             <summary>Atualizar PKG do PS4 — versão oficial</summary>
             <p class="field-note">Consulte o último pacote publicado no GitHub. O site pode indicar a versão e abrir o download, mas <strong>não pode instalar remotamente no PS4</strong> nem saber qual versão está instalada.</p>
@@ -655,6 +670,8 @@
   <script src="./pair-client.js?v=0.29"></script>
   <script src="./first-tests.js"></script>
   <script src="./pkg-updates.js?v=0.21"></script>
+  <script src="./native-updates.js?v=0.01"></script>
+  <script src="./health-center.js?v=0.01"></script>
   <script src="./input-transport.js?v=0.27"></script>
   <script src="./bridge-p2p.js?v=0.27"></script>
   <script src="./p2p-viewer.js?v=0.27"></script>

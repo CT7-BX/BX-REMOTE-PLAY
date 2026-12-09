@@ -1,4 +1,4 @@
-/* BX PS4 installer (diagnostic build R3). One-shot app, not a video player.
+/* BX PS4 installer (health build R4). One-shot app, not a video player.
  * Install only our own ELF; no HEN or PS4 firmware changes.
  */
 #include <stdio.h>
@@ -12,6 +12,7 @@
 #include "account_id.h"
 #include "instance_guard.h"
 #include "installer_core.h"
+#include "health_protocol.h"
 #define TARGET_DIR "/data/payloads"
 #define TARGET TARGET_DIR "/bx-rp-transport.elf"
 #define TEMP TARGET ".part"
@@ -21,7 +22,7 @@
 static void install_report(BXInstallResult result){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R3\nversion=0.03\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nprivate_data=none\n",
+    fprintf(f,"BX Native installer R4\nversion=0.04\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nprivate_data=none\n",
         bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes);
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
 }
@@ -46,6 +47,18 @@ static BXInstallResult install(void){
     install_report(result);
     return result;
 }
+/* Read only bounded, whitelisted fields. No credentials or full logs leave /data. */
+static void diagnose(void){
+ char transport[2048]={0},guard[512]={0},install_log[512]={0};
+ (void)bx_health_read("/data/bx-rp-transport-report.txt",transport,sizeof(transport));
+ (void)bx_health_read("/data/bx-rp-transport-guard.txt",guard,sizeof(guard));
+ (void)bx_health_read(REPORT,install_log,sizeof(install_log));
+ BXHealth health=bx_health_from_reports(transport,guard,install_log);
+ bx_health_write("/data/bx-rp-health-report.txt",&health);
+ memset(transport,0,sizeof(transport));
+ memset(guard,0,sizeof(guard));
+ memset(install_log,0,sizeof(install_log));
+}
 static void show_account(void){
     int32_t user;uint64_t account=0;char base64[13],notice[140];
     int initialized=sceUserServiceInitialize(NULL);
@@ -60,12 +73,13 @@ static void show_account(void){
 }
 int main(void){
     BXInstallResult result=install();
+    diagnose();
     char notice[240];
     if(result.status==BX_INSTALL_OK){
-        sceSysUtilSendSystemNotificationWithText(222,"BX Native R3: Instalacao concluida (stream v16). Feche o instalador e inicie o ELF pelo LaunchPad.");
+        sceSysUtilSendSystemNotificationWithText(222,"BX Native R4: Instalacao concluida (stream v16). Feche o instalador e inicie o ELF pelo LaunchPad.");
         show_account();
     }else{
-        snprintf(notice,sizeof(notice),"BX Native R3: FALHA na instalacao (codigo %d, %s). Veja /data/bx-rp-install-report.txt",
+        snprintf(notice,sizeof(notice),"BX Native R4: FALHA na instalacao (codigo %d, %s). Veja /data/bx-rp-health-report.txt",
                  (int)result.status,bx_install_reason(result.status));
         sceSysUtilSendSystemNotificationWithText(222,notice);
         if(result.status==BX_INSTALL_LOCK_ACTIVE)
