@@ -1,4 +1,4 @@
-/* BX PS4 installer (diagnostic build R3). One-shot app, not a video player.
+/* BX PS4 installer (health build R4). One-shot app, not a video player.
  * Install only our own ELF; no HEN or PS4 firmware changes.
  */
 #include <stdio.h>
@@ -22,7 +22,7 @@
 static void install_report(BXInstallResult result){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R3\nversion=0.03\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nprivate_data=none\n",
+    fprintf(f,"BX Native installer R4\nversion=0.04\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nprivate_data=none\n",
         bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes);
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
 }
@@ -76,10 +76,10 @@ int main(void){
     diagnose();
     char notice[240];
     if(result.status==BX_INSTALL_OK){
-        sceSysUtilSendSystemNotificationWithText(222,"BX Native R3: Instalacao concluida (stream v16). Feche o instalador e inicie o ELF pelo LaunchPad.");
+        sceSysUtilSendSystemNotificationWithText(222,"BX Native R4: Instalacao concluida (stream v16). Feche o instalador e inicie o ELF pelo LaunchPad.");
         show_account();
     }else{
-        snprintf(notice,sizeof(notice),"BX Native R3: FALHA na instalacao (codigo %d, %s). Veja /data/bx-rp-health-report.txt",
+        snprintf(notice,sizeof(notice),"BX Native R4: FALHA na instalacao (codigo %d, %s). Veja /data/bx-rp-health-report.txt",
                  (int)result.status,bx_install_reason(result.status));
         sceSysUtilSendSystemNotificationWithText(222,notice);
         if(result.status==BX_INSTALL_LOCK_ACTIVE)
