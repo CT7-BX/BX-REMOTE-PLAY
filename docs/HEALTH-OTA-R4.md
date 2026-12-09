@@ -3,6 +3,8 @@
 ## Mecanismos implementados na R4
 
 1. O instalador BRPM00002 v0.04 lê **apenas campos explícitos** dos relatórios locais de instalação, trava e transporte. Gera `/data/bx-rp-health-report.txt` sem copiar chaves, PINs, account ID, IP ou conteúdo completo dos logs.
+O serviço **stream v16** também atualiza o relatório de saúde conforme muda de fase (conectando, aguardando sessão, ativo ou em reconexão). Assim, o status não depende exclusivamente de reabrir o instalador.
+
 2. O protocolo classifica estados como `configuration_required`, `already_running_or_stale_lock`, `legacy_lock_needs_restart`, `network_retry`, `wss_connect_retry`, `stream_ack_timeout`, `invalid_stream_response` e erros de cópia/instalação. Campos desconhecidos não causam execução de comandos.
 3. As **ações automáticas seguras já existentes** são: copiar ELF para `.part` e substituir por `rename` só depois da cópia válida; remover `.part` criado pelo próprio BX em caso de erro; limpar o marcador `.stop` somente quando o pacote é instalado com êxito e o bloqueio de transporte não está ativo; liberar o bloqueio ao encerrar o processo. Configuração/registro do jogador não são apagados.
 4. O site `remote/` ganhou um analisador opcional de relatórios de até 8 KB, que funciona **inteiramente no navegador**, e uma consulta automática às releases de `BRPM00002`. Só aceita URL canônica do repositório e digest `sha256` fornecido pelo GitHub.
