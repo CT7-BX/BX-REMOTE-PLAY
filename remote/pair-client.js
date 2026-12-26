@@ -374,8 +374,8 @@
   // QR flow: the PS4 encodes only its short-lived 8-digit pairing PIN.
   // Consume it once from the URL, remove it from browser history immediately,
   // and reuse the existing claim + on-console approval flow (no auto-approval).
-  const qrParams = new URLSearchParams(window.location.search);
-  const qrCode = qrParams.get("pair");
+  const qrMatch = /(?:^\\?|&)pair=(\\d{8})(?:&|$)/.exec(window.location.search || "");
+  const qrCode = qrMatch ? qrMatch[1] : null;
   if (qrCode && /^\\d{8}$/.test(qrCode)) {
     $("pairCode").value = qrCode;
     if ($("pairSection")) $("pairSection").open = true;
