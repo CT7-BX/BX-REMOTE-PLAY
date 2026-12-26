@@ -190,6 +190,7 @@ static void draw_frame(uint32_t *dst) {
     text(dst,100,825,"PROXIMA ACAO",2,pink,25);
     text(dst,100,865,ui.hint[0]?ui.hint:"AGUARDANDO LEITURA DO AGENTE",
          2,muted,78);
+    text(dst,100,925,ui.status,2,muted,80);
 
     if(ui.code[0]) {
         text(dst,1370,710,"CODIGO DE VINCULO",2,pink,26);
