@@ -197,3 +197,8 @@ body:not(.bridge-page) .relay-config summary{cursor:pointer}
 .bx-mode-options{grid-template-columns:minmax(0,1fr)!important;}
 .bx-mode-tab{grid-template-columns:40px minmax(0,1fr);align-items:center;}
 .bx-mode-tab small{grid-column:2;}
+
+/* Interface 0.29: single BX workflow at every viewport. */
+@media(max-width:1250px){.bx-mode-options{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:700px){.bx-mode-options{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:370px){.bx-mode-options{grid-template-columns:minmax(0,1fr)!important}}
