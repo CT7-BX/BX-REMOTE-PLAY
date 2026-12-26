@@ -347,18 +347,17 @@
       authorized = true;
       if (sessionTimer) clearTimeout(sessionTimer);
       sessionTimer = null;
-      updateRelayStatus("Relay autenticado, sem simulador", true);
+      updateRelayStatus("Canal BX autenticado; aguardando console", true);
       return;
     }
     if (!authorized) return;
     if (frame?.type === "peer") {
       peerConnected = Boolean(frame.connected);
-      updateRelayStatus(peerConnected ? "Simulador ligado ao relay" : "Relay sem simulador", true);
+      updateRelayStatus(peerConnected ? "Canal BX conectado" : "Canal BX aguardando console", true);
       return;
     }
     if (frame?.type === "status") {
-      log("Simulador: " + String(frame.state || "desconhecido").slice(0, 20) +
-          ". Nenhum PS4 real conectado.");
+      log("Estado do serviço BX: " + String(frame.state || "desconhecido").slice(0, 40) + ".");
       return;
     }
     if (frame?.type === "pong" && pings.has(frame.nonce)) {
@@ -399,7 +398,8 @@
       // WebSocket cannot set Authorization headers in browsers. Send the secret
       // in the first application-level frame, never in the URL.
       client.send(JSON.stringify({ type: "hello", role: "player", token: token }));
-      $("relayToken").value = "";
+      const tokenField = $("relayToken");
+      if (tokenField) tokenField.value = "";
     };
     client.onmessage = event => {
       if (ws !== client) return;
@@ -414,10 +414,12 @@
       if (ws === client) closeRelay("Sessão de laboratório encerrada.");
     };
   }
-  $("relayConnect").addEventListener("click", () => {
-    const endpoint = $("relayEndpoint").value.trim();
-    const token = $("relayToken").value;
-    $("relayToken").value = "";
+  const relayConnectButton = $("relayConnect");
+  if (relayConnectButton) relayConnectButton.addEventListener("click", () => {
+    const endpoint = $("relayEndpoint")?.value.trim();
+    const token = $("relayToken")?.value;
+    const tokenField = $("relayToken");
+    if (tokenField) tokenField.value = "";
     connectRelay(endpoint, token);
   });
   window.addEventListener("bxremote:paired", event => {
@@ -425,7 +427,8 @@
     const token = event.detail?.playerToken;
     connectRelay(endpoint, token);
   });
-  $("relayDisconnect").addEventListener("click", () => closeRelay("Desconectado manualmente."));
+  const relayDisconnectButton = $("relayDisconnect");
+  if (relayDisconnectButton) relayDisconnectButton.addEventListener("click", () => closeRelay("Desconectado manualmente."));
 
   function maybeSend(forceNeutral) {
     if (!ws || !authorized || !peerConnected || ws.readyState !== WebSocket.OPEN) return;
