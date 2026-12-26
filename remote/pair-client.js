@@ -1,4 +1,4 @@
-/* BX-REMOTE-PLAY browser pairing — PS4 HTTP pilot or simulated relay.
+/* BX-REMOTE-PLAY browser pairing — experimental BX service.
  * Tokens remain in memory, never URL, local storage or logs. Linking over
  * HTTPS is not the same thing as Remote Play/media/input transport.
  */
@@ -278,7 +278,7 @@
         throw new Error("INVALID_CLAIM");
       }
       claimantToken = claim.claimToken;
-      report("Aguardando aprovação pelo DualShock 4 no PS4 de teste ou pelo simulador...");
+      report("Aguardando aprovação no próprio PS4...");
     } catch (error) {
       if (current === requestId) {
         report(errorMessage(error));
@@ -315,7 +315,7 @@
             claimantToken = null;
             return;
           }
-          report("Vínculo aprovado. Conectando ao relay de controles...");
+          report("Vínculo aprovado. Conectando ao canal de controles BX...");
           // Secrets stay in this transient browser session; no persistent storage.
           window.dispatchEvent(new CustomEvent("bxremote:paired", {
             detail: { endpoint: server.controlEndpoint, playerToken: state.playerToken }
