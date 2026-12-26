@@ -111,7 +111,7 @@ jobs:
           DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1'
         run: |
           make -C native-pair sce_sys/param.sfo
-          python3 native-pair/tools/verify_native_pkg.py \
+          python3 native-pair/tools/verify_native_pkg_strict.py \
             native-pair/sce_sys/param.sfo native-pair/sce_sys/icon0.png
 
       - name: Build and validate experimental pairing PKG
