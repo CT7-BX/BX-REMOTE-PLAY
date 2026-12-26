@@ -376,7 +376,7 @@
   // and reuse the existing claim + on-console approval flow (no auto-approval).
   const qrMatch = /(?:^\?|&)pair=(\d{6}|\d{8})(?:&|$)/.exec(window.location?.search || "");
   const qrCode = qrMatch ? qrMatch[1] : null;
-  if (qrCode && /^\d{8}$/.test(qrCode)) {
+  if (qrCode && /^(?:\d{6}|\d{8})$/.test(qrCode)) {
     $("pairCode").value = qrCode;
     if ($("pairSection")) $("pairSection").open = true;
     try {
