@@ -264,7 +264,7 @@ static void draw_frame(uint32_t *dst) {
         text(dst,652,645,ui.code,10,teal,8);
         text(dst,1298,666,"ESCANEIE NO IPHONE",2,rose,23);
         if(ui.qr_size > 0) {
-            const int scale = 4;
+            const int scale = 3;
             const int qr_x = 1510;
             const int qr_y = 596;
             const int quiet = 4;
