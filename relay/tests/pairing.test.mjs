@@ -174,7 +174,7 @@ test("PS4-compatible authenticated HTTP heartbeat enables code without a console
   assert.equal(heartbeat.data.state, "online");
 
   const started = await api(base, "/v1/pair/start", { token: CONSOLE, body: {} });
-  assert.match(started.data.code, /^\d{8}$/);
+  assert.match(started.data.code, /^\d{6}$/);
   const claim = await api(base, "/v1/pair/claim", { body: { code: started.data.code } });
   assert.equal(claim.status, 200);
   const pending = await api(base, "/v1/pair/pending", { token: CONSOLE });
