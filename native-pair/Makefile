@@ -7,7 +7,9 @@ PS4_LD ?= ld.lld
 
 PS4_ID := BRPM00001
 CONTENT_ID := IV0000-BRPM00001_00-BXREMOTEPAIR0001
-VERSION := 0.26
+# PS4 PARAM.SFO requires APP_VER and VERSION >= 01.00.
+# Keep the public product label (0.26) separate from valid SFO package versions.
+VERSION := 01.26
 OUT := build
 RESIDENT_OBJECTS := $(OUT)/resident_service.o $(OUT)/remoteplay_probe.o $(OUT)/lifecycle.o $(OUT)/pair_config.o $(OUT)/pair_protocol.o
 OBJECTS := $(OUT)/main.o $(OUT)/pair_protocol.o $(OUT)/pair_config.o $(OUT)/update_manifest.o $(OUT)/sha256.o $(OUT)/ota_download.o $(OUT)/ota_install.o $(OUT)/resident_install.o $(OUT)/native_ui.o $(OUT)/native_diag.o $(OUT)/pair_retry.o $(OUT)/device_report.o
