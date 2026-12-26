@@ -1,5 +1,5 @@
 /*
- * BX-REMOTE-PLAY native PS4 dashboard v0.25.
+ * BX-REMOTE-PLAY native PS4 dashboard v0.26.
  * Real RGB CPU framebuffer via OpenOrbis VideoOut, not the website, a
  * notification overlay, or a screenshot. No external fonts/graphics assets.
  * Fail open: pairing remains usable when the display cannot initialize.
@@ -47,8 +47,7 @@ typedef struct BXScreen {
 } BXScreen;
 static BXScreen ui;
 
-/* Hand-drawn five-by-seven monospaced font in a compact 35-character set.
-   Index 0..25 = A..Z, 26..35 = 0..9. UTF-8 is not parsed into secrets. */
+/* Compact built-in glyph set for the native VideoOut renderer. */
 static const uint8_t glyphs[36][7] = {
     {14,17,17,31,17,17,17}, /* A */
     {30,17,17,30,17,17,30}, /* B */
@@ -138,32 +137,6 @@ static void text(uint32_t *dst, int x, int y, const char *line, int scale,
         if(ch >= 32 && ch < 127) glyph(dst, x + col*scale*6, y, (char)ch, scale, c);
         else glyph(dst, x + col*scale*6, y, '?', scale, c);
         col++;
-    }
-}
-static void panel(uint32_t *dst, int x, int y, int w, int h, uint32_t bg,
-                  uint32_t accent) {
-    fill(dst,x,y,w,h,bg);
-    fill(dst,x,y,7,h,accent);
-}
-/* Pixel-only rounded geometry. No external assets, GPU, heap allocation or
- * font dependency: the OpenOrbis VideoOut fallback remains unchanged. */
-static void rounded(uint32_t *dst,int x,int y,int w,int h,int radius,uint32_t shade) {
-    int row,col,cut;
-    if(!dst || w<=0 || h<=0)return;
-    if(radius<0)radius=0;
-    if(radius>w/2)radius=w/2;
-    if(radius>h/2)radius=h/2;
-    for(row=0;row<h;++row) {
-        cut=0;
-        if(radius>0 && (row<radius || row>=h-radius)) {
-            int dy=row<radius ? radius-1-row : row-(h-radius);
-            for(col=0;col<radius;++col) {
-                int dx=radius-1-col;
-                if(dx*dx+dy*dy<=radius*radius)break;
-            }
-            cut=col;
-        }
-        fill(dst,x+cut,y+row,w-2*cut,1,shade);
     }
 }
 static void background_gradient(uint32_t *dst) {
