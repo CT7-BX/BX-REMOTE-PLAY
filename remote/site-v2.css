@@ -236,3 +236,40 @@ body.bridge-page .bridge-disclaimer strong{color:#ffe4ec}
   html{scroll-behavior:auto}
   .bx-quicknav a,body.bridge-page button{transition:none}
 }
+
+
+/* BX compact dashboard refresh — layout only; preserves existing controls and scripts. */
+body:not(.bridge-page){background:radial-gradient(ellipse at top,#24131d 0,#0d0e13 42%,#090a0e 100%)}
+body:not(.bridge-page) .shell{max-width:1320px}
+body:not(.bridge-page) .topbar{min-height:62px;border-color:#302b35}
+body:not(.bridge-page) .intro{padding:20px 2px 8px}
+body:not(.bridge-page) .intro h1{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.045em}
+body:not(.bridge-page) .intro p{max-width:720px;margin-bottom:12px}
+body:not(.bridge-page) #nativePublicBeta{padding:13px 16px!important;margin:10px 0 16px!important;border-color:#67404d!important;background:#17171f!important}
+body:not(.bridge-page) #nativePublicBeta p{margin:7px 0;font-size:.82rem;line-height:1.5;color:#c8bec9}
+body:not(.bridge-page) .bx-command-center{gap:13px;margin:14px 0}
+body:not(.bridge-page) .bx-cockpit-main,
+body:not(.bridge-page) .bx-system-card{border-radius:15px;box-shadow:none}
+body:not(.bridge-page) .bx-cockpit-main{padding:18px}
+body:not(.bridge-page) .bx-cockpit-sub{max-width:650px}
+body:not(.bridge-page) .bx-mode-options{gap:8px}
+body:not(.bridge-page) .bx-mode-tab{box-shadow:none}
+body:not(.bridge-page) .bx-mode-detail{border-radius:13px}
+body:not(.bridge-page) .bx-section-banner{margin:18px 0 10px}
+body:not(.bridge-page) .bx-quicknav{gap:9px;margin:10px 0 18px}
+body:not(.bridge-page) .bx-quicknav a{box-shadow:none}
+body:not(.bridge-page) .workspace{gap:13px!important}
+body:not(.bridge-page) .stage{border-radius:14px;box-shadow:0 12px 38px #0008!important}
+body:not(.bridge-page) .panel{padding:16px;border-radius:14px;box-shadow:none}
+body:not(.bridge-page) .media-config{margin:12px 0;padding:14px;border-radius:13px}
+body:not(.bridge-page) .relay-config{margin-top:12px}
+body:not(.bridge-page) .foot{padding:14px}
+@media(max-width:700px){
+  body:not(.bridge-page) .intro{padding:15px 2px 5px}
+  body:not(.bridge-page) .intro h1{font-size:1.55rem}
+  body:not(.bridge-page) #nativePublicBeta{margin:8px 0 13px!important}
+  body:not(.bridge-page) .bx-cockpit-main{padding:14px}
+  body:not(.bridge-page) .bx-section-banner{align-items:flex-start;flex-direction:column;gap:4px}
+  body:not(.bridge-page) .bx-quicknav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.bridge-page) .panel{padding:13px}
+}
