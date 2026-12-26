@@ -59,7 +59,7 @@ class NativeV024Tests(unittest.TestCase):
         self.assertNotIn("console_token", UI)
 
     def test_version_alignment_and_release_integrity(self):
-        self.assertIn("VERSION := 0.26", MAKE)
+        self.assertIn("VERSION := 01.26", MAKE)
         self.assertIn("CURRENT_UPDATE_MINOR 26u", MAIN)
         self.assertIn('RESIDENT_VERSION "0.25\\n"', (ROOT / "resident_install.c").read_text())
         self.assertIn("pair-test-v0.26",WORKFLOW)
