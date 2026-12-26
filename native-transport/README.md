@@ -4,6 +4,31 @@ Objetivo: PS4 → iPhone/Android na LAN e pela internet, sem PC/Mac ou celular
 em casa como ponte. O PKG instala um processo separado que encaminha o
 Remote Play nativo do console. Não captura a GPU nem altera BX-HEN.
 
+## Beta R5 — agente residente automático (26/12/2026)
+
+O instalador BRPM00002 **v0.05** agora registra o ELF do BX na seção
+`[AutoRun]` de `/data/GoldHEN/payloads.ini`, preservando as outras entradas
+e gravando o arquivo de forma atômica. Assim, depois de ativar o GoldHEN, o
+agente é iniciado pelo LaunchPad/AutoRun como processo separado. **Fechar o
+PKG não encerra o agente**: o instalador termina e o ELF residente mantém sua
+própria conexão e rotina de reconexão.
+
+A instalação do AutoRun é feita pelo PKG BRPM00002 e não inicia o ELF na mesma
+hora. Para a primeira ativação, inicie o ELF uma vez pelo LaunchPad ou reative
+o GoldHEN/reinicie o console após instalar. A partir daí, o AutoRun tenta
+iniciá-lo após cada ativação do HEN. O agente ainda depende de PS4 ligado,
+GoldHEN ativo, configuração privada válida e rede disponível. Não funciona
+com o console desligado nem implementa wake/suspensão.
+
+Para desativar, remova somente a linha
+`/data/payloads/bx-rp-transport.elf = 1` da seção `[AutoRun]` em
+`/data/GoldHEN/payloads.ini`; para parar a instância atual, use o mecanismo
+de parada documentado abaixo. Não apague outras entradas do GoldHEN.
+
+**Ainda precisa de validação física:** a alteração foi feita no código-fonte,
+mas a compilação OpenOrbis/PKG e a execução real após fechar o PKG precisam ser
+confirmadas no PS4. AutoRun depende da versão instalada do GoldHEN.
+
 ## Atualização Beta R4 — diagnóstico local e protocolo de reparo (08/12/2026)
 
 O instalador BRPM00002 **v0.04** passa a ler os relatórios locais do transporte, da trava e da instalação para gerar `/data/bx-rp-health-report.txt`. O arquivo mostra um código e uma ação segura sugerida, sem chaves ou logs completos. O site oferece análise local desse arquivo e procura automaticamente a release nativa mais recente (sem instalar no console).
@@ -40,7 +65,7 @@ Isto **não comprova** a correção do CE-34878-0, compatibilidade de todos os f
 - Cliente Chiaki WASM de revisão fixada, licença AGPL e fonte correspondente.
   Player BX com registro, H.264/WebCodecs, PCM/Web Audio e toque/gamepad.
 - Instalador **BRPM00002**, separado do Pair Test BRPM00001. Copia apenas
-  `/data/payloads/bx-rp-transport.elf`, sem AutoRun ou início automático.
+  `/data/payloads/bx-rp-transport.elf`; a R5 adiciona AutoRun opcionalmente por instalação do proprietário.
 
 Passaram testes de TCP/UDP reais em localhost, framing, destinos proibidos,
 backpressure, envio parcial, repetição HTTPS sem duplicação, autenticação e
@@ -66,8 +91,7 @@ https://developers.cloudflare.com/workers/runtime-apis/websockets/#binary-messag
    `/user/data/bx-rp-transport.cfg` no PS4. Não substituir `bx-remote-pair.cfg`.
 2. Encerrar qualquer instância anterior do novo payload; instalar e abrir o
    novo PKG BRPM00002. Fechar o PKG pelo menu PS depois da notificação.
-3. Iniciar `/data/payloads/bx-rp-transport.elf` manualmente no GoldHEN LaunchPad.
-   Configuração local mais lançamento explícito autorizam o transporte.
+3. Na primeira instalação, iniciar `/data/payloads/bx-rp-transport.elf` pelo GoldHEN LaunchPad ou reativar o GoldHEN/reiniciar o PS4 para disparar o AutoRun. Depois disso, o agente inicia separado do PKG.
 4. Abrir https://bx-native-stream.4rt949zpj8.workers.dev/ no celular e usar
    a chave de jogador do pacote privado. Não usar a chave do console no player.
 5. No PS4, habilitar Uso remoto e obter o PIN em Configurações → Configurações
@@ -81,8 +105,7 @@ https://developers.cloudflare.com/workers/runtime-apis/websockets/#binary-messag
 
 A arquitetura usa HTTPS de saída e não exige encaminhamento de portas do
 roteador. A operação real nas redes do usuário ainda precisa ser validada.
-O PS4 deve continuar ligado com o payload ativo; suspensão/wake não estão
-implementados no transporte atual.
+O PS4 deve continuar ligado com o payload ativo e GoldHEN habilitado; suspensão/wake não estão implementados no transporte atual.
 
 ## Parada e recuperação
 
