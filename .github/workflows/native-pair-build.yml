@@ -127,7 +127,9 @@ jobs:
         run: |
           test -s native-pair/bx-remote-service.elf
           readelf -h native-pair/bx-remote-service.elf | grep -q 'Machine:.*Advanced Micro Devices X86-64'
-          ! grep -q 'payloads.ini' native-pair/resident_install.c
+          grep -Fq 'AUTORUN_FILE "/data/GoldHEN/payloads.ini"' native-pair/resident_install.c
+          grep -Fq 'AUTORUN_ENTRY "/data/payloads/bx-remote-service.elf = 1"' native-pair/resident_install.c
+          grep -Fq 'rename(AUTORUN_TEMP, AUTORUN_FILE)' native-pair/resident_install.c
 
       - name: Record digest
         run: |
