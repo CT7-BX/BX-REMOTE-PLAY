@@ -65,10 +65,11 @@ function randomToken() {
   return hex(bytes);
 }
 function randomCode() {
-  const bound = Math.floor(4294967296 / 100000000) * 100000000;
+  // Uniform six-digit PIN; code attempts are rate-limited per IP and per session.
+  const bound = Math.floor(4294967296 / 1000000) * 1000000;
   const bytes = new Uint32Array(1);
   do { crypto.getRandomValues(bytes); } while (bytes[0] >= bound);
-  return String(bytes[0] % 100000000).padStart(8, "0");
+  return String(bytes[0] % 1000000).padStart(6, "0");
 }
 async function digest(value) {
   const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -362,7 +363,7 @@ export class BXPairingRoom {
             entry.failedCodeAttempts >= MAX_CODE_ATTEMPTS) {
           return problem("RATE_LIMITED", 429, origin);
         }
-        if (typeof input.code !== "string" || !/^\d{8}$/.test(input.code)
+        if (typeof input.code !== "string" || !/^(?:\d{6}|\d{8})$/.test(input.code)
             || !entry || entry.status !== "waiting"
             || !ctEqual(await digest(input.code), entry.codeHash)) {
           if (entry?.status === "waiting") {

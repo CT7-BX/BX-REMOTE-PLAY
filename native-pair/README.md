@@ -1,4 +1,16 @@
-# BX-REMOTE-PLAY — PKG PS4 v0.25 (experimental)
+# BX-REMOTE-PLAY — PKG PS4 v0.26 (experimental)
+
+## QR de pareamento (novo)
+
+Quando o PS4 gera o PIN temporário, o painel nativo também desenha um QR Code com a URL HTTPS do BX-REMOTE-PLAY e esse PIN de uso único. Ao escanear com a câmera do iPhone, a página remove o PIN da barra de endereço/histórico e envia o pedido de vínculo automaticamente. A aprovação continua exigindo confirmação física no PS4 (X); o QR não contém token do console, claim token, credenciais, IP ou MAC. O PIN expira e só pode ser usado uma vez. Se a câmera não reconhecer o QR, o PIN de seis dígitos continua disponível para digitação manual.
+
+**Limite:** QR automatiza abertura e envio do pedido de vínculo, não cria uma sessão de vídeo/áudio nem controle remoto. A conexão de mídia continua não implementada e exige validação em PS4 físico.
+
+## v0.26 — AutoRun GoldHEN opcional
+
+Ao escolher **TRIÂNGULO** no painel nativo, o instalador copia o ELF residente para `/data/payloads/bx-remote-service.elf` e registra somente essa entrada em `/data/GoldHEN/payloads.ini`, na seção `[AutoRun]`. A atualização do arquivo é atômica e preserva as outras entradas existentes. A operação é explícita e opt-in; não altera nem remove outros payloads. O serviço começa na próxima carga do GoldHEN (após recarregar o GoldHEN/reiniciar o ciclo de ativação), não é iniciado silenciosamente durante a instalação.
+
+**Limites:** isso automatiza o início do serviço de diagnóstico/heartbeat, não o Remote Play completo. O pareamento inicial ainda exige configuração privada do token e aprovação local no PS4. Não implementa descoberta automática de consoles na rede, vídeo, áudio ou controle de jogos. Requer GoldHEN com suporte a AutoRun; o CI não substitui teste no console físico.
 
 ## v0.25 — conexões mais estáveis e novo HUD
 
@@ -28,7 +40,7 @@ A nova versão mantém o PKG nativo (OpenOrbis, **Title ID BRPM00001**) e o serv
 - Interface VideoOut 1920×1080 com progresso das quatro etapas locais **Config → Rede → Vínculo → Encerramento**, código temporário destacado e cores distintas para situação normal, confirmada ou erro. O progresso mostra o que o PS4 realmente alcançou — não significa streaming funcionando.
 - Tradução de checkpoints técnicos para mensagens úteis diretamente na TV. Ex.: configuração ausente, token HTTPS recusado (HTTP 401), acesso proibido (403), serviço indisponível (503), falha no download OTA e retorno à instalação manual.
 - Registro local de uma **dica segura de recuperação** ao lado do código HTTP: sem escrever PIN, token de console, endereço local ou dados de jogo. O relatório mantém os checkpoints do encerramento para análise de crashes.
-- Menos chamadas ao VideoOut: mudanças idênticas de etapa, status ou código não redesenham o quadro; o código só é aceito quando contém exatamente oito dígitos.
+- Menos chamadas ao VideoOut: mudanças idênticas de etapa, status ou código não redesenham o quadro; o código só é aceito quando contém seis dígitos; respostas antigas de oito dígitos continuam legíveis pelo PKG.
 - ELF de diagnóstico v0.23 identificado separadamente, sem AutoRun, sem serviço de entrada e sem captura de áudio/vídeo. Continua dependendo de execução manual e autorização do usuário.
 - Teste unitário C portátil de diagnósticos, testes Python regressivos, compilação e validação do PKG no CI. Uma vez compilada na branch principal, a build é publicada como *prerelease experimental*, com arquivo SHA-256.
 
@@ -52,7 +64,7 @@ Comparativo técnico e prioridades para vídeo real: [NATIVE-BRIDGE-RESEARCH.md]
 
 # BX-REMOTE-PLAY — PKG nativo com painel grafico para PS4 (v0.20 experimental)
 
-**Estado: o PKG v0.20 inclui um painel grafico de VideoOut (1920x1080), com etapa, status e codigo de 8 digitos. A compilacao e validacao ainda nao substituem teste no PS4. Pareamento HTTPS confirmado pelo usuário na v0.15, seguido de CE-34878-0 após alguns segundos. A v0.16 contornou o retorno de main; a v0.17 adicionou OTA experimental e a v0.18 inclui um ELF residente de diagnóstico, com execução e estabilidade ainda não verificadas em PS4 físico.** Este pacote nao oferece streaming de video/audio, controle remoto real de jogos nem vinculacao permanente; contem apenas um ELF de diagnostico separado, de ativacao manual.
+**Estado: o PKG v0.20 inclui um painel grafico de VideoOut (1920x1080), com etapa, status e codigo de 6 digitos. A compilacao e validacao ainda nao substituem teste no PS4. Pareamento HTTPS confirmado pelo usuário na v0.15, seguido de CE-34878-0 após alguns segundos. A v0.16 contornou o retorno de main; a v0.17 adicionou OTA experimental e a v0.18 inclui um ELF residente de diagnóstico, com execução e estabilidade ainda não verificadas em PS4 físico.** Este pacote nao oferece streaming de video/audio, controle remoto real de jogos nem vinculacao permanente; contem apenas um ELF de diagnostico separado, de ativacao manual.
 
 ## Por que outro PKG?
 
@@ -220,3 +232,16 @@ O arquivo público de versões tem um identificador de título fixo (`BRPM00001`
 A consulta ocorre **após** uma configuração privada válida, não quando o console está aguardando o arquivo `.cfg` pelo FTP. O manifesto é atualizado pela publicação de Releases verificados no GitHub, e não fica incorporado ao binário.
 
 O arquivo público é apenas aviso; mesmo com TLS e SHA-256 publicado, ele **não autoriza execução ou instalação automática**. Nunca inclua chaves privadas em `update.txt`.
+
+
+## v0.26 — relatório local de diagnóstico
+
+Ao iniciar após validar a configuração privada e inicializar HTTPS, o aplicativo grava
+`/data/bx-remote-play-device-report.txt` (fallback em `/user/data/`). O relatório contém
+somente versão do app e estados gerais de configuração, rede e pareamento. Não inclui
+IP, MAC, identificadores de conta, tokens, arquivos de configuração ou chaves protegidas.
+
+A versão de firmware e a chave de registro do Remote Play não são lidas por esta versão:
+a primeira ainda não está integrada ao coletor e a segunda é uma credencial protegida,
+que deve permanecer no fluxo oficial de autorização. O relatório deixa essas limitações
+explícitas. O recurso não habilita streaming nem controle de jogos.

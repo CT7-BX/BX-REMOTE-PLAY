@@ -256,7 +256,7 @@
       return;
     }
     if (!code) {
-      report("Digite os oito números exibidos no aplicativo PS4 de teste ou no simulador.");
+      report("Digite os seis números exibidos na TV ou o código legado de oito números.");
       return;
     }
     const base = server.apiBase;
@@ -371,6 +371,23 @@
     $("pairCode").value = "";
     report("Solicitação cancelada neste navegador.");
   });
+  // QR flow: the PS4 encodes only its short-lived six-digit pairing PIN.
+  // Consume it once from the URL, remove it from browser history immediately,
+  // and reuse the existing claim + on-console approval flow (no auto-approval).
+  const qrMatch = /(?:^\?|&)pair=(\d{6}|\d{8})(?:&|$)/.exec(window.location?.search || "");
+  const qrCode = qrMatch ? qrMatch[1] : null;
+  if (qrCode && /^(?:\d{6}|\d{8})$/.test(qrCode)) {
+    $("pairCode").value = qrCode;
+    if ($("pairSection")) $("pairSection").open = true;
+    try {
+      window.history.replaceState(null, "", (window.location?.pathname || "/remote/") + (window.location?.hash || ""));
+    } catch (_) { /* The code remains short-lived and single-use on the server. */ }
+    report("QR reconhecido. Solicitando vínculo; confirme a autorização na TV.");
+    setTimeout(() => {
+      if (!$("pairClaim").disabled) $("pairClaim").click();
+    }, 250);
+  }
+
   // Check the public backend once when the user opens the pairing section.
   // No console secret, PIN or account data is sent by this GET request.
   let openedOnce = false;

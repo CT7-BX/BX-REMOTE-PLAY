@@ -6,6 +6,7 @@
  */
 #include "native_ui.h"
 #include "native_diag.h"
+#include "qrcodegen.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -40,6 +41,9 @@ typedef struct BXScreen {
     char stage[48];
     char hint[84];
     char code[12];
+    uint8_t qr_temp[qrcodegen_BUFFER_LEN_FOR_VERSION(10)];
+    uint8_t qr_code[qrcodegen_BUFFER_LEN_FOR_VERSION(10)];
+    int qr_size;
     unsigned progress;
     enum BXDiagnosticLevel level;
 } BXScreen;
@@ -258,7 +262,24 @@ static void draw_frame(uint32_t *dst) {
     if(ui.code[0]) {
         rounded(dst,628,628,616,115,18,color(18,55,43));
         text(dst,652,645,ui.code,10,teal,8);
-        text(dst,1298,666,"DIGITE NO IPHONE",3,rose,23);
+        text(dst,1298,666,"ESCANEIE NO IPHONE",2,rose,23);
+        if(ui.qr_size > 0) {
+            const int scale = 3;
+            const int qr_x = 1510;
+            const int qr_y = 596;
+            const int quiet = 4;
+            const int extent = (ui.qr_size + quiet * 2) * scale;
+            fill(dst, qr_x, qr_y, extent, extent, color(255,255,255));
+            {
+                int qx, qy;
+                for(qy=0; qy<ui.qr_size; ++qy)
+                    for(qx=0; qx<ui.qr_size; ++qx)
+                        if(qrcodegen_getModule(ui.qr_code,qx,qy))
+                            fill(dst, qr_x+(qx+quiet)*scale,
+                                 qr_y+(qy+quiet)*scale, scale, scale,
+                                 color(8,8,10));
+            }
+        }
     } else {
         rounded(dst,628,628,616,115,18,surface);
         text(dst,654,662,"AGUARDANDO CODIGO",4,muted,22);
@@ -367,12 +388,24 @@ void bx_ui_code(const char *code) {
     char next[sizeof(ui.code)]={0};
     size_t i;
     if(!ui.ready)return;
-    if(code && strlen(code)==8) {
-        for(i=0;i<8;++i)if(code[i]<'0'||code[i]>'9')break;
-        if(i==8)snprintf(next,sizeof(next),"%s",code);
+    if(code && (strlen(code)==6 || strlen(code)==8)) {
+        const size_t length = strlen(code);
+        for(i=0;i<length;++i)if(code[i]<'0'||code[i]>'9')break;
+        if(i==length)snprintf(next,sizeof(next),"%s",code);
     }
     if(strcmp(ui.code,next)==0)return;
     memcpy(ui.code,next,sizeof(next));
+    draw();
+}
+
+void bx_ui_pair_qr(const char *url) {
+    if(!ui.ready) return;
+    ui.qr_size = 0;
+    if(url && strlen(url) < 150 &&
+       qrcodegen_encodeText(url, ui.qr_temp, ui.qr_code,
+          qrcodegen_Ecc_LOW, 1, 10, qrcodegen_Mask_AUTO, true)) {
+        ui.qr_size = qrcodegen_getSize(ui.qr_code);
+    }
     draw();
 }
 void bx_ui_shutdown(void) {

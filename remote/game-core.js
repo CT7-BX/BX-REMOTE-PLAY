@@ -85,7 +85,7 @@
   function normalizePairingCode(raw) {
     if (typeof raw !== "string" || raw.length > 32) return null;
     const code = raw.replace(/[\s-]/g, "");
-    return /^[0-9]{8}$/.test(code) ? code : null;
+    return /^(?:[0-9]{6}|[0-9]{8})$/.test(code) ? code : null;
   }
 
   function validPairingServer(raw) {

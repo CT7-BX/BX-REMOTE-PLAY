@@ -1,5 +1,5 @@
 /*
- * BX-REMOTE-PLAY PS4 Pairing Proof v0.25
+ * BX-REMOTE-PLAY PS4 Pairing Proof v0.26
  *
  * NEW, SEPARATE PKG. Not the existing HTTPS diagnostic.
  * Foreground-only console-side HTTP pairing test, with local DualShock consent.
@@ -32,6 +32,7 @@
 #include "native_ui.h"
 #include "native_diag.h"
 #include "pair_retry.h"
+#include "device_report.h"
 
 #define REPORT_PATH "/data/bx-remote-pairing-report.txt"
 #define CONFIG_PATH "/user/data/bx-remote-pair.cfg"
@@ -48,7 +49,7 @@
 #define CONFIG_AUTO_RECHECK_TICKS 50 /* re-read .cfg every five seconds */
 #define UPDATE_MANIFEST_URL "https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/update.txt"
 #define CURRENT_UPDATE_MAJOR 0u
-#define CURRENT_UPDATE_MINOR 25u
+#define CURRENT_UPDATE_MINOR 26u
 
 typedef struct HttpContext {
     int initialized_net;
@@ -82,7 +83,7 @@ static void report(const char *stage, int code, int status) {
         f=fopen(location,"w");
         if (!f) return;
     }
-    fprintf(f, "BX-REMOTE-PLAY native pairing test 0.25\n");
+    fprintf(f, "BX-REMOTE-PLAY native pairing test 0.26\n");
     fprintf(f, "stage=%s\n", stage ? stage : "unknown");
     fprintf(f, "result_code=%d\nhttp_status=%d\n", code, status);
     fprintf(f, "recovery=%s\n", bx_diag_hint(stage, status));
@@ -145,7 +146,7 @@ static int open_http(HttpContext *ctx) {
     if (ctx->ssl < 0) return 0;
     ctx->http = sceHttpInit(ctx->pool, ctx->ssl, HTTP_MEMORY_BYTES);
     if (ctx->http < 0) return 0;
-    ctx->tmpl = sceHttpCreateTemplate(ctx->http, "BX-REMOTE-PLAY-PS4-Pair/0.25",
+    ctx->tmpl = sceHttpCreateTemplate(ctx->http, "BX-REMOTE-PLAY-PS4-Pair/0.26",
         ORBIS_HTTP_VERSION_1_1, 1);
     return ctx->tmpl >= 0;
 }
@@ -404,11 +405,11 @@ static void offer_resident_setup(int pad, uint32_t *last_buttons) {
             int result=bx_resident_prepare();
             report(result==1?"resident_elf_prepared":"resident_elf_prepare_failed",result,0);
             if(result==1) {
-                notice("BX-REMOTE: ELF em /data/payloads/. Inicie no GoldHEN LaunchPad.");
+                notice("BX-REMOTE: AutoRun configurado. O servico inicia ao carregar GoldHEN.");
                 sleep(3);
-                notice("BX-REMOTE: AutoRun DESLIGADO. Servico HTTPS sem video/controle.");
+                notice("BX-REMOTE: Recarregue GoldHEN para iniciar. Sem video/controle.");
             } else {
-                notice("BX-REMOTE: Falha copiando ELF. Veja log e use FTP.");
+                notice("BX-REMOTE: Falha ao configurar AutoRun. Confira GoldHEN/payloads.ini.");
             }
             break;
         }
@@ -421,10 +422,23 @@ static void offer_resident_setup(int pad, uint32_t *last_buttons) {
 
 static void show_code(const char *code) {
     char message[180];
+    char pair_url[160];
     bx_ui_code(code);
+    /* QR contains only the short-lived six-digit PIN. Never put the console
+     * bearer, claim token, PSN data, IP, MAC or private config in the symbol. */
+    if (snprintf(pair_url, sizeof(pair_url),
+        "https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/?pair=%s", code)
+        < (int)sizeof(pair_url)) {
+        bx_ui_pair_qr(pair_url);
+    }
     bx_ui_stage("AGUARDANDO VINCULO");
-    snprintf(message, sizeof(message),
-        "BX-REMOTE: Codigo %s. Abra o site e escolha Vincular (LAB).", code);
+    if (bx_ui_enabled()) {
+        snprintf(message, sizeof(message),
+            "BX-REMOTE: QR ou codigo de 6 numeros: %s.", code);
+    } else {
+        snprintf(message, sizeof(message),
+            "BX-REMOTE: Codigo %s. Abra o site e digite os 6 numeros.", code);
+    }
     notice(message);
 }
 
@@ -509,6 +523,14 @@ int main(void) {
         sleep(5);
         idle_until_ps4_close(); /* Do not return through OpenOrbis libc _exit. */
     }
+    /* Local diagnostic snapshot: no account IDs, network addresses,
+     * tokens, private credentials or protected Remote Play keys are collected. */
+    if (!bx_device_report_write("/data/bx-remote-play-device-report.txt",
+                                "0.26", "valid", "ready", "pending")) {
+        (void)bx_device_report_write("/user/data/bx-remote-play-device-report.txt",
+                                     "0.26", "valid", "ready", "pending");
+    }
+
     /* Best effort only: if GitHub Pages is offline, pairing still starts. */
     bx_ui_stage("PROCURANDO ATUALIZACOES");
     has_update = check_public_update(&http, &available_update);

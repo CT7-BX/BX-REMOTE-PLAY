@@ -57,7 +57,7 @@ export function createPairingStore({ now = Date.now } = {}) {
 
   function begin() {
     expire();
-    const code = randomInt(0, 100000000).toString().padStart(8, "0");
+    const code = randomInt(0, 1000000).toString().padStart(6, "0");
     const requestId = secret();
     active = {
       codeHash: digest(code),
@@ -92,7 +92,7 @@ export function createPairingStore({ now = Date.now } = {}) {
   function claim(code, ip) {
     rateLimit(ip);
     expire();
-    if (typeof code !== "string" || !/^[0-9]{8}$/.test(code)) {
+    if (typeof code !== "string" || !/^(?:[0-9]{6}|[0-9]{8})$/.test(code)) {
       throw fail("INVALID_CODE");
     }
     if (!active || active.status !== "waiting"

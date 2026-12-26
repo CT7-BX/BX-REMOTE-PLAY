@@ -7,10 +7,12 @@ PS4_LD ?= ld.lld
 
 PS4_ID := BRPM00001
 CONTENT_ID := IV0000-BRPM00001_00-BXREMOTEPAIR0001
-VERSION := 0.25
+# PS4 PARAM.SFO requires APP_VER and VERSION >= 01.00.
+# Keep the public product label (0.26) separate from valid SFO package versions.
+VERSION := 01.26
 OUT := build
 RESIDENT_OBJECTS := $(OUT)/resident_service.o $(OUT)/remoteplay_probe.o $(OUT)/lifecycle.o $(OUT)/pair_config.o $(OUT)/pair_protocol.o
-OBJECTS := $(OUT)/main.o $(OUT)/pair_protocol.o $(OUT)/pair_config.o $(OUT)/update_manifest.o $(OUT)/sha256.o $(OUT)/ota_download.o $(OUT)/ota_install.o $(OUT)/resident_install.o $(OUT)/native_ui.o $(OUT)/native_diag.o $(OUT)/pair_retry.o
+OBJECTS := $(OUT)/main.o $(OUT)/pair_protocol.o $(OUT)/pair_config.o $(OUT)/update_manifest.o $(OUT)/sha256.o $(OUT)/ota_download.o $(OUT)/ota_install.o $(OUT)/resident_install.o $(OUT)/native_ui.o $(OUT)/native_diag.o $(OUT)/pair_retry.o $(OUT)/device_report.o $(OUT)/qrcodegen.o
 LIBS := -lc -lkernel -lSceNet -lSceSsl -lSceHttp -lSceSysmodule -lSceSysUtil -lScePad -lSceUserService -lSceAppInstUtil -lSceVideoOut
 
 CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables \
@@ -27,7 +29,7 @@ check-sdk:
 	  (echo "Configure OO_PS4_TOOLCHAIN com o OpenOrbis instalado." >&2; exit 1)
 	@command -v $(PS4_CC) >/dev/null && command -v $(PS4_LD) >/dev/null
 
-$(OUT)/%.o: %.c pair_protocol.h pair_config.h update_manifest.h sha256.h ota_download.h ota_install.h resident_install.h native_ui.h native_diag.h pair_retry.h remoteplay_probe.h | check-sdk
+$(OUT)/%.o: %.c pair_protocol.h pair_config.h update_manifest.h sha256.h ota_download.h ota_install.h resident_install.h native_ui.h native_diag.h pair_retry.h device_report.h qrcodegen.h remoteplay_probe.h | check-sdk
 	@mkdir -p $(OUT)
 	$(PS4_CC) $(CFLAGS) -o $@ $<
 

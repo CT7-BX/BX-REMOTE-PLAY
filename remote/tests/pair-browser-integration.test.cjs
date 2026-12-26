@@ -7,7 +7,7 @@ const game = require("../game-core.js");
 
 const script = readFileSync(resolve(__dirname, "../pair-client.js"), "utf8");
 
-function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.workers.dev") {
+function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.workers.dev", search = "") {
   const nodes = new Map();
   const dispatched = [];
   const windowHandlers = new Map();
@@ -32,6 +32,8 @@ function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.wo
   nodes.get("pairCode").value = "12345678";
   const window = {
     BXRemoteGame: game,
+    location: { search, pathname: "/remote/", hash: "" },
+    history: { replaceState() {} },
     addEventListener(name, callback) { windowHandlers.set(name, callback); },
     dispatchEvent(event) { dispatched.push(event); }
   };
@@ -41,7 +43,7 @@ function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.wo
     AbortController,
     URL,
     Date,
-    setTimeout: (fn, ms) => setTimeout(fn, ms === 1250 || ms === 2500 ? 0 : ms),
+    setTimeout: (fn, ms) => setTimeout(fn, ms === 250 || ms === 1250 || ms === 2500 ? 0 : ms),
     clearTimeout,
     fetch: fetchMock,
     CustomEvent: class {
@@ -59,6 +61,22 @@ function jsonResponse(data, status = 200) {
   };
 }
 
+test("six-digit QR auto-submits the code and keeps console approval", async () => {
+  const calls = [];
+  const b = browserWith(async (url, options) => {
+    calls.push({ url, options });
+    if (url.endsWith("/v1/pair/claim"))
+      return jsonResponse({ claimToken: "f".repeat(64), expiresInSeconds: 120 });
+    if (url.endsWith("/v1/pair/status"))
+      return jsonResponse({ status: "approved", controlAvailable: false });
+    throw new Error("unexpected request");
+  }, undefined, "?pair=123456");
+  await new Promise(resolve => setTimeout(resolve, 10));
+  assert.equal(calls[0].url,
+    "https://bx-remote-link.4rt949zpj8.workers.dev/v1/pair/claim");
+  assert.deepEqual(JSON.parse(calls[0].options.body), { code: "123456" });
+  assert.match(b.get("pairStatus").textContent, /Vínculo aprovado/);
+});
 test("HTTPS health shows that Cloudflare is online but console secret is missing", async () => {
   const requests = [];
   const b = browserWith(async (url, options) => {

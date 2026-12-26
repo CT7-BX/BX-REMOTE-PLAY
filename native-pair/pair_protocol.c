@@ -148,11 +148,12 @@ int bx_pair_field(const char *json, const char *name, char *out, size_t capacity
 }
 
 int bx_pair_code(const char *json, char out[9]) {
-    char candidate[9];
-    size_t i;
-    if (!out || !bx_pair_field(json, "code", candidate, sizeof(candidate))
-        || strlen(candidate) != 8) return 0;
-    for (i = 0; i < 8; i++) if (candidate[i] < '0' || candidate[i] > '9') return 0;
+    char candidate[9] = {0};
+    size_t i, length;
+    if (!out || !bx_pair_field(json, "code", candidate, sizeof(candidate))) return 0;
+    length = strlen(candidate);
+    if (length != 6 && length != 8) return 0; /* 8-digit legacy responses remain readable. */
+    for (i = 0; i < length; i++) if (candidate[i] < '0' || candidate[i] > '9') return 0;
     memcpy(out, candidate, sizeof(candidate));
     return 1;
 }

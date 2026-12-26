@@ -12,7 +12,8 @@ test("pairing requires code, claimant and explicit console approval", () => {
   let current = 1000;
   const pair = createPairingStore({ now: () => current });
   const { code, requestId } = pair.begin();
-  assert.match(code, /^\d{8}$/);
+  assert.match(code, /^\d{6}$/);
+  assert.equal(code.length, 6);
   assert.throws(() => pair.claim("123", "local"), { code: "INVALID_CODE" });
   const { claimToken } = pair.claim(code, "local");
   assert.equal(pair.pending().status, "pending_confirmation");
@@ -110,7 +111,7 @@ test("browser claims a code, console approves, token connects to existing contro
   t.after(() => consoleSocket.terminate());
   const started = await api(base, "/v1/pair/start", { token: CONSOLE, body: {} });
   assert.equal(started.status, 200);
-  assert.match(started.data.code, /^\d{8}$/);
+  assert.match(started.data.code, /^\d{6}$/);
   const badOrigin = await api(base, "/v1/pair/claim", {
     body: { code: started.data.code }, origin: "https://attacker.example"
   });
@@ -173,7 +174,7 @@ test("PS4-compatible authenticated HTTP heartbeat enables code without a console
   assert.equal(heartbeat.data.state, "online");
 
   const started = await api(base, "/v1/pair/start", { token: CONSOLE, body: {} });
-  assert.match(started.data.code, /^\d{8}$/);
+  assert.match(started.data.code, /^\d{6}$/);
   const claim = await api(base, "/v1/pair/claim", { body: { code: started.data.code } });
   assert.equal(claim.status, 200);
   const pending = await api(base, "/v1/pair/pending", { token: CONSOLE });
