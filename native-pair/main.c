@@ -15,6 +15,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <time.h>
 
 #include <orbis/Net.h>
 #include <orbis/Ssl.h>
@@ -34,6 +35,7 @@
 #include "pair_retry.h"
 
 #define REPORT_PATH "/data/bx-remote-pairing-report.txt"
+#define TRANSPORT_REPORT_PATH "/data/bx-rp-transport-report.txt"
 #define CONFIG_PATH "/user/data/bx-remote-pair.cfg"
 #define CONFIG_FALLBACK "/data/bx-remote-pair.cfg"
 #define MAX_RESPONSE_BYTES 1024
@@ -92,6 +94,49 @@ static void report(const char *stage, int code, int status) {
     fclose(f);
 }
 
+static void refresh_transport_status(void) {
+    FILE *f=fopen(TRANSPORT_REPORT_PATH,"r");
+    char line[160],phase[48]={0},message[64];
+    long long updated=0,age;
+    time_t now=time(NULL);
+    int state=0;
+    if(f) {
+        while(fgets(line,sizeof(line),f)) {
+            if(sscanf(line,"phase=%47[^\r\n]",phase)==1)continue;
+            if(sscanf(line,"updated=%lld",&updated)==1)continue;
+        }
+        fclose(f);
+    }
+    if(updated>0 && now>=updated && (long long)now-updated<=8) {
+        age=(long long)now-updated;
+        if(strcmp(phase,"session_active")==0) {
+            state=1;
+            snprintf(message,sizeof(message),"SESSAO ATIVA - %lldS",age);
+        } else if(strcmp(phase,"relay_idle")==0) {
+            state=1;
+            snprintf(message,sizeof(message),"AGENTE CONECTADO - %lldS",age);
+        } else if(strcmp(phase,"network_retry")==0 ||
+                  strcmp(phase,"exchange_retry")==0 ||
+                  strcmp(phase,"session_reset")==0) {
+            state=2;
+            snprintf(message,sizeof(message),"RECONECTANDO - %lldS",age);
+        } else if(strcmp(phase,"stopped")==0 ||
+                  strcmp(phase,"credentials_refused")==0) {
+            state=0;
+            snprintf(message,sizeof(message),"AGENTE DESCONECTADO");
+        } else {
+            state=2;
+            snprintf(message,sizeof(message),"AGENTE INICIANDO");
+        }
+    } else {
+        state=0;
+        snprintf(message,sizeof(message),"AGENTE OFFLINE");
+    }
+    bx_ui_transport(message,state);
+    memset(line,0,sizeof(line));
+}
+static unsigned monitor_ticks;
+
 /* OpenOrbis' libc exit path has caused CE-34878-0 on physical PS4s.
  * A finished foreground proof must therefore remain idle until the user
  * closes the application from the PS button menu. No background agent.
@@ -101,7 +146,7 @@ static void idle_until_ps4_close(void) {
     report("idle_ready_for_ps4_close", 0, 0);
     bx_ui_stage("TESTE ENCERRADO");
     notice("BX-REMOTE: Teste encerrado. Feche o app pelo menu PS.");
-    for (;;) sleep(1);
+    for (;;) { refresh_transport_status(); sleep(1); }
 }
 
 static void close_http(HttpContext *ctx) {
@@ -305,6 +350,7 @@ static int pad_open(int *user_initialized) {
 static int poll_decision(int handle, uint32_t *last_buttons) {
     OrbisPadData state;
     uint32_t fresh;
+    if (++monitor_ticks >= 10u) { monitor_ticks=0; refresh_transport_status(); }
     if (handle < 0 || scePadReadState(handle, &state) < 0) return 0;
     fresh = state.buttons & ~(*last_buttons);
     *last_buttons = state.buttons;
@@ -448,6 +494,7 @@ int main(void) {
 
     /* Draw a real fullscreen dashboard before any HTTPS operations. */
     (void)bx_ui_init();
+    refresh_transport_status();
     bx_ui_stage("VERIFICANDO CONFIGURACAO");
 
     /* The PS4 first-run may happen before the user copies a private .cfg.
