@@ -101,11 +101,12 @@ done:
     memset(data,0,sizeof(data)); memset(output,0,sizeof(output)); memset(line,0,sizeof(line));
     return result;
 }
-static void install_report(BXInstallResult result){
+static void install_report(BXInstallResult result, int autorun){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R4\nversion=0.04\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nprivate_data=none\n",
-        bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes);
+    fprintf(f,"BX Native installer R5\\nversion=0.05\\nstatus=%s\\nstatus_code=%d\\nos_error=%d\\nbytes=%zu\\nautorun_status=%s\\nprivate_data=none\\n",
+        bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes,
+        autorun==1?"enabled":autorun==0?"not_attempted":"failed");
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
 }
 static BXInstallResult install(void){
@@ -115,7 +116,7 @@ static BXInstallResult install(void){
     if(g!=1){
         bx_instance_guard_note(g);
         result.status=g==0?BX_INSTALL_LOCK_ACTIVE:g==-1?BX_INSTALL_LOCK_LEGACY:BX_INSTALL_LOCK_IO;
-        install_report(result);return result;
+        return result;
     }
     (void)remove("/data/bx-rp-transport-guard.txt");
     if(mkdir(TARGET_DIR,0755)!=0 && errno!=EEXIST){
@@ -126,7 +127,6 @@ static BXInstallResult install(void){
         if(result.status==BX_INSTALL_OK) (void)remove("/data/bx-rp-transport.stop");
     }
     bx_instance_release(&guard,BX_GUARD_PATH);
-    install_report(result);
     return result;
 }
 /* Read only bounded, whitelisted fields. No credentials or full logs leave /data. */
@@ -157,6 +157,7 @@ int main(void){
     BXInstallResult result=install();
     int autorun=0;
     if(result.status==BX_INSTALL_OK) autorun=enable_autorun();
+    install_report(result,autorun);
     diagnose();
     char notice[240];
     if(result.status==BX_INSTALL_OK){
