@@ -256,7 +256,7 @@
       return;
     }
     if (!code) {
-      report("Digite os oito números exibidos no aplicativo PS4 de teste ou no simulador.");
+      report("Digite os seis números exibidos na TV ou o código legado de oito números.");
       return;
     }
     const base = server.apiBase;
@@ -371,10 +371,10 @@
     $("pairCode").value = "";
     report("Solicitação cancelada neste navegador.");
   });
-  // QR flow: the PS4 encodes only its short-lived 8-digit pairing PIN.
+  // QR flow: the PS4 encodes only its short-lived six-digit pairing PIN.
   // Consume it once from the URL, remove it from browser history immediately,
   // and reuse the existing claim + on-console approval flow (no auto-approval).
-  const qrMatch = /(?:^\?|&)pair=(\d{8})(?:&|$)/.exec(window.location?.search || "");
+  const qrMatch = /(?:^\?|&)pair=(\d{6}|\d{8})(?:&|$)/.exec(window.location?.search || "");
   const qrCode = qrMatch ? qrMatch[1] : null;
   if (qrCode && /^\d{8}$/.test(qrCode)) {
     $("pairCode").value = qrCode;
