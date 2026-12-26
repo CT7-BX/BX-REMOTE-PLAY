@@ -1,4 +1,4 @@
-/* BX Command Center v0.31
+/* BX Command Center v0.32
  * Progressive enhancement; not a Remote Play implementation.
  * No credentials, pairing codes, controller state or private network access.
  * Checklists reflect user-confirmed prep only; never a connection claim.
@@ -29,21 +29,20 @@
     return ROUTES.find(route => route.id === id) || ROUTES[0];
   }
   function connectionSummary({backendState, pairStatus, mediaSource, pkgVersion} = {}) {
-    const status = backendState === "ok" ? "Servidor HTTPS respondeu" :
-      backendState === "failed" ? "Servidor HTTPS indisponível" :
-        "Servidor HTTPS não verificado";
+    const status = backendState === "ok" ? "Servidor BX disponível" :
+      backendState === "failed" ? "Servidor BX indisponível" :
+        "Servidor BX não verificado";
     // Do not treat a simulated relay or media attachment as native PS4.
     const approved = typeof pairStatus === "string" &&
       pairStatus.startsWith("Vínculo aprovado com o PS4 (HTTP).");
-    const media = mediaSource === "p2p" ? "Fonte Mac P2P anexada" :
-      mediaSource === "whep" ? "Fonte WHEP anexada" : "Sem fonte de mídia confirmada";
+    const media = "Streaming BX não iniciado";
     const version = typeof pkgVersion === "string" &&
       /^v\d{1,3}\.\d{1,3}(?:\.\d{1,3})?/.test(pkgVersion)
         ? pkgVersion.match(/^v\d{1,3}\.\d{1,3}(?:\.\d{1,3})?/)[0]
         : "não consultada";
     return Object.freeze({
       backend:status,
-      pairing:approved ? "Vínculo HTTPS aprovado" : "PS4 não vinculado nesta página",
+      pairing:approved ? "Vínculo HTTPS aprovado" : "PS4 ainda não vinculado",
       media,
       pkg:"PKG publicado: " + version,
       gameplay:"Vídeo independente do PS4 ainda não integrado"
@@ -146,8 +145,8 @@
       mediaSource:window.BXRemotePlayer?.activeMediaSource?.() || null
     });
     const entries = [
-      ["HTTPS", info.backend], ["Vínculo",info.pairing],
-      ["Imagem",info.media],["Versão",info.pkg]
+      ["Servidor", info.backend], ["PS4",info.pairing],
+      ["Streaming",info.media],["Pacote",info.pkg]
     ];
     summary.textContent = "";
     for (const [label,value] of entries) {
