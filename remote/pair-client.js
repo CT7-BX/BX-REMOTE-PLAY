@@ -374,13 +374,13 @@
   // QR flow: the PS4 encodes only its short-lived 8-digit pairing PIN.
   // Consume it once from the URL, remove it from browser history immediately,
   // and reuse the existing claim + on-console approval flow (no auto-approval).
-  const qrMatch = /(?:^\?|&)pair=(\d{8})(?:&|$)/.exec(window.location.search || "");
+  const qrMatch = /(?:^\?|&)pair=(\d{8})(?:&|$)/.exec(window.location?.search || "");
   const qrCode = qrMatch ? qrMatch[1] : null;
   if (qrCode && /^\d{8}$/.test(qrCode)) {
     $("pairCode").value = qrCode;
     if ($("pairSection")) $("pairSection").open = true;
     try {
-      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      window.history.replaceState(null, "", (window.location?.pathname || "/remote/") + (window.location?.hash || ""));
     } catch (_) { /* The code remains short-lived and single-use on the server. */ }
     report("QR reconhecido. Solicitando vínculo; confirme a autorização na TV.");
     setTimeout(() => {
