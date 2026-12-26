@@ -32,8 +32,6 @@ typedef struct BXServiceHTTP {
 } BXServiceHTTP;
 
 static void log_status(const char *phase, int result, int status) {
-    static char previous_phase[64]={0};
-    static int previous_result=0, previous_status=0;
     FILE *f;
     long size=0;
     /* Refresh the timestamp on each successful heartbeat so the dashboard
@@ -49,11 +47,6 @@ static void log_status(const char *phase, int result, int status) {
     fprintf(f,"BX-REMOTE-SERVICE v0.25 | updated=%lld | state=%s | result=%d | http=%d\n",
             (long long)time(NULL), phase ? phase : "unknown", result, status);
     fclose(f);
-    if(phase) {
-        snprintf(previous_phase,sizeof(previous_phase),"%s",phase);
-        previous_result=result;
-        previous_status=status;
-    }
 }
 static int exists(const char *path) {
     struct stat st;
