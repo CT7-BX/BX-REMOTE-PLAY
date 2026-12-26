@@ -1,139 +1,24 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c11">
-<meta name="description" content="BX Android Gateway: avalie seu celular antigo antes dos testes de Remote Play.">
-<title>BX-REMOTE-PLAY | Android Gateway</title>
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site-v2.css?v=0.26">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090a0f;color:#f6f0f4}
-main{max-width:960px;margin:auto;padding:24px clamp(16px,4vw,34px) 84px}
-.gateway-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #674054;padding-bottom:17px}
-.gateway-header strong{font-size:1.17rem}.gateway-header strong span{color:#ff6580}
-.gateway-header a{color:#ffe2eb;border:1px solid #715165;border-radius:11px;padding:10px 13px;text-decoration:none;font-weight:750}
-h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.055em;line-height:1.07;margin:18px 0 12px}
-h1 span{color:#ff708b}
-.lead,.hint,p{color:#c7b7c1;line-height:1.65}
-.eyebrow{color:#ff9aab;text-transform:uppercase;letter-spacing:.11em;font-weight:800;font-size:.72rem;margin-top:29px}
-.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
-.summary article{border:1px solid #544354;background:linear-gradient(125deg,#241923,#16151d);border-radius:14px;padding:16px}
-.summary strong{display:block;margin-bottom:9px}.summary span{color:#c2b2be;font-size:.78rem;line-height:1.5}
-.card{background:linear-gradient(145deg,#211923,#14151b);border:1px solid #705069;border-radius:18px;padding:clamp(18px,3vw,26px);margin-top:19px}
-.card h2{font-size:1.3rem;letter-spacing:-.035em;margin:0 0 11px}
-button,.action-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #854357;border-radius:11px;padding:11px 16px;background:#34202c;color:white;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
-button.primary,.action-link.primary{background:#df3152;border-color:#ff7188}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,a:focus-visible{outline:3px solid #ffb7c4;outline-offset:3px}
-.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
-#androidStatus{font-size:.82rem;line-height:1.6;color:#ecc8d4}
-#androidOutput{display:grid;gap:8px}
-#androidManualLink{width:100%;max-width:100%;min-height:45px;padding:10px 12px;border-radius:10px;background:#101118;border:1px solid #785166;color:#fff;font:inherit;overflow-wrap:anywhere}
-#androidShareStatus{color:#d6bccb;font-size:.8rem;line-height:1.5}
-[hidden]{display:none!important}
-.android-result-row{background:#14151b;border:1px solid #4b3c49;border-left:3px solid #f44764;border-radius:10px;padding:11px}
-.android-result-row strong{display:block;color:#fff;font-size:.78rem;margin-bottom:4px}
-.android-result-row span{color:#c9bac7;font-size:.79rem;line-height:1.5}
-.warning{border-left:4px solid #e7a35c;padding:11px 15px;background:#2b211e;border-radius:0 11px 11px 0}
-.steps{padding-left:22px}.steps li{margin:11px 0;color:#d9ccd6;line-height:1.55}.steps li::marker{color:#ff7e96;font-weight:800}
-small{color:#b5a8b6;line-height:1.5}
-@media(max-width:640px){.summary{grid-template-columns:1fr}.summary article{padding:13px}.buttons>*{flex:1 1 100%}}
-/* Android Gateway 0.26 — three-stage roadmap and larger touch affordances */
-.gateway-hero{position:relative;overflow:hidden;border:1px solid #8c4d67;border-radius:19px;
-  padding:clamp(18px,4vw,32px);margin-top:24px;
-  background:radial-gradient(circle at 95% -10%,#b73e6359,transparent 60%),
-             linear-gradient(135deg,#2b1927,#12141c 72%);}
-.gateway-hero::after{content:"BX";position:absolute;right:0;bottom:-43px;
-  font-size:180px;font-weight:900;letter-spacing:-.1em;color:#ff8ba00a;pointer-events:none}
-.gateway-hero .eyebrow{margin-top:0}
-.gateway-hero .lead{max-width:680px;position:relative;z-index:1}
-.gateway-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;
-  padding:8px 12px;background:#3d2130;color:#ffd4df;border:1px solid #a45972;
-  font-size:.71rem;font-weight:900;letter-spacing:.04em}
-.gateway-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff7592}
-.summary article{position:relative;min-height:142px}
-.summary article:first-child{border-color:#5e9b78;background:#1b2722}
-.summary article:first-child strong{color:#b7f2d4}
-.summary article:nth-child(2)::before,.summary article:nth-child(3)::before{
-  content:"EM DESENVOLVIMENTO";display:block;color:#eaaaaf;
-  letter-spacing:.06em;font-size:.57rem;font-weight:900;margin-bottom:11px}
-.summary article:first-child::before{content:"DIAGNÓSTICO DISPONÍVEL";display:block;color:#8cddb1;
-  letter-spacing:.06em;font-size:.57rem;font-weight:900;margin-bottom:11px}
-.gateway-section-title{display:flex;align-items:center;gap:9px;margin-bottom:12px}
-.gateway-section-title .num{display:grid;place-items:center;width:34px;height:34px;
-  border-radius:10px;background:#5f2840;color:#ffdbe5;font-size:.82rem;font-weight:900}
-.gateway-card-mark{font-size:.7rem;letter-spacing:.06em;font-weight:800;color:#fba1b5}
-.gateway-divider{height:1px;background:#533e4d;margin:18px 0}
-.gateway-bottom-link{display:block;border-radius:13px;text-align:center;text-decoration:none;
-  padding:13px;border:1px solid #9d5770;background:linear-gradient(110deg,#bf2c50,#4e2037);
-  color:#fff!important;font-weight:900;margin-top:18px}
-.gateway-bottom-link:focus-visible{outline:3px solid #ffbdce;outline-offset:2px}
-@media(max-width:640px){.gateway-hero{margin-top:16px}.summary article{min-height:90px}
- .gateway-hero::after{font-size:100px;bottom:-24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>BX-REMOTE-PLAY · Página desativada</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d0b10;color:#f7edf2}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+    main{width:min(100%,520px);padding:28px;border:1px solid #49313d;border-radius:18px;background:#17131a}
+    h1{margin:0 0 12px;font-size:1.35rem}p{line-height:1.6;color:#d8cbd2}
+    a{display:inline-block;margin-top:12px;padding:12px 16px;border-radius:10px;background:#a83d67;color:white;text-decoration:none;font-weight:700}
+  </style>
 </head>
 <body>
-<main>
-<header class="gateway-header">
-  <strong>BX-<span>REMOTE</span>-PLAY · ANDROID</strong>
-  <a href="./">← Voltar ao player</a>
-</header>
-<div class="gateway-hero">
-  <span class="gateway-chip">BX MOBILE LAB · v0.26</span>
-  <p class="eyebrow">Android Gateway · Desenvolvimento modular</p>
-  <h1>Seu Android antigo.<br><span>Uma nova ponte.</span></h1>
-  <p class="lead">Trabalhamos em uma ponte PS4 → Android → iPhone, sem Mac. A primeira etapa já mede os recursos do aparelho, sem depender do modelo exato. Streaming e controles ainda não fazem parte desse APK.</p>
-</div>
-<div class="summary" aria-label="Etapas de implementação">
-  <article><strong>01 · Compatibilidade</strong><span>Avaliar versão do Android, memória e suporte a vídeo</span></article>
-  <article><strong>02 · Captura e transporte</strong><span>Futuro aplicativo nativo com autorização de tela, rede e WebRTC</span></article>
-  <article><strong>03 · Controle e imagem</strong><span>Integração com Remote Play do PS4 e controles do iPhone, ainda não implementada</span></article>
-</div>
-<section class="card" aria-labelledby="checkTitle">
-  <div class="gateway-section-title"><span class="num">01</span><span class="gateway-card-mark">TESTE LOCAL · NAVEGADOR</span></div>
-  <h2 id="checkTitle">Verificar este Android</h2>
-  <p>Abra esta página no celular antigo e toque em <strong>Analisar aparelho</strong>. O navegador revela apenas uma estimativa. Para diagnóstico mais completo, o aplicativo Android poderá consultar diretamente os recursos do sistema.</p>
-  <div class="buttons">
-    <button class="primary" id="androidCheck" type="button">Analisar aparelho</button>
-    <button id="androidCopy" type="button" disabled>Copiar relatório</button>
-  </div>
-  <p id="androidStatus" role="status" aria-live="polite">Nenhuma avaliação iniciada.</p>
-  <div id="androidOutput" role="group" aria-label="Resultados locais de compatibilidade"></div>
-  <p class="hint">Os resultados não são transmitidos ao BX nem salvos automaticamente. Você escolhe se deseja copiá-los.</p>
-  <div class="buttons">
-    <button id="androidShareLink" type="button">Compartilhar link com o Android</button>
-  </div>
-  <p id="androidShareStatus" role="status" aria-live="polite">Abra esta página no celular antigo para executar a análise.</p>
-  <input id="androidManualLink" type="text" aria-label="Endereço da central Android para copiar" readonly hidden>
-
-</section>
-<section class="card" aria-labelledby="nativeTitle">
-  <div class="gateway-section-title"><span class="num">02</span><span class="gateway-card-mark">FERRAMENTA NATIVA · V0.3</span></div>
-  <h2 id="nativeTitle">BX Android Gateway — aplicativo nativo</h2>
-  <p>O APK experimental v0.5 já pode ser compilado para celulares a partir do Android 7. Ele verifica RAM física e livre, codecs H.264, bateria e temperatura localmente. Também oferece um teste HTTPS voluntário com até três tentativas para falhas temporárias, sem alterar o PS4. <strong>Esse APK ainda não retransmite jogos.</strong></p>
-  <div class="buttons">
-    <a class="action-link" href="https://github.com/CT7-BX/BX-REMOTE-PLAY/actions/workflows/android-gateway-build.yml" rel="noopener noreferrer" target="_blank">Consultar APK v0.5 no GitHub Actions</a>
-    <a class="action-link" href="https://developer.android.com/media/platform/av-capture" rel="noopener noreferrer" target="_blank">Entender permissões do Android</a>
-  </div>
-  <p class="warning">O aplicativo mede bateria, memória e temperatura apenas quando você tocar em Analisar. <strong>Isso não monitora segurança 24h</strong> nem garante que o aparelho antigo consiga transmitir jogos. Evite deixá-lo superaquecendo ou carregando sem supervisão.</p>
-</section>
-<section class="card">
-  <div class="gateway-section-title"><span class="num">03</span><span class="gateway-card-mark">ROTEIRO DE STREAMING · NÃO IMPLEMENTADO</span></div>
-  <h2>Como será a integração com o PS4</h2>
-  <ol class="steps">
-    <li>Confirmar no Android a compatibilidade de codecs, memória e conectividade Wi-Fi.</li>
-    <li>Adicionar uma sessão real de Remote Play do PS4 ao aplicativo, com autorização de registro local.</li>
-    <li>Transportar vídeo, áudio e comandos de forma autenticada até o player BX no iPhone.</li>
-    <li>Testar reconexão e estabilidade antes de considerar uso contínuo.</li>
-  </ol>
-  <p class="hint">O modo BX Native, somente PS4 + iPhone, continua como objetivo paralelo. Nenhum dos dois modos já transmite vídeo do PS4 no nosso site.</p>
-  <a class="gateway-bottom-link" href="./#bxCommandCenter">Voltar à central de modos do BX</a>
-</section>
-</main>
-<script src="./android-readiness.js?v=0.26"></script>
+  <main>
+    <h1>Esta página foi desativada</h1>
+    <p>O BX-REMOTE-PLAY está concentrando o projeto em um único serviço: BX Native. Esta rota antiga não faz parte do fluxo atual.</p>
+    <p>O vínculo e o diagnóstico estão em desenvolvimento. A transmissão nativa de imagem, áudio e comandos ainda não está disponível.</p>
+    <a href="./">Abrir BX-REMOTE-PLAY</a>
+  </main>
 </body>
 </html>
