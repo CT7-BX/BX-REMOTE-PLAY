@@ -41,8 +41,8 @@ test("quick actions point to existing sections, with no fake PS4 media promises"
   assert.match(bridge, /id="stopShare"/);
   assert.match(bridge, /id="copyCode"/);
   assert.match(bridge, /id="roomCode"/);
-  assert.match(native, /VERSION 0\.25   BETA/);
-  assert.match(native, /STREAMING DIRETO AINDA INDISPONIVEL/);
+  assert.match(native, /LIVE STATUS/);
+  assert.match(native, /STATUS NAO E PROVA DE VIDEO/);
 });
 
 test("navigation opens closed accordions but does not mutate gamepad or transport state", () => {
