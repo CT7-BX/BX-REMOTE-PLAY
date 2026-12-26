@@ -424,7 +424,7 @@ static void show_code(const char *code) {
     char message[180];
     char pair_url[160];
     bx_ui_code(code);
-    /* QR contains only the short-lived 8-digit PIN. Never put the console
+    /* QR contains only the short-lived six-digit PIN. Never put the console
      * bearer, claim token, PSN data, IP, MAC or private config in the symbol. */
     if (snprintf(pair_url, sizeof(pair_url),
         "https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/?pair=%s", code)
@@ -434,10 +434,10 @@ static void show_code(const char *code) {
     bx_ui_stage("AGUARDANDO VINCULO");
     if (bx_ui_enabled()) {
         snprintf(message, sizeof(message),
-            "BX-REMOTE: Escaneie o QR no iPhone ou use o codigo %s.", code);
+            "BX-REMOTE: QR ou codigo de 6 numeros: %s.", code);
     } else {
         snprintf(message, sizeof(message),
-            "BX-REMOTE: Codigo %s. Abra o site e digite os 8 numeros.", code);
+            "BX-REMOTE: Codigo %s. Abra o site e digite os 6 numeros.", code);
     }
     notice(message);
 }
