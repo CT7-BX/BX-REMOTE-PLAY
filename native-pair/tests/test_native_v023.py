@@ -46,7 +46,7 @@ class NativeV023Tests(unittest.TestCase):
         self.assertIn("idle_until_ps4_close();", MAIN)
 
     def test_compile_and_elf_version_alignment(self):
-        self.assertIn("VERSION := 0.26", MAKE)
+        self.assertIn("VERSION := 01.26", MAKE)
         self.assertIn("$(OUT)/native_diag.o", MAKE)
         self.assertIn("native_diag.h", MAKE)
         self.assertIn("CURRENT_UPDATE_MINOR 26u", MAIN)
