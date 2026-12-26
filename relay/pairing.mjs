@@ -92,7 +92,7 @@ export function createPairingStore({ now = Date.now } = {}) {
   function claim(code, ip) {
     rateLimit(ip);
     expire();
-    if (typeof code !== "string" || !/^[0-9]{6}$/.test(code)) {
+    if (typeof code !== "string" || !/^(?:[0-9]{6}|[0-9]{8})$/.test(code)) {
       throw fail("INVALID_CODE");
     }
     if (!active || active.status !== "waiting"
