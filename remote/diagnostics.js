@@ -162,6 +162,8 @@
     button.disabled = true;
     copy.disabled = true;
     safeReport = "";
+    lastFindings = [];
+    send.disabled = true;
     output.textContent = "";
     status.textContent = "Executando verificações públicas, sem usar código ou token do console...";
     try {
@@ -187,7 +189,9 @@
         output.appendChild(line);
       }
       safeReport = core.report(findings);
+      lastFindings = findings.map(x => ({key:x.key,state:x.state,message:x.message}));
       copy.disabled = false;
+      send.disabled = false;
       const blocked = findings.filter(x => x.state === "unavailable").length;
       status.textContent = blocked ?
         "Verificações concluídas. Há " + blocked + " item(ns) indisponível(is). Leia as orientações abaixo." :
@@ -201,6 +205,35 @@
         button.disabled = false;
       }
     }
+  });
+  // Reports are sent only after an explicit user click. The payload contains
+  // the public diagnostic findings, never pairing codes, tokens, IPs or console data.
+  const send = document.createElement("button");
+  send.type = "button";
+  send.className = copy.className;
+  send.textContent = "Enviar relatório (opcional)";
+  send.disabled = true;
+  copy.insertAdjacentElement("afterend", send);
+  let lastFindings = [];
+  send.addEventListener("click", async () => {
+    if (!lastFindings.length) return;
+    send.disabled = true;
+    status.textContent = "Enviando relatório técnico sem credenciais...";
+    try {
+      const response = await fetch(core.PUBLIC_HEALTH.replace(/\/health$/, "") +
+        "/v1/diagnostics/report", {
+        method: "POST", mode: "cors", credentials: "omit", cache: "no-store",
+        referrerPolicy: "no-referrer",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ version: "0.26", findings: lastFindings })
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== "stored") throw new Error("report_failed");
+      status.textContent = "Relatório " + result.reportId +
+        " armazenado por até 14 dias para análise técnica.";
+    } catch {
+      status.textContent = "Não foi possível enviar. Use Copiar diagnóstico e compartilhe o relatório manualmente.";
+    } finally { send.disabled = false; }
   });
   copy.addEventListener("click", async () => {
     if (!safeReport) return;

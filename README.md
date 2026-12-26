@@ -4,13 +4,17 @@ Projeto de **acesso remoto ao PS4**, desenvolvido por **CT7-BX**. Este repositó
 
 🌐 **[Abrir BX-REMOTE-PLAY](https://ct7-bx.github.io/BX-REMOTE-PLAY/)**
 
+## Beta R5 — agente residente e diagnósticos (26/12/2026)
+
+O código do instalador BRPM00002 v0.05 agora configura o AutoRun do GoldHEN para iniciar o agente BX separado do PKG. Assim, fechar o PKG não deve encerrar o agente; ele é iniciado após a ativação do GoldHEN e mantém a conexão/reconexão própria. A alteração está em revisão na branch `feature/bx-diagnostics`; ainda não há PKG R5 compilado, publicado ou validado no PS4. Consulte [detalhes e limites](native-transport/README.md).
+
 ## Beta R4 — diagnóstico e busca automática de atualizações (08/12/2026)
 
 **[Arquivos experimentais da R4](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r4)** · **[O que funciona e limitações do reparo automático](docs/HEALTH-OTA-R4.md)**
 
 O instalador BRPM00002 **v0.04** lê relatórios locais e gera `/data/bx-rp-health-report.txt` sem dados privados. O site ganhou análise local de logs e consulta automática de novas versões nativas com URL oficial e SHA-256 publicado. Reparações automáticas ficam limitadas a falhas de arquivos temporários e mecanismos já conhecidos; não alteram contas, tokens nem outros aplicativos.
 
-**ATENÇÃO:** checagem automática **não é instalação automática do PKG no console**. O BRPM00002 ainda não possui serviço residente de download/instalação e o site não tem API de instalação no PS4. Instale atualizações manualmente até o mecanismo separado de OTA ser desenvolvido e validado em hardware.
+**ATENÇÃO:** checagem automática **não é instalação automática do PKG no console**. O agente residente/AutoRun e o transporte continuam experimentais; a atualização do PKG ainda exige instalação manual.
 
 ## Beta R3 — diagnóstico do instalador e tela preta (08/12/2026)
 

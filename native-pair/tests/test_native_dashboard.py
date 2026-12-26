@@ -25,12 +25,15 @@ class NativeDashboardTests(unittest.TestCase):
         self.assertIn("bx_ui_shutdown();", UI)
 
     def test_native_dashboard_does_not_imitate_video_or_media_transport(self):
-        self.assertIn("STREAMING DIRETO AINDA INDISPONIVEL", UI)
-        self.assertIn("CODIGO TEMPORARIO", UI)
-        self.assertIn('"01  CONFIG"', UI)
-        self.assertIn('"02  REDE"', UI)
-        self.assertIn('"03  VINCULO"', UI)
-        self.assertIn('"04  ENCERRAR"', UI)
+        self.assertIn("STATUS NAO E PROVA DE VIDEO", UI)
+        self.assertIn("CODIGO DE VINCULO", UI)
+        self.assertNotIn('"01  CONFIG"', UI)
+        self.assertNotIn('"02  REDE"', UI)
+        self.assertNotIn('"03  VINCULO"', UI)
+        self.assertNotIn('"04  ENCERRAR"', UI)
+        self.assertIn("circle(", UI)
+        self.assertIn("STATUS DA CONEXAO", UI)
+        self.assertIn("AGENTE BX", UI)
         self.assertNotIn("RTCPeerConnection", UI)
         self.assertNotIn("sceRemoteplay", UI)
         self.assertNotIn("console_token", UI)
@@ -47,13 +50,15 @@ class NativeDashboardTests(unittest.TestCase):
         self.assertIn('bx_ui_stage("TESTE ENCERRADO");', MAIN)
 
     def test_build_links_dashboard_and_keeps_resident_payload(self):
-        self.assertIn("VERSION := 0.25", MAKE)
+        self.assertIn("VERSION := 0.26", MAKE)
         self.assertIn("-lSceVideoOut", MAKE)
         self.assertIn("$(OUT)/native_ui.o", MAKE)
         self.assertIn("$(OUT)/bx_remote_service.elf", MAKE)
         self.assertIn("bx-remote-service.elf", MAKE)
         self.assertIn("native_ui.h", MAKE)
         self.assertIn("void bx_ui_shutdown(void);", HEADER)
+        self.assertIn("void bx_ui_transport(const char *message, int state);", HEADER)
+        self.assertIn("refresh_transport_status", MAIN)
 
 if __name__ == "__main__":
     unittest.main()

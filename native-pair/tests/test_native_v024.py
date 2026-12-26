@@ -1,4 +1,4 @@
-"""Native PS4 v0.25: long-lived HTTPS recovery and modern VideoOut contract.
+"""Native PS4 v0.26: long-lived HTTPS recovery and modern VideoOut contract.
 
 Static checks complement OpenOrbis compile and validation; they cannot replace
 physical tests of wireless dropouts, UI display, or running games.
@@ -28,7 +28,8 @@ class NativeV024Tests(unittest.TestCase):
         self.assertIn("received >= (int)sizeof(response)-1", RESIDENT)
         self.assertGreaterEqual(RESIDENT.count("sceHttpSetRecvTimeOut(request,5000000);"), 2)
         self.assertIn("memset(bridge_probe_id,0,sizeof(bridge_probe_id));", RESIDENT)
-        self.assertIn("if(phase && strcmp(previous_phase,phase)==0", RESIDENT)
+        self.assertIn("updated=%lld", RESIDENT)
+        self.assertIn("time(NULL)", RESIDENT)
         self.assertNotIn("sceNetListen(", RESIDENT)
         self.assertNotIn("sceNetBind(", RESIDENT)
         self.assertNotIn("sceRemoteplay", RESIDENT)
@@ -45,24 +46,23 @@ class NativeV024Tests(unittest.TestCase):
         self.assertIn("bx_pair_decision_json(", MAIN)
 
     def test_native_panel_is_independent_modern_videoout_and_truthful(self):
-        for marker in ["background_gradient(", "rounded(", "stroke_card(",
-                       "CODE", "CONFIG", "REDE", "VINCULO",
-                       "PROXIMO PASSO", "STREAMING DIRETO AINDA INDISPONIVEL"]:
+        for marker in ["background_gradient(", "circle(", "STATUS DA CONEXAO",
+                       "AGENTE BX", "PROXIMA ACAO", "STATUS NAO E PROVA DE VIDEO"]:
             if marker=="CODE":
-                self.assertIn('"CODIGO TEMPORARIO"', UI)
+                self.assertIn('"CODIGO DE VINCULO"', UI)
             else:
                 self.assertIn(marker,UI)
-        self.assertIn('"VERSION 0.25   BETA"', UI)
+        self.assertIn('"LIVE STATUS"', UI)
         self.assertIn("sceVideoOutSubmitFlip", UI)
         self.assertIn("if(strcmp(ui.status,next)==0)return;", UI)
         self.assertNotIn("getDisplayMedia", UI)
         self.assertNotIn("console_token", UI)
 
     def test_version_alignment_and_release_integrity(self):
-        self.assertIn("VERSION := 0.25", MAKE)
-        self.assertIn("CURRENT_UPDATE_MINOR 25u", MAIN)
+        self.assertIn("VERSION := 0.26", MAKE)
+        self.assertIn("CURRENT_UPDATE_MINOR 26u", MAIN)
         self.assertIn('RESIDENT_VERSION "0.25\\n"', (ROOT / "resident_install.c").read_text())
-        self.assertIn("pair-test-v0.25",WORKFLOW)
+        self.assertIn("pair-test-v0.26",WORKFLOW)
         self.assertIn("sha256sum -c -",WORKFLOW)
 
 if __name__=="__main__":

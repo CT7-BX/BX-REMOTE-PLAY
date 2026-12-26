@@ -68,7 +68,7 @@ class FirstRunFlowTests(unittest.TestCase):
         idle = SOURCE[SOURCE.index("static void idle_until_ps4_close(void) {"):
                       SOURCE.index("static void close_http(")]
         self.assertIn('report("idle_ready_for_ps4_close", 0, 0);', idle)
-        self.assertIn("for (;;) sleep(1);", idle)
+        self.assertIn("for (;;) { refresh_transport_status(); sleep(1); }", idle)
         self.assertIn("__attribute__((noreturn))", SOURCE)
         self.assertIn("bx_ota_fetch_verified", SOURCE)
         self.assertIn("bx_ota_install_with_consent", SOURCE)
@@ -77,9 +77,9 @@ class FirstRunFlowTests(unittest.TestCase):
         self.assertIn("ORBIS_PAD_BUTTON_TRIANGLE", SOURCE)
 
     def test_version_labels_incremented(self):
-        self.assertIn("Pairing Proof v0.25", SOURCE)
-        self.assertIn("native pairing test 0.25", SOURCE)
-        self.assertIn("BX-REMOTE-PLAY-PS4-Pair/0.25", SOURCE)
+        self.assertIn("Pairing Proof v0.26", SOURCE)
+        self.assertIn("native pairing test 0.26", SOURCE)
+        self.assertIn("BX-REMOTE-PLAY-PS4-Pair/0.26", SOURCE)
 
 if __name__ == "__main__":
     unittest.main()

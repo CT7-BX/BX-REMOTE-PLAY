@@ -30,6 +30,7 @@ const routes = new Set([
   "POST /v1/pair/revoke",
   "POST /v1/bridge/probe", "GET /v1/bridge/probe",
   "POST /v1/bridge/probe-result",
+  "POST /v1/diagnostics/report",
   ...mediaRoutes
 ]);
 const protectedRoutes = new Set([
@@ -237,6 +238,37 @@ export class BXPairingRoom {
         await this.ctx.storage.delete(key);
       }
 
+      if (path === "/v1/diagnostics/report" && request.method === "POST") {
+        if (origin !== ALLOWED_ORIGIN) return problem("FORBIDDEN", 403, origin);
+        const input = await readJson(request, 4096);
+        if (Object.keys(input).some(k => !["version", "findings"].includes(k)) ||
+            typeof input.version !== "string" || !/^\\d{1,3}\\.\\d{1,3}$/.test(input.version) ||
+            !Array.isArray(input.findings) || input.findings.length > 16) {
+          return problem("INVALID_DIAGNOSTIC_REPORT", 400, origin);
+        }
+        const allowedKeys = new Set(["secure", "webrtc", "h264", "backend", "media", "update"]);
+        const allowedStates = new Set(["ok", "attention", "unavailable"]);
+        const findings = [];
+        for (const item of input.findings) {
+          if (!item || typeof item !== "object" || Array.isArray(item) ||
+              Object.keys(item).some(k => !["key", "state", "message"].includes(k)) ||
+              !allowedKeys.has(item.key) || !allowedStates.has(item.state) ||
+              typeof item.message !== "string" || item.message.length > 180) {
+            return problem("INVALID_DIAGNOSTIC_FINDING", 400, origin);
+          }
+          findings.push({ key: item.key, state: item.state,
+            message: item.message.replace(/[\\r\\n\\t]/g, " ").slice(0, 180) });
+        }
+        const reportKey = "bx-diagnostics-reports-v1";
+        const old = (await this.ctx.storage.get(reportKey)) || [];
+        const alive = old.filter(x => x && Number.isFinite(x.createdAt) &&
+          now - x.createdAt >= 0 && now - x.createdAt < 14 * 24 * 60 * 60 * 1000);
+        const report = { id: randomToken().slice(0, 16), createdAt: now,
+          version: input.version, findings };
+        alive.push(report);
+        await this.ctx.storage.put(reportKey, alive.slice(-50));
+        return reply({ status: "stored", reportId: report.id }, 201, origin);
+      }
       if (path === "/v1/pair/heartbeat") {
         const heartbeat = await readJson(request);
         /* Owner-authenticated PS4 native ELF reports LOCAL loopback readiness.
