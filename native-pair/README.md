@@ -1,5 +1,11 @@
 # BX-REMOTE-PLAY — PKG PS4 v0.26 (experimental)
 
+## QR de pareamento (novo)
+
+Quando o PS4 gera o PIN temporário, o painel nativo também desenha um QR Code com a URL HTTPS do BX-REMOTE-PLAY e esse PIN de uso único. Ao escanear com a câmera do iPhone, a página remove o PIN da barra de endereço/histórico e envia o pedido de vínculo automaticamente. A aprovação continua exigindo confirmação física no PS4 (X); o QR não contém token do console, claim token, credenciais, IP ou MAC. O PIN expira e só pode ser usado uma vez. Se a câmera não reconhecer o QR, o PIN de oito dígitos continua disponível para digitação manual.
+
+**Limite:** QR automatiza abertura e envio do pedido de vínculo, não cria uma sessão de vídeo/áudio nem controle remoto. A conexão de mídia continua não implementada e exige validação em PS4 físico.
+
 ## v0.26 — AutoRun GoldHEN opcional
 
 Ao escolher **TRIÂNGULO** no painel nativo, o instalador copia o ELF residente para `/data/payloads/bx-remote-service.elf` e registra somente essa entrada em `/data/GoldHEN/payloads.ini`, na seção `[AutoRun]`. A atualização do arquivo é atômica e preserva as outras entradas existentes. A operação é explícita e opt-in; não altera nem remove outros payloads. O serviço começa na próxima carga do GoldHEN (após recarregar o GoldHEN/reiniciar o ciclo de ativação), não é iniciado silenciosamente durante a instalação.
