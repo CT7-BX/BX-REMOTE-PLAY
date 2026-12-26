@@ -1,4 +1,10 @@
-# BX-REMOTE-PLAY — PKG PS4 v0.25 (experimental)
+# BX-REMOTE-PLAY — PKG PS4 v0.26 (experimental)
+
+## v0.26 — AutoRun GoldHEN opcional
+
+Ao escolher **TRIÂNGULO** no painel nativo, o instalador copia o ELF residente para `/data/payloads/bx-remote-service.elf` e registra somente essa entrada em `/data/GoldHEN/payloads.ini`, na seção `[AutoRun]`. A atualização do arquivo é atômica e preserva as outras entradas existentes. A operação é explícita e opt-in; não altera nem remove outros payloads. O serviço começa na próxima carga do GoldHEN (após recarregar o GoldHEN/reiniciar o ciclo de ativação), não é iniciado silenciosamente durante a instalação.
+
+**Limites:** isso automatiza o início do serviço de diagnóstico/heartbeat, não o Remote Play completo. O pareamento inicial ainda exige configuração privada do token e aprovação local no PS4. Não implementa descoberta automática de consoles na rede, vídeo, áudio ou controle de jogos. Requer GoldHEN com suporte a AutoRun; o CI não substitui teste no console físico.
 
 ## v0.25 — conexões mais estáveis e novo HUD
 
