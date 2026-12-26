@@ -363,7 +363,7 @@ export class BXPairingRoom {
             entry.failedCodeAttempts >= MAX_CODE_ATTEMPTS) {
           return problem("RATE_LIMITED", 429, origin);
         }
-        if (typeof input.code !== "string" || !/^\d{6}$/.test(input.code)
+        if (typeof input.code !== "string" || !/^(?:\d{6}|\d{8})$/.test(input.code)
             || !entry || entry.status !== "waiting"
             || !ctEqual(await digest(input.code), entry.codeHash)) {
           if (entry?.status === "waiting") {
