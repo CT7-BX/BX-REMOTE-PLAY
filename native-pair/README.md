@@ -2,7 +2,7 @@
 
 ## QR de pareamento (novo)
 
-Quando o PS4 gera o PIN temporário, o painel nativo também desenha um QR Code com a URL HTTPS do BX-REMOTE-PLAY e esse PIN de uso único. Ao escanear com a câmera do iPhone, a página remove o PIN da barra de endereço/histórico e envia o pedido de vínculo automaticamente. A aprovação continua exigindo confirmação física no PS4 (X); o QR não contém token do console, claim token, credenciais, IP ou MAC. O PIN expira e só pode ser usado uma vez. Se a câmera não reconhecer o QR, o PIN de oito dígitos continua disponível para digitação manual.
+Quando o PS4 gera o PIN temporário, o painel nativo também desenha um QR Code com a URL HTTPS do BX-REMOTE-PLAY e esse PIN de uso único. Ao escanear com a câmera do iPhone, a página remove o PIN da barra de endereço/histórico e envia o pedido de vínculo automaticamente. A aprovação continua exigindo confirmação física no PS4 (X); o QR não contém token do console, claim token, credenciais, IP ou MAC. O PIN expira e só pode ser usado uma vez. Se a câmera não reconhecer o QR, o PIN de seis dígitos continua disponível para digitação manual.
 
 **Limite:** QR automatiza abertura e envio do pedido de vínculo, não cria uma sessão de vídeo/áudio nem controle remoto. A conexão de mídia continua não implementada e exige validação em PS4 físico.
 
@@ -40,7 +40,7 @@ A nova versão mantém o PKG nativo (OpenOrbis, **Title ID BRPM00001**) e o serv
 - Interface VideoOut 1920×1080 com progresso das quatro etapas locais **Config → Rede → Vínculo → Encerramento**, código temporário destacado e cores distintas para situação normal, confirmada ou erro. O progresso mostra o que o PS4 realmente alcançou — não significa streaming funcionando.
 - Tradução de checkpoints técnicos para mensagens úteis diretamente na TV. Ex.: configuração ausente, token HTTPS recusado (HTTP 401), acesso proibido (403), serviço indisponível (503), falha no download OTA e retorno à instalação manual.
 - Registro local de uma **dica segura de recuperação** ao lado do código HTTP: sem escrever PIN, token de console, endereço local ou dados de jogo. O relatório mantém os checkpoints do encerramento para análise de crashes.
-- Menos chamadas ao VideoOut: mudanças idênticas de etapa, status ou código não redesenham o quadro; o código só é aceito quando contém exatamente oito dígitos.
+- Menos chamadas ao VideoOut: mudanças idênticas de etapa, status ou código não redesenham o quadro; o código só é aceito quando contém seis dígitos; respostas antigas de oito dígitos continuam legíveis pelo PKG.
 - ELF de diagnóstico v0.23 identificado separadamente, sem AutoRun, sem serviço de entrada e sem captura de áudio/vídeo. Continua dependendo de execução manual e autorização do usuário.
 - Teste unitário C portátil de diagnósticos, testes Python regressivos, compilação e validação do PKG no CI. Uma vez compilada na branch principal, a build é publicada como *prerelease experimental*, com arquivo SHA-256.
 
@@ -64,7 +64,7 @@ Comparativo técnico e prioridades para vídeo real: [NATIVE-BRIDGE-RESEARCH.md]
 
 # BX-REMOTE-PLAY — PKG nativo com painel grafico para PS4 (v0.20 experimental)
 
-**Estado: o PKG v0.20 inclui um painel grafico de VideoOut (1920x1080), com etapa, status e codigo de 8 digitos. A compilacao e validacao ainda nao substituem teste no PS4. Pareamento HTTPS confirmado pelo usuário na v0.15, seguido de CE-34878-0 após alguns segundos. A v0.16 contornou o retorno de main; a v0.17 adicionou OTA experimental e a v0.18 inclui um ELF residente de diagnóstico, com execução e estabilidade ainda não verificadas em PS4 físico.** Este pacote nao oferece streaming de video/audio, controle remoto real de jogos nem vinculacao permanente; contem apenas um ELF de diagnostico separado, de ativacao manual.
+**Estado: o PKG v0.20 inclui um painel grafico de VideoOut (1920x1080), com etapa, status e codigo de 6 digitos. A compilacao e validacao ainda nao substituem teste no PS4. Pareamento HTTPS confirmado pelo usuário na v0.15, seguido de CE-34878-0 após alguns segundos. A v0.16 contornou o retorno de main; a v0.17 adicionou OTA experimental e a v0.18 inclui um ELF residente de diagnóstico, com execução e estabilidade ainda não verificadas em PS4 físico.** Este pacote nao oferece streaming de video/audio, controle remoto real de jogos nem vinculacao permanente; contem apenas um ELF de diagnostico separado, de ativacao manual.
 
 ## Por que outro PKG?
 
