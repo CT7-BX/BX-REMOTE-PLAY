@@ -1,4 +1,10 @@
-# BX-REMOTE-PLAY — PKG PS4 v0.25 (experimental)
+# BX-REMOTE-PLAY — PKG PS4 v0.26 (experimental)
+
+## v0.26 — monitor de conexão em tempo real e interface moderna
+
+O painel nativo foi simplificado: fundo em degradê, tipografia limpa, indicador circular e divisórias finas, sem grade de cartões/quadrados. Enquanto o PKG estiver aberto, ele lê o relatório do agente residente a cada segundo e mostra **AGENTE CONECTADO**, **SESSAO ATIVA**, **RECONECTANDO** ou **AGENTE OFFLINE**. A leitura só considera online um relatório recente (até 8 segundos), para não exibir conexão antiga como se estivesse ativa.
+
+O agente grava o horário da última atualização em `/data/bx-rp-transport-report.txt`; o painel acompanha esse arquivo sem encerrar nem reiniciar o serviço. `AGENTE CONECTADO` indica comunicação recente do agente com o relay; `SESSAO ATIVA` indica uma sessão remota ativa. Isso não confirma, por si só, vídeo, áudio ou controles.
 
 ## v0.25 — conexões mais estáveis e novo HUD
 
