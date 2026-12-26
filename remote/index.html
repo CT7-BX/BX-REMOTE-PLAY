@@ -152,8 +152,8 @@
     .pair-steps li::marker{color:#f36c88;font-weight:800}
   </style>
   <link rel="stylesheet" href="./touch-layout.css">
-  <link rel="stylesheet" href="./site-v2.css?v=0.28">
-  <link rel="stylesheet" href="./command-center.css?v=0.28">
+  <link rel="stylesheet" href="./site-v2.css?v=0.29">
+  <link rel="stylesheet" href="./command-center.css?v=0.29">
 </head>
 <body>
   <div class="shell">
@@ -164,22 +164,22 @@
         <a href="#pairSection">Conexão</a>
         <a href="#pkgUpdatesSection">Atualizar BX</a>
       </nav>
-      <div class="beta">Interface 0.28 · Beta</div>
+      <div class="beta">Interface 0.29 · Beta</div>
     </header>
     <main>
       <div class="intro">
         <p class="bx-eyebrow">BX LAB · Remote Play</p>
-        <h1>Seu PS4. <span style="color:#ff738a">Seu próximo jeito de jogar.</span></h1>
-        <p>Uma única experiência: BX-REMOTE-PLAY. Conexão, player, controles e atualizações do próprio serviço BX.</p>
+        <h1>BX-REMOTE-PLAY</h1>
+        <p>Conecte o PS4, acompanhe o serviço e jogue pelo ambiente BX. Tudo em um só lugar.</p>
       </div>
-external-beta-card      <section class="bx-command-center" id="bxCommandCenter" aria-label="Central de conexão BX">
+      <section class="bx-command-center" id="bxCommandCenter" aria-label="Central de conexão BX">
         <div class="bx-cockpit-main">
           <div class="bx-cockpit-head">
-            <span class="bx-kicker">BX COMMAND CENTER · PRÓXIMA GERAÇÃO</span>
-            <span class="bx-version-chip">INTERFACE v0.28</span>
+            <span class="bx-kicker">CENTRAL BX</span>
+            <span class="bx-version-chip">INTERFACE v0.29</span>
           </div>
-          <h2>Seu serviço. Um único caminho.</h2>
-          <p class="bx-cockpit-sub">Tudo centralizado no BX: preparar o PS4, vincular o console e acompanhar o estado real do serviço.</p>
+          <h2>Visão geral</h2>
+          <p class="bx-cockpit-sub">Confira as etapas de configuração e o estado da conexão BX.</p>
           <div class="bx-mode-options" id="bxModeOptions" role="group" aria-label="Modos de conexão do BX"></div>
           <div class="bx-mode-detail" aria-live="off">
             <div class="bx-mode-detail-top">
@@ -209,15 +209,15 @@ external-beta-card      <section class="bx-command-center" id="bxCommandCenter" 
           <div class="bx-system-card">
             <span class="bx-eyebrow">VISÃO GERAL</span>
             <h3>Estado do BX</h3>
-            <p class="bx-system-sub">Os indicadores são informativos. Nenhum deles inicia ou comprova uma sessão Remote Play completa.</p>
+            <p class="bx-system-sub">Status atualizado conforme os testes disponíveis. Vínculo não significa streaming ativo.</p>
             <div class="bx-live-summary" id="bxLiveSummary" role="group" aria-label="Estado atual do sistema"></div>
             <div id="bxGameplayWarning" class="bx-true-status">Vídeo independente do PS4 ainda não integrado</div>
             <a class="bx-system-action" href="#systemDiagnostics">Abrir diagnóstico completo</a>
-            <p class="bx-guide-disclosure">Os itens marcados no checklist são sua própria confirmação. A página não armazena códigos de vínculo nem interpreta a escolha do modo como conexão estabelecida.</p>
+            <p class="bx-guide-disclosure">O checklist é manual. Só os indicadores de conexão confirmam respostas técnicas.</p>
           </div>
         </aside>
       </section>
-quicknav      <div class="workspace">
+      <div class="workspace">
         <div class="display-box">
           <section class="stage" id="stage" aria-label="Tela de jogo e controles">
             <video class="stream" id="streamVideo" autoplay muted playsinline webkit-playsinline preload="none" aria-label="Vídeo da sessão, quando disponível"></video>
@@ -284,11 +284,11 @@ quicknav      <div class="workspace">
           <pre id="gameLog" role="status" aria-live="polite">Modo de demonstração: nenhuma imagem ou comando do PS4 real disponível.</pre>
         </div>
         <aside class="panel" id="sessionPanel" aria-label="Configurações da sessão">
-          <h2>Central de controle</h2>
-          <span class="bx-panel-note">Escolha uma função abaixo. O vínculo e os testes não iniciam automaticamente uma transmissão dos jogos.</span>
+          <h2>Ferramentas BX</h2>
+          <span class="bx-panel-note">Atualização, controles, diagnóstico e conexão do PS4.</span>
           <details class="relay-config pkg-updates" id="nativeUpdatePanel" open>
-            <summary>BX Native — atualização e diagnóstico automáticos</summary>
-            <p class="field-note">Consulta automática da última beta pública nativa (BRPM00002). Só aceita links oficiais e mostra o SHA-256 declarado pelo GitHub. O arquivo precisa ser conferido antes da instalação. <strong>O site não pode instalar PKGs no PS4 sozinho</strong>: a instalação exige um gerenciador autorizado no próprio console.</p>
+            <summary>Manutenção do BX</summary>
+            <p class="field-note">Verifica a versão oficial do BX e apresenta o arquivo e seu SHA-256. A instalação do PKG é confirmada no próprio PS4.</p>
             <p id="nativeUpdateStatus" role="status" aria-live="polite">Carregando atualizações…</p>
             <p class="field-note"><strong>SHA-256:</strong> <code id="nativeUpdateHash">Não consultado</code></p>
             <div class="toolbar-left">
@@ -302,8 +302,8 @@ quicknav      <div class="workspace">
             <p id="healthLogAnalysis" role="status" aria-live="polite">Selecione bx-rp-health-report.txt, bx-rp-install-report.txt ou bx-rp-transport-report.txt. Revise o conteúdo antes: nunca compartilhe informações privadas.</p>
           </details>
           <details class="relay-config pkg-updates" id="pkgUpdatesSection">
-            <summary>Atualizar PKG do PS4 — versão oficial</summary>
-            <p class="field-note">Consulte o último pacote publicado no GitHub. O site pode indicar a versão e abrir o download, mas <strong>não pode instalar remotamente no PS4</strong> nem saber qual versão está instalada.</p>
+            <summary>Versão do aplicativo PS4</summary>
+            <p class="field-note">Consulte a versão publicada e baixe o pacote oficial. A instalação acontece no PS4.</p>
             <button type="button" class="action plain" id="pkgUpdateCheck">Verificar versão oficial</button>
             <p id="pkgUpdateStatus" data-state="idle" role="status" aria-live="polite">Abra esta seção para consultar a versão disponível.</p>
             <dl class="pkg-update-info">
@@ -314,8 +314,7 @@ quicknav      <div class="workspace">
               <a id="pkgUpdateDownload" class="action primary" target="_blank" rel="noopener noreferrer" hidden>Baixar PKG oficial</a>
               <a id="pkgUpdateRelease" class="action plain" target="_blank" rel="noopener noreferrer" hidden>Ver release</a>
             </div>
-            <p class="field-note"><strong>Atualização pelo console:</strong> ao abrir o PKG v0.25 com internet e configuração HTTPS válida, ele verifica um manifesto público. Quando existe versão mais nova, tenta baixar, verifica o SHA-256 e solicita X no DualShock para instalar. O instalador ainda é experimental e pode exigir o Package Installer do GoldHEN como alternativa.</p>
-            <p class="field-note">Para instalar um arquivo baixado pelo site, transfira o PKG por USB ou FTP e use o instalador de pacotes do console. O botão de download não inicia instalação no PS4.</p>
+            <p class="field-note">O download não instala o pacote automaticamente. Siga o procedimento de instalação exibido no PS4.</p>
           </details>
           <div class="panel-row">
             <div>
@@ -338,47 +337,46 @@ quicknav      <div class="workspace">
               <p class="field-note">Controles translúcidos inspirados na disposição do Remote Play, com visual original BX inspirado na organização do Remote Play oficial.</p>
             </div>
             <div>
-              <label class="field" for="quality">Perfil de qualidade desejado</label>
+              <label class="field" for="quality">Qualidade desejada (predefinição)</label>
               <select id="quality">
                 <option value="economy">Economia · 540p / 30 fps</option>
                 <option value="balanced" selected>Equilibrado · 720p / 60 fps</option>
                 <option value="quality">Qualidade · 1080p / 60 fps</option>
               </select>
-              <p class="field-note" id="qualityNote">Meta para o futuro encoder; ainda não altera vídeo real.</p>
+              <p class="field-note" id="qualityNote">Predefinição futura; ainda não altera a transmissão.</p>
             </div>
           </div>
-          <label class="field" for="connectionRoute">Tipo de conexão planejado</label>
+          <label class="field" for="connectionRoute">Conexão BX</label>
           <select id="connectionRoute">
             <option value="auto">Automático</option>
             <option value="lan">Rede local (mesma internet)</option>
             <option value="remote">Outra rede (relay)</option>
           </select>
-          <p class="field-note" id="routeNote">A escolha orienta os próximos testes; ainda não muda o caminho de vídeo.</p>
-          <div class="callout">O servidor atual apenas testa controles com um <strong>console simulado</strong>. Para imagem e áudio do PS4 precisamos integrar o Remote Play nativo ao gateway.</div>
-          <div class="callout">O BX-REMOTE-PLAY é o único caminho apresentado nesta página. O serviço ainda está em desenvolvimento: o vínculo e o diagnóstico funcionam separadamente do streaming, e vídeo/áudio/controle nativos precisam ser integrados e validados antes de anunciar jogo remoto completo.</div>
-          <h3>Diagnóstico</h3>
+          <p class="field-note" id="routeNote">A seleção ainda não altera o caminho de transmissão.</p>
+          <div class="callout">Status atual: o vínculo e o diagnóstico estão disponíveis para testes. O streaming nativo de vídeo, áudio e comandos ainda está em desenvolvimento.</div>
+          <h3>Diagnóstico do serviço</h3>
           <section class="media-config" id="systemDiagnostics" aria-labelledby="systemDiagnosticsTitle">
             <h3 id="systemDiagnosticsTitle">Verificação rápida do BX</h3>
-            <p class="field-note">Confere HTTPS, WebRTC, codec H.264, servidor de vínculo e versão pública do PKG. Não usa PIN, token, IP do console nem tenta controlar ou transmitir jogos.</p>
+            <p class="field-note">Verifica os recursos do navegador e a resposta dos serviços BX. O teste não inicia uma sessão de jogo.</p>
             <div class="bx-toolgroup">
               <button class="action primary" id="runDiagnostics" type="button">Verificar sistema</button>
               <button class="action plain" id="copyDiagnostics" type="button" disabled>Copiar relatório seguro</button>
             </div>
             <p id="diagnosticsStatus" role="status" aria-live="polite">Nenhuma verificação executada.</p>
             <div id="diagnosticsOutput" class="bx-diag-results" role="group" aria-label="Resultados do diagnóstico"></div>
-            <p class="field-note">Um servidor configurado não comprova que o PS4 está online. Para testar a comunicação real, faça o vínculo e use <strong>Testar comunicação PS4 ↔ celular</strong>.</p>
+            <p class="field-note">Servidor disponível e PS4 vinculado são estados diferentes. Confira ambos antes de considerar a conexão ativa.</p>
           </section>
           <ul class="progress-list">
             <li><span class="indicator" id="gamepadIndicator"></span><span id="gamepadLabel">Controle físico não identificado</span></li>
             <li><span class="indicator" id="touchIndicator"></span><span id="touchLabel">Controles virtuais em avaliação</span></li>
-            <li><span class="indicator" id="relayIndicator"></span><span id="relayLabel">Relay de teste não conectado</span></li>
+            <li><span class="indicator" id="relayIndicator"></span><span id="relayLabel">Canal BX aguardando conexão</span></li>
             <li><span class="indicator" id="mediaIndicator"></span><span id="mediaLabel">Vídeo PS4 não integrado</span></li>
           </ul>
           <details class="relay-config" id="firstTestsSection">
-            <summary>Primeiros testes — checklist e diagnóstico</summary>
-            <p class="field-note">Preparação para testes no PS4 físico. O vídeo real depende de gateway; o PKG precisa de novos testes físicos. Os itens abaixo são marcados por você e não significam validação automática.</p>
+            <summary>Checklist de instalação</summary>
+            <p class="field-note">Marque cada etapa após concluí-la no console. As marcações não substituem os testes de conexão.</p>
             <div class="first-tests-steps">
-              <label><input type="checkbox" data-test-step> PS4 com GoldHEN ativo e BX Dashboard v0.25 instalado</label>
+              <label><input type="checkbox" data-test-step> PS4 com GoldHEN ativo e BX Dashboard v0.26 instalado</label>
               <label><input type="checkbox" data-test-step> Servidor HTTPS/WSS protegido configurado, com tokens privados</label>
               <label><input type="checkbox" data-test-step> Arquivo privado de configuração copiado para o PS4</label>
               <label><input type="checkbox" data-test-step> Código de oito dígitos exibido pelo Pair Test no PS4</label>
@@ -396,10 +394,10 @@ quicknav      <div class="workspace">
           </details>
           <details class="relay-config" id="pairSection">
             <summary>Vincular PS4 — conexão experimental</summary>
-            <p class="field-note"><strong>Comunicação independente PS4 ↔ celular (v0.25):</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste verifica diretamente a comunicação entre o PS4 e o serviço BX; ainda não transmite vídeo ou áudio.</p>
-            <p class="field-note">Pode testar o pareamento HTTP com o BX Dashboard v0.25 no PS4 ou com um console simulado. A interface nativa já foi confirmada em hardware, mas a ligação não transmite jogos. A aprovação do vínculo não habilita vídeo, áudio ou controle real.</p>
+            <p class="field-note"><strong>Comunicação PS4 ↔ BX:</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste verifica diretamente a comunicação entre o PS4 e o serviço BX; ainda não transmite vídeo ou áudio.</p>
+            <p class="field-note">Pode testar o pareamento HTTP com o BX Dashboard v0.26 no PS4 ou com um console simulado. A interface nativa já foi confirmada em hardware, mas a ligação não transmite jogos. A aprovação do vínculo não habilita vídeo, áudio ou controle real.</p>
             <ol class="pair-steps" aria-label="Passos de vinculação">
-              <li>Abra o <strong>BX Dashboard v0.25</strong> no PS4, com a configuração privada pronta.</li>
+              <li>Abra o <strong>BX Dashboard v0.26</strong> no PS4, com a configuração privada pronta.</li>
               <li>Digite aqui os oito números mostrados na TV.</li>
               <li>Confirme no PS4 com <strong>X</strong>, ou recuse com <strong>O</strong>.</li>
             </ol>
@@ -409,21 +407,21 @@ quicknav      <div class="workspace">
               <button class="action plain" type="button" id="pairCheck">Testar servidor HTTPS</button>
             </div>
             <p class="field-note"><a href="https://bx-remote-link.4rt949zpj8.workers.dev/health" target="_blank" rel="noopener noreferrer" id="pairHealthDirect">Abrir diagnóstico HTTPS direto (sem chave)</a></p>
-            <p class="field-note" id="pairServerStatus" role="status" aria-live="polite">O BX-REMOTE-LINK é um serviço HTTPS experimental. Clique em Testar servidor; para vincular o PS4, é preciso configurar a mesma chave privada no Worker e no console.</p>
+            <p class="field-note" id="pairServerStatus" role="status" aria-live="polite">O servidor de conexão BX responde por HTTPS. Para vincular, a configuração privada precisa corresponder no servidor e no PS4.</p>
             <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/cloudflare/README.md" target="_blank" rel="noopener noreferrer">Como configurar o vínculo de teste</a> · O serviço ainda não transmite vídeo ou controles.</p>
             <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/releases" target="_blank" rel="noopener noreferrer">Versões e PKGs do PS4</a> · A v0.17 verifica e baixa novas versões e oferece instalação com confirmação no console (experimental).</p>
-            <label class="field" for="pairCode">Código de 8 números exibido pelo aplicativo PS4 ou simulador</label>
+            <label class="field" for="pairCode">Código de 8 números exibido pelo BX Dashboard no PS4</label>
             <input id="pairCode" type="text" inputmode="numeric" pattern="[0-9 -]{8,16}" maxlength="16" autocomplete="one-time-code" enterkeyhint="done" placeholder="1234 5678" aria-describedby="pairCodeHelp">
             <p id="pairCodeHelp" class="field-note">Os oito números aparecem na TV e expiram após cerca de dois minutos. Pode colar com espaço ou hífen; o código não é salvo no navegador.</p>
             <div class="toolbar-left" style="margin-top:11px">
               <button class="action primary" type="button" id="pairClaim">Solicitar vínculo</button>
               <button class="action plain" type="button" id="pairCancel">Cancelar</button>
             </div>
-            <p class="field-note" id="pairStatus" role="status" aria-live="polite">Sem solicitação de vínculo. Abra o aplicativo PS4 de teste ou o simulador para gerar um código.</p>
+            <p class="field-note" id="pairStatus" role="status" aria-live="polite">Sem solicitação de vínculo. Abra o BX Dashboard no PS4 para gerar um código.</p>
             <div class="toolbar-left" style="margin-top:11px">
               <button class="action plain" type="button" id="bridgeProbeRequest" disabled>Testar comunicação PS4 ↔ celular</button>
             </div>
-            <p class="field-note" id="bridgeProbeStatus" role="status" aria-live="polite">Para testar a resposta do serviço residente sem Mac, vincule o console e aprove pelo DualShock. Este teste não transmite vídeo ou som.</p>
+            <p class="field-note" id="bridgeProbeStatus" role="status" aria-live="polite">Vincule o console e aprove a solicitação no próprio PS4. Este teste confirma comunicação, não streaming.</p>
           </details>
           <p class="field-note">O painel contém apenas recursos do BX: player, vínculo, diagnóstico e atualização do próprio serviço.</p>
         </aside>
@@ -434,7 +432,7 @@ quicknav      <div class="workspace">
       <a href="#stage"><span aria-hidden="true">▣</span>Player</a>
       <a href="#systemDiagnostics"><span aria-hidden="true">⌁</span>Diagnóstico</a>
     </nav>
-    <footer class="foot">BX-REMOTE-PLAY · CT7-BX · Interface 0.28 · Serviço BX experimental — o streaming direto dos jogos ainda está em desenvolvimento.</footer>
+    <footer class="foot">BX-REMOTE-PLAY · CT7-BX · Interface 0.29 · Serviço BX experimental — o streaming direto dos jogos ainda está em desenvolvimento.</footer>
   </div>
   <!-- Self-contained HTTPS health check: must work even if the controller
        bundle, game-core, or pairing script fails to load in a mobile browser. -->
@@ -555,6 +553,6 @@ quicknav      <div class="workspace">
   <script src="./health-center.js?v=0.01"></script>
   <script src="./site-ui.js?v=0.22"></script>
   <script src="./diagnostics.js?v=0.25"></script>
-  <script src="./command-center.js?v=0.31"></script>
+  <script src="./command-center.js?v=0.32"></script>
 </body>
 </html>
