@@ -1,5 +1,5 @@
 /*
- * BX-REMOTE-PLAY PS4 Pairing Proof v0.25
+ * BX-REMOTE-PLAY PS4 Pairing Proof v0.26
  *
  * NEW, SEPARATE PKG. Not the existing HTTPS diagnostic.
  * Foreground-only console-side HTTP pairing test, with local DualShock consent.
@@ -32,6 +32,7 @@
 #include "native_ui.h"
 #include "native_diag.h"
 #include "pair_retry.h"
+#include "device_report.h"
 
 #define REPORT_PATH "/data/bx-remote-pairing-report.txt"
 #define CONFIG_PATH "/user/data/bx-remote-pair.cfg"
@@ -48,7 +49,7 @@
 #define CONFIG_AUTO_RECHECK_TICKS 50 /* re-read .cfg every five seconds */
 #define UPDATE_MANIFEST_URL "https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/update.txt"
 #define CURRENT_UPDATE_MAJOR 0u
-#define CURRENT_UPDATE_MINOR 25u
+#define CURRENT_UPDATE_MINOR 26u
 
 typedef struct HttpContext {
     int initialized_net;
@@ -509,6 +510,14 @@ int main(void) {
         sleep(5);
         idle_until_ps4_close(); /* Do not return through OpenOrbis libc _exit. */
     }
+    /* Local diagnostic snapshot: no account IDs, network addresses,
+     * tokens, private credentials or protected Remote Play keys are collected. */
+    if (!bx_device_report_write("/data/bx-remote-play-device-report.txt",
+                                "0.26", "valid", "ready", "pending")) {
+        (void)bx_device_report_write("/user/data/bx-remote-play-device-report.txt",
+                                     "0.26", "valid", "ready", "pending");
+    }
+
     /* Best effort only: if GitHub Pages is offline, pairing still starts. */
     bx_ui_stage("PROCURANDO ATUALIZACOES");
     has_update = check_public_update(&http, &available_update);
