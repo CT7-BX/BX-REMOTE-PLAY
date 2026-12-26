@@ -27,6 +27,8 @@ class NativeDashboardTests(unittest.TestCase):
     def test_native_dashboard_does_not_imitate_video_or_media_transport(self):
         self.assertIn("STREAMING DIRETO AINDA INDISPONIVEL", UI)
         self.assertIn("CODIGO TEMPORARIO", UI)
+        self.assertIn("qrcodegen_encodeText", UI)
+        self.assertIn("ESCANEIE NO IPHONE", UI)
         self.assertIn('"01  CONFIG"', UI)
         self.assertIn('"02  REDE"', UI)
         self.assertIn('"03  VINCULO"', UI)
@@ -42,6 +44,8 @@ class NativeDashboardTests(unittest.TestCase):
         self.assertIn("if (bx_ui_enabled()) bx_ui_status(message);", MAIN)
         self.assertIn("sceSysUtilSendSystemNotificationWithText(222, message);", MAIN)
         self.assertIn("bx_ui_code(code);", MAIN)
+        self.assertIn("bx_ui_pair_qr(pair_url);", MAIN)
+        self.assertIn("BX-REMOTE-PLAY/remote/?pair=%s", MAIN)
         self.assertIn('bx_ui_stage("AUTORIZACAO NO PS4");', MAIN)
         self.assertIn('bx_ui_stage(accepted ? "VINCULO APROVADO"', MAIN)
         self.assertIn('bx_ui_stage("TESTE ENCERRADO");', MAIN)
@@ -53,6 +57,8 @@ class NativeDashboardTests(unittest.TestCase):
         self.assertIn("$(OUT)/bx_remote_service.elf", MAKE)
         self.assertIn("bx-remote-service.elf", MAKE)
         self.assertIn("native_ui.h", MAKE)
+        self.assertIn("qrcodegen.o", MAKE)
+        self.assertIn("qrcodegen.h", UI)
         self.assertIn("void bx_ui_shutdown(void);", HEADER)
 
 if __name__ == "__main__":
