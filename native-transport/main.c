@@ -39,7 +39,7 @@ static int stopped(void){struct stat st;return stat(STOP,&st)==0;}
 static void report(const char *phase,int status){
     /* No packets, PSN identifiers, PINs, URLs or secrets in the report. */
     FILE *f=fopen("/data/bx-rp-transport-report.txt","w");if(!f)return;
-    fprintf(f,"BX Native Transport experimental\nphase=%s\nhttp=%d\nstartup=ps4-payload-sdk\nbuild=v09\ntls_backend=libcurl-openssl\nphysicalValidation=required\nerror_stage=%s\nerror_code=0x%08x\nssl_error=0x%08x\nssl_verify=0x%08x\nssl_context=%d\nhttp_context=%d\npoll_ms=%u\npoll_max_ms=%u\nbatch_out_bytes=%zu\nbatch_in_bytes=%zu\n",phase,status,error_stage,(unsigned)error_code,(unsigned)ssl_error,ssl_verify,diagnostic_ssl,diagnostic_http,poll_ms,poll_max_ms,batch_out_bytes,batch_in_bytes);fclose(f);
+    fprintf(f,"BX Native Transport experimental\nupdated=%lld\nphase=%s\nhttp=%d\nstartup=ps4-payload-sdk\nbuild=v09\ntls_backend=libcurl-openssl\nphysicalValidation=required\nerror_stage=%s\nerror_code=0x%08x\nssl_error=0x%08x\nssl_verify=0x%08x\nssl_context=%d\nhttp_context=%d\npoll_ms=%u\npoll_max_ms=%u\nbatch_out_bytes=%zu\nbatch_in_bytes=%zu\n",(long long)time(NULL),phase,status,error_stage,(unsigned)error_code,(unsigned)ssl_error,ssl_verify,diagnostic_ssl,diagnostic_http,poll_ms,poll_max_ms,batch_out_bytes,batch_in_bytes);fclose(f);
 }
 static int read_config(BXPairConfig *cfg){char text[1024]={0};size_t n;int valid;FILE *f=fopen(CONFIG,"rb");if(!f)return 0;n=fread(text,1,sizeof(text)-1,f);valid=!ferror(f)&&n>0&&n<sizeof(text)-1;fclose(f);if(valid)valid=bx_pair_parse_config(text,cfg);memset(text,0,sizeof(text));return valid;}
 #ifdef BX_TRANSPORT_CURL
