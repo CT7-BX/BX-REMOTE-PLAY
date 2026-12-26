@@ -30,7 +30,7 @@ class ConnectionV025(unittest.TestCase):
         self.assertIn('"RECUPERANDO HTTPS"', DIAG)
         self.assertIn("BX_DIAG_WARNING", DIAG)
     def test_build_and_release(self):
-        self.assertIn("VERSION := 0.26", MAKE)
+        self.assertIn("VERSION := 01.26", MAKE)
         self.assertIn("$(OUT)/pair_retry.o", MAKE)
         self.assertIn("native-pair/pair_retry.c native-pair/tests/pair_retry_test.c",WORKFLOW)
         self.assertIn("pair-test-v0.26", WORKFLOW)
