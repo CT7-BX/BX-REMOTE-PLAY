@@ -405,9 +405,9 @@ static void offer_resident_setup(int pad, uint32_t *last_buttons) {
             int result=bx_resident_prepare();
             report(result==1?"resident_elf_prepared":"resident_elf_prepare_failed",result,0);
             if(result==1) {
-                notice("BX-REMOTE: ELF em /data/payloads/. Inicie no GoldHEN LaunchPad.");
+                notice("BX-REMOTE: AutoRun configurado. O servico inicia ao carregar GoldHEN.");
                 sleep(3);
-                notice("BX-REMOTE: AutoRun DESLIGADO. Servico HTTPS sem video/controle.");
+                notice("BX-REMOTE: Recarregue GoldHEN para iniciar. Sem video/controle.");
             } else {
                 notice("BX-REMOTE: Falha copiando ELF. Veja log e use FTP.");
             }
