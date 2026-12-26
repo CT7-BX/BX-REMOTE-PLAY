@@ -82,7 +82,7 @@ test("PS4 HTTP pair is online only with authenticated heartbeat", async () => {
   assert.equal((await post(env, "/v1/pair/heartbeat", {}, TOKEN)).status, 200);
   const started = await post(env, "/v1/pair/start", {}, TOKEN);
   assert.equal(started.status, 200);
-  assert.match(started.json.code, /^\d{8}$/);
+  assert.match(started.json.code, /^\d{6}$/);
   assert.match(started.json.requestId, /^[a-f0-9]{64}$/);
   assert.equal(started.headers.get("cache-control"), "no-store, private");
 });
