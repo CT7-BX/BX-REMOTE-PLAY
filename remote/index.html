@@ -396,7 +396,7 @@ quicknav      <div class="workspace">
           </details>
           <details class="relay-config" id="pairSection">
             <summary>Vincular PS4 — conexão experimental</summary>
-            <p class="field-note"><strong>Comunicação independente PS4 ↔ celular (v0.25):</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste não exige Mac e não transmite vídeo ou áudio; apenas valida um pré-requisito da ponte nativa.</p>
+            <p class="field-note"><strong>Comunicação independente PS4 ↔ celular (v0.25):</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste verifica diretamente a comunicação entre o PS4 e o serviço BX; ainda não transmite vídeo ou áudio.</p>
             <p class="field-note">Pode testar o pareamento HTTP com o BX Dashboard v0.25 no PS4 ou com um console simulado. A interface nativa já foi confirmada em hardware, mas a ligação não transmite jogos. A aprovação do vínculo não habilita vídeo, áudio ou controle real.</p>
             <ol class="pair-steps" aria-label="Passos de vinculação">
               <li>Abra o <strong>BX Dashboard v0.25</strong> no PS4, com a configuração privada pronta.</li>
@@ -547,16 +547,12 @@ quicknav      <div class="workspace">
   <script src="./game-core.js?v=0.10"></script>
   <script src="./media-source-core.js?v=0.23"></script>
   <script src="./game.js?v=0.27"></script>
-  <script src="./media-whep.js?v=0.21"></script>
   <script src="./media-controls.js?v=0.23"></script>
   <script src="./pair-client.js?v=0.29"></script>
   <script src="./first-tests.js"></script>
   <script src="./pkg-updates.js?v=0.21"></script>
   <script src="./native-updates.js?v=0.01"></script>
   <script src="./health-center.js?v=0.01"></script>
-  <script src="./input-transport.js?v=0.27"></script>
-  <script src="./bridge-p2p.js?v=0.27"></script>
-  <script src="./p2p-viewer.js?v=0.27"></script>
   <script src="./site-ui.js?v=0.22"></script>
   <script src="./diagnostics.js?v=0.25"></script>
   <script src="./command-center.js?v=0.31"></script>
