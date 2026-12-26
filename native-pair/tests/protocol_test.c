@@ -31,7 +31,7 @@ int main(void) {
     assert(!bx_pair_valid_token("1234"));
 
     assert(bx_pair_code("{\"code\":\"04839172\",\"expiresInSeconds\":120}", code));
-    assert(strcmp(code, "004172") == 0);
+    assert(strcmp(code, "04839172") == 0);
     assert(bx_pair_code("{\"code\":\"004172\",\"expiresInSeconds\":120}", code));
     assert(strcmp(code, "004172") == 0);
     assert(!bx_pair_code("{\"code\":\"88888888\",\"code\":\"99999999\"}", code));
