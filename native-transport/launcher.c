@@ -103,7 +103,7 @@ done:
 static void install_report(BXInstallResult result, int autorun){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R5\\nversion=0.05\\nstatus=%s\\nstatus_code=%d\\nos_error=%d\\nbytes=%zu\\nautorun_status=%s\\nprivate_data=none\\n",
+    fprintf(f,"BX Native installer R5\nversion=0.05\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nautorun_status=%s\nprivate_data=none\n",
         bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes,
         autorun==1?"enabled":autorun==0?"not_attempted":"failed");
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
