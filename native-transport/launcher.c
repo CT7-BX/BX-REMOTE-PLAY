@@ -1,4 +1,4 @@
-/* BX PS4 installer (health build R4). One-shot app, not a video player.
+/* BX PS4 installer (resident AutoRun build R5). One-shot app, not a video player.
  * Install only our own ELF; no HEN or PS4 firmware changes.
  */
 #include <stdio.h>
@@ -31,8 +31,7 @@
 static int enable_autorun(void) {
     char data[AUTORUN_MAX + 256];
     char output[AUTORUN_MAX + 256];
-    char line[256];
-    FILE *in=NULL,*out=NULL;
+        FILE *in=NULL,*out=NULL;
     size_t used=0, insert_at=0, section_end=0, line_start=0;
     int in_autorun=0, found_section=0, found_entry=0, result=-1;
     struct stat st;
@@ -98,7 +97,7 @@ done:
     if(in) fclose(in);
     if(out) fclose(out);
     if(result!=1) remove(AUTORUN_TEMP);
-    memset(data,0,sizeof(data)); memset(output,0,sizeof(output)); memset(line,0,sizeof(line));
+    memset(data,0,sizeof(data)); memset(output,0,sizeof(output));
     return result;
 }
 static void install_report(BXInstallResult result, int autorun){
