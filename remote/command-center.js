@@ -1,4 +1,4 @@
-/* BX Command Center v0.26
+/* BX Command Center v0.31
  * Progressive enhancement; not a Remote Play implementation.
  * No credentials, pairing codes, controller state or private network access.
  * Checklists reflect user-confirmed prep only; never a connection claim.
@@ -12,52 +12,16 @@
   "use strict";
   const ROUTES = Object.freeze([
     Object.freeze({
-      id:"native", label:"BX Native", short:"PS4 → iPhone", icon:"◇",
-      state:"Em desenvolvimento", status:"planned",
-      description:"Ligação direta e independente, sem Mac ou Android intermediário. O transporte real de vídeo/áudio e comandos ainda não existe.",
+      id:"native", label:"BX Native", short:"PS4 → BX", icon:"◇",
+      state:"Serviço BX em desenvolvimento", status:"planned",
+      description:"O único modo do BX-REMOTE-PLAY. A conexão, o player e os controles serão integrados diretamente ao serviço, sem depender de aplicativos de terceiros. O streaming nativo ainda precisa ser concluído e validado.",
       steps:Object.freeze([
-        "Instalar o PKG BX v0.26 no PS4 e preparar a configuração privada.",
-        "Iniciar o serviço ELF residente e aprovar o vínculo HTTPS na TV.",
-        "Usar Testar comunicação PS4 ↔ celular para validar somente o diagnóstico.",
-        "Aguardar a implementação real do cliente Remote Play e do transporte de mídia."
-      ]),action:"Abrir vínculo do PS4",target:"#pairSection",
-      extra:"Vínculo aprovado não significa sessão de jogo."
-    }),
-    Object.freeze({
-      id:"android",label:"Gateway Android",short:"PS4 → Android → iPhone",icon:"▣",
-      state:"Diagnóstico disponível",status:"partial",
-      description:"Avalie o Android antigo com o site e o APK local. A ponte de vídeo, áudio e comandos ainda não foi desenvolvida.",
-      steps:Object.freeze([
-        "Abrir a central BX no Android antigo para verificar compatibilidade básica.",
-        "Executar o APK de diagnóstico v0.4, com RAM, bateria, temperatura e codecs.",
-        "Confirmar se o aparelho aguenta executar um cliente Remote Play.",
-        "Depois de implementado o gateway, testar streaming e comandos com supervisão."
-      ]),action:"Avaliar Android",target:"./gateway.html",
-      extra:"O APK atual não captura a tela nem recebe jogos."
-    }),
-    Object.freeze({
-      id:"iphone",label:"Jogar agora",short:"PS4 → app no iPhone",icon:"▶",
-      state:"Aplicativo externo",status:"external",
-      description:"Use um cliente Remote Play compatível no iPhone para testar jogos sem Mac. A reprodução ocorre fora do BX.",
-      steps:Object.freeze([
-        "Ativar Uso remoto no PS4 e usar inicialmente a mesma rede Wi-Fi.",
-        "Selecionar um cliente compatível no iPhone, como o oficial ou PXPlay.",
-        "Registrar o PS4 seguindo as instruções do cliente, sem compartilhar PINs.",
-        "Testar vídeo, áudio e controle no próprio aplicativo externo."
-      ]),action:"Ver clientes de iPhone",target:"#noMacPlay",
-      extra:"Compatibilidade com GoldHEN e firmware não garantida."
-    }),
-    Object.freeze({
-      id:"p2p",label:"Transmissor Mac",short:"Mac → BX por WebRTC",icon:"▤",
-      state:"Protótipo WebRTC",status:"experimental",
-      description:"Reproduz a janela compartilhada do Chiaki usando um Mac ativo. É um teste real de recepção, não um serviço PS4 independente.",
-      steps:Object.freeze([
-        "Abrir Chiaki no Mac e registrar o PS4 com autorização local.",
-        "Abrir o transmissor do BX no Mac e autorizar a captura da janela.",
-        "Usar o código P2P privado no player do BX para receber a imagem.",
-        "Testar imagem e áudio; os botões BX não controlam o jogo nesta etapa."
-      ]),action:"Abrir receptor P2P",target:"#p2pSection",
-      extra:"É necessário manter o Mac ligado durante o teste."
+        "Instalar a versão oficial do BX no PS4 e preparar a configuração privada.",
+        "Iniciar o serviço BX residente no console.",
+        "Vincular o PS4 ao serviço BX e confirmar a comunicação HTTPS.",
+        "Aguardar a integração e validação do vídeo, áudio e comandos nativos."
+      ]),action:"Abrir conexão BX",target:"#pairSection",
+      extra:"Vínculo e diagnóstico não significam que o streaming de jogos já esteja ativo."
     })
   ]);
   const DEFAULT = "native";
