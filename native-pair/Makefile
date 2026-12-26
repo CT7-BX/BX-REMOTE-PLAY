@@ -29,7 +29,7 @@ check-sdk:
 	  (echo "Configure OO_PS4_TOOLCHAIN com o OpenOrbis instalado." >&2; exit 1)
 	@command -v $(PS4_CC) >/dev/null && command -v $(PS4_LD) >/dev/null
 
-$(OUT)/%.o: %.c pair_protocol.h pair_config.h update_manifest.h sha256.h ota_download.h ota_install.h resident_install.h native_ui.h native_diag.h pair_retry.h device_report.h remoteplay_probe.h | check-sdk
+$(OUT)/%.o: %.c pair_protocol.h pair_config.h update_manifest.h sha256.h ota_download.h ota_install.h resident_install.h native_ui.h native_diag.h pair_retry.h device_report.h qrcodegen.h remoteplay_probe.h | check-sdk
 	@mkdir -p $(OUT)
 	$(PS4_CC) $(CFLAGS) -o $@ $<
 
