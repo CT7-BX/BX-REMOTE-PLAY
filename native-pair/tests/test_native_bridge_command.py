@@ -32,7 +32,7 @@ class NativeCommandBridgeChecks(unittest.TestCase):
     def test_user_opt_in_elf_version_and_original_dashboard_preserved(self):
         self.assertIn('VERSION := 01.26', MAKE)
         self.assertIn('#define CURRENT_UPDATE_MINOR 26u', MANAGER)
-        self.assertIn('RESIDENT_VERSION "0.25\\n"', INSTALL)
+        self.assertIn('RESIDENT_VERSION "0.26\\n"', INSTALL)
         self.assertIn('memcmp(version,"0.25\\n",5)', MANAGER)
         self.assertIn('ORBIS_PAD_BUTTON_TRIANGLE', MANAGER)
         self.assertIn('$(OUT)/remoteplay_probe.o', MAKE)
