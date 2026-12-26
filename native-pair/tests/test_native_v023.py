@@ -50,7 +50,7 @@ class NativeV023Tests(unittest.TestCase):
         self.assertIn("$(OUT)/native_diag.o", MAKE)
         self.assertIn("native_diag.h", MAKE)
         self.assertIn("CURRENT_UPDATE_MINOR 26u", MAIN)
-        self.assertIn('RESIDENT_VERSION "0.25\\n"', INSTALL)
+        self.assertIn('RESIDENT_VERSION "0.26\\n"', INSTALL)
         self.assertIn('"BX-REMOTE-SERVICE/0.25"', RESIDENT)
         self.assertNotIn("sceNetBind(", RESIDENT)
         self.assertNotIn("sceRemoteplay", RESIDENT)
