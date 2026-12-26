@@ -311,10 +311,12 @@
     $("relayStatus").textContent = message;
     $("relayLabel").textContent = message;
     $("relayIndicator").classList.toggle("ok", online);
-    $("relayConnect").disabled = Boolean(ws);
-    $("relayDisconnect").disabled = !ws;
+    const connectButton = $("relayConnect");
+    const disconnectButton = $("relayDisconnect");
+    if (connectButton) connectButton.disabled = Boolean(ws);
+    if (disconnectButton) disconnectButton.disabled = !ws;
     $("consoleBadge").textContent = peerConnected
-      ? "Simulador conectado · sem PS4" : "PS4 não conectado";
+      ? "Cliente conectado · PS4 não confirmado" : "PS4 não conectado";
     $("consoleBadge").classList.toggle("live", peerConnected);
   }
 
@@ -328,10 +330,10 @@
     nextSeq = 0;
     lastInputSignature = "";
     lastSent = 0;
-    $("lagBadge").textContent = "RTT relay: —";
+    $("lagBadge").textContent = "RTT BX: —";
     if (sessionTimer) clearTimeout(sessionTimer);
     sessionTimer = null;
-    updateRelayStatus("Relay desconectado", false);
+    updateRelayStatus("Canal BX desconectado", false);
     if (existing) {
       existing.onopen = null;
       existing.onmessage = null;
@@ -366,7 +368,7 @@
       rtts.push(elapsed);
       if (rtts.length > 9) rtts.shift();
       const value = game.median(rtts);
-      if (value !== null) $("lagBadge").textContent = "RTT relay: " + Math.round(value) + " ms";
+      if (value !== null) $("lagBadge").textContent = "RTT BX: " + Math.round(value) + " ms";
     }
   }
 
@@ -411,7 +413,7 @@
       if (ws === client) log("Falha de transporte. Confira WSS, origem e credenciais.");
     };
     client.onclose = () => {
-      if (ws === client) closeRelay("Sessão de laboratório encerrada.");
+      if (ws === client) closeRelay("Sessão BX encerrada.");
     };
   }
   const relayConnectButton = $("relayConnect");
