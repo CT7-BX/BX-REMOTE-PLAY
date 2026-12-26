@@ -220,7 +220,7 @@
     send.disabled = true;
     status.textContent = "Enviando relatório técnico sem credenciais...";
     try {
-      const response = await fetch(core.PUBLIC_HEALTH.replace(/\\/health$/, "") +
+      const response = await fetch(core.PUBLIC_HEALTH.replace(/\/health$/, "") +
         "/v1/diagnostics/report", {
         method: "POST", mode: "cors", credentials: "omit", cache: "no-store",
         referrerPolicy: "no-referrer",
