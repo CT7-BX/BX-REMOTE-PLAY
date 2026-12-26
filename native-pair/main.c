@@ -95,11 +95,13 @@ static void report(const char *stage, int code, int status) {
 }
 
 static void refresh_transport_status(void) {
-    FILE *f=fopen(TRANSPORT_REPORT_PATH,"r");
-    char line[160],phase[48]={0},message[64];
+    FILE *f;
+    char line[192],phase[48]={0},message[64];
     long long updated=0,age;
     time_t now=time(NULL);
     int state=0;
+    /* Prefer the live media transport report (2-second heartbeat). */
+    f=fopen("/data/bx-rp-transport-report.txt","r");
     if(f) {
         while(fgets(line,sizeof(line),f)) {
             if(sscanf(line,"phase=%47[^\r\n]",phase)==1)continue;
@@ -110,27 +112,54 @@ static void refresh_transport_status(void) {
     if(updated>0 && now>=updated && (long long)now-updated<=8) {
         age=(long long)now-updated;
         if(strcmp(phase,"session_active")==0) {
-            state=1;
-            snprintf(message,sizeof(message),"SESSAO ATIVA - %lldS",age);
+            state=1; snprintf(message,sizeof(message),"SESSAO ATIVA - %lldS",age);
         } else if(strcmp(phase,"relay_idle")==0) {
-            state=1;
-            snprintf(message,sizeof(message),"AGENTE CONECTADO - %lldS",age);
+            state=1; snprintf(message,sizeof(message),"AGENTE CONECTADO - %lldS",age);
         } else if(strcmp(phase,"network_retry")==0 ||
                   strcmp(phase,"exchange_retry")==0 ||
                   strcmp(phase,"session_reset")==0) {
-            state=2;
-            snprintf(message,sizeof(message),"RECONECTANDO - %lldS",age);
+            state=2; snprintf(message,sizeof(message),"RECONECTANDO - %lldS",age);
         } else if(strcmp(phase,"stopped")==0 ||
                   strcmp(phase,"credentials_refused")==0) {
-            state=0;
-            snprintf(message,sizeof(message),"AGENTE DESCONECTADO");
+            state=0; snprintf(message,sizeof(message),"AGENTE DESCONECTADO");
         } else {
-            state=2;
-            snprintf(message,sizeof(message),"AGENTE INICIANDO");
+            state=2; snprintf(message,sizeof(message),"AGENTE INICIANDO");
         }
     } else {
-        state=0;
-        snprintf(message,sizeof(message),"AGENTE OFFLINE");
+        /* Fallback: the dashboard's own optional HTTPS resident service.
+           It writes on each 30-second heartbeat and has a longer stale window. */
+        memset(phase,0,sizeof(phase)); updated=0;
+        f=fopen("/data/bx-remote-service-report.txt","r");
+        if(f) {
+            while(fgets(line,sizeof(line),f)) {
+                char *mark=strstr(line,"updated=");
+                if(mark) (void)sscanf(mark,"updated=%lld",&updated);
+                mark=strstr(line,"state=");
+                if(mark) (void)sscanf(mark,"state=%47[^ |]",phase);
+            }
+            fclose(f);
+        }
+        if(updated>0 && now>=updated && (long long)now-updated<=75) {
+            age=(long long)now-updated;
+            if(strcmp(phase,"remoteplay_tcp_open")==0 ||
+               strcmp(phase,"bridge_result_accepted")==0) {
+                state=1; snprintf(message,sizeof(message),"AGENTE CONECTADO - %lldS",age);
+            } else if(strcmp(phase,"remoteplay_tcp_unreachable")==0) {
+                state=2; snprintf(message,sizeof(message),"SERVICO ONLINE / PS4 INDISPONIVEL");
+            } else if(strcmp(phase,"heartbeat_retry")==0 ||
+                      strcmp(phase,"network_init_retry")==0 ||
+                      strcmp(phase,"bridge_result_failed")==0) {
+                state=2; snprintf(message,sizeof(message),"RECONECTANDO - %lldS",age);
+            } else if(strcmp(phase,"stopped_by_local_flag")==0 ||
+                      strcmp(phase,"not_enabled")==0 ||
+                      strcmp(phase,"config_invalid")==0) {
+                state=0; snprintf(message,sizeof(message),"AGENTE DESCONECTADO");
+            } else {
+                state=2; snprintf(message,sizeof(message),"AGENTE INICIANDO");
+            }
+        } else {
+            state=0; snprintf(message,sizeof(message),"AGENTE OFFLINE");
+        }
     }
     bx_ui_transport(message,state);
     memset(line,0,sizeof(line));
