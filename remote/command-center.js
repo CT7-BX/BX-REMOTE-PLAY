@@ -1,4 +1,4 @@
-/* BX Command Center v0.32
+/* BX Command Center v0.33
  * Progressive enhancement; not a Remote Play implementation.
  * No credentials, pairing codes, controller state or private network access.
  * Checklists reflect user-confirmed prep only; never a connection claim.
@@ -42,7 +42,7 @@
         : "não consultada";
     return Object.freeze({
       backend:status,
-      pairing:approved ? "Vínculo HTTPS aprovado" : "PS4 ainda não vinculado",
+      pairing:approved ? "Vínculo aprovado; streaming ainda indisponível" : "PS4 ainda não vinculado",
       media,
       pkg:"PKG publicado: " + version,
       gameplay:"Vídeo independente do PS4 ainda não integrado"
