@@ -432,8 +432,13 @@ static void show_code(const char *code) {
         bx_ui_pair_qr(pair_url);
     }
     bx_ui_stage("AGUARDANDO VINCULO");
-    snprintf(message, sizeof(message),
-        "BX-REMOTE: Escaneie o QR no iPhone ou use o codigo %s.", code);
+    if (bx_ui_enabled()) {
+        snprintf(message, sizeof(message),
+            "BX-REMOTE: Escaneie o QR no iPhone ou use o codigo %s.", code);
+    } else {
+        snprintf(message, sizeof(message),
+            "BX-REMOTE: Codigo %s. Abra o site e digite os 8 numeros.", code);
+    }
     notice(message);
 }
 
