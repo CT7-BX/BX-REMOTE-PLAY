@@ -12,7 +12,7 @@ test("pairing requires code, claimant and explicit console approval", () => {
   let current = 1000;
   const pair = createPairingStore({ now: () => current });
   const { code, requestId } = pair.begin();
-  assert.match(code, /^\d{8}$/);
+  assert.match(code, /^\d{6}$/);
   assert.throws(() => pair.claim("123", "local"), { code: "INVALID_CODE" });
   const { claimToken } = pair.claim(code, "local");
   assert.equal(pair.pending().status, "pending_confirmation");
@@ -110,7 +110,7 @@ test("browser claims a code, console approves, token connects to existing contro
   t.after(() => consoleSocket.terminate());
   const started = await api(base, "/v1/pair/start", { token: CONSOLE, body: {} });
   assert.equal(started.status, 200);
-  assert.match(started.data.code, /^\d{8}$/);
+  assert.match(started.data.code, /^\d{6}$/);
   const badOrigin = await api(base, "/v1/pair/claim", {
     body: { code: started.data.code }, origin: "https://attacker.example"
   });
