@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <time.h>
 #include <sys/stat.h>
 #include <orbis/Net.h>
 #include <orbis/Ssl.h>
@@ -34,9 +35,8 @@ static void log_status(const char *phase, int result, int status) {
     static int previous_result=0, previous_status=0;
     FILE *f;
     long size=0;
-    /* Avoid writing the same 30-second heartbeat to flash storage all day. */
-    if(phase && strcmp(previous_phase,phase)==0 &&
-       previous_result==result && previous_status==status) return;
+    /* Refresh the timestamp on each successful heartbeat so the dashboard
+       can distinguish a live process from an old report after a crash. */
     f=fopen(REPORT_PATH,"a+");
     if (!f) return;
     if (fseek(f,0,SEEK_END)==0) size=ftell(f);
@@ -45,8 +45,8 @@ static void log_status(const char *phase, int result, int status) {
         f=fopen(REPORT_PATH,"w");
         if(!f)return;
     }
-    fprintf(f,"BX-REMOTE-SERVICE v0.25 | state=%s | result=%d | http=%d\n",
-            phase ? phase : "unknown", result, status);
+    fprintf(f,"BX-REMOTE-SERVICE v0.25 | updated=%lld | state=%s | result=%d | http=%d\n",
+            (long long)time(NULL), phase ? phase : "unknown", result, status);
     fclose(f);
     if(phase) {
         snprintf(previous_phase,sizeof(previous_phase),"%s",phase);
