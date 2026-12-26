@@ -409,7 +409,7 @@ static void offer_resident_setup(int pad, uint32_t *last_buttons) {
                 sleep(3);
                 notice("BX-REMOTE: Recarregue GoldHEN para iniciar. Sem video/controle.");
             } else {
-                notice("BX-REMOTE: Falha copiando ELF. Veja log e use FTP.");
+                notice("BX-REMOTE: Falha ao configurar AutoRun. Confira GoldHEN/payloads.ini.");
             }
             break;
         }
