@@ -43,7 +43,7 @@ function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.wo
     AbortController,
     URL,
     Date,
-    setTimeout: (fn, ms) => setTimeout(fn, ms === 1250 || ms === 2500 ? 0 : ms),
+    setTimeout: (fn, ms) => setTimeout(fn, ms === 250 || ms === 1250 || ms === 2500 ? 0 : ms),
     clearTimeout,
     fetch: fetchMock,
     CustomEvent: class {
