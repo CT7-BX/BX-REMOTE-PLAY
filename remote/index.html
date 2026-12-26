@@ -229,7 +229,7 @@
             <button type="button" id="exitFullscreenInStage" class="stage-exit">Sair da tela cheia</button>
             <div class="stage-head">
               <span class="hud" id="consoleBadge"><span class="status-icon"></span>PS4 não conectado</span>
-              <span class="hud secondary" id="lagBadge">RTT relay: —</span>
+              <span class="hud secondary" id="lagBadge">Latência BX: —</span>
             </div>
             <div class="virtual-pad" id="touchOverlay" aria-label="Controle de toque sobre a tela" hidden>
               <div class="shoulders">
@@ -277,7 +277,7 @@
             </div>
             <div class="toolbar-right">
               <span class="tag" id="padStatus" role="status">Detectando controle…</span>
-              <span class="tag" id="relayStatus">Relay desconectado</span>
+              <span class="tag" id="relayStatus">Conexão BX inativa</span>
             </div>
           </div>
           <p class="mini-tip" id="fullscreenHint"></p>
@@ -350,7 +350,7 @@
           <select id="connectionRoute">
             <option value="auto">Automático</option>
             <option value="lan">Rede local (mesma internet)</option>
-            <option value="remote">Outra rede (relay)</option>
+            <option value="remote">Acesso pela internet</option>
           </select>
           <p class="field-note" id="routeNote">A seleção ainda não altera o caminho de transmissão.</p>
           <div class="callout">Status atual: o vínculo e o diagnóstico estão disponíveis para testes. O streaming nativo de vídeo, áudio e comandos ainda está em desenvolvimento.</div>
@@ -389,13 +389,13 @@
             <p class="field-note" id="firstTestsStatus" role="status" aria-live="polite">Nenhum teste de navegador executado.</p>
             <label class="field" for="firstTestsReport">Relatório sem segredos (somente leitura)</label>
             <textarea id="firstTestsReport" readonly spellcheck="false" aria-label="Relatório de preparação para primeiros testes"></textarea>
-            <p class="field-note">Não compartilhe seu arquivo bx-remote-pair.cfg, chaves do relay, códigos de pareamento, IDs de conta ou endereços internos. O relatório acima não coleta esses dados.</p>
+            <p class="field-note">Não compartilhe arquivos de configuração, chaves privadas ou códigos de pareamento.</p>
             <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/FIRST-HARDWARE-TESTS.md" target="_blank" rel="noopener noreferrer">Guia completo de teste do PKG</a>
           </details>
           <details class="relay-config" id="pairSection">
             <summary>Vincular PS4 — conexão experimental</summary>
             <p class="field-note"><strong>Comunicação PS4 ↔ BX:</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste verifica diretamente a comunicação entre o PS4 e o serviço BX; ainda não transmite vídeo ou áudio.</p>
-            <p class="field-note">Pode testar o pareamento HTTP com o BX Dashboard v0.26 no PS4 ou com um console simulado. A interface nativa já foi confirmada em hardware, mas a ligação não transmite jogos. A aprovação do vínculo não habilita vídeo, áudio ou controle real.</p>
+            <p class="field-note">O vínculo conecta o PS4 ao serviço BX. Ele ainda não inicia a transmissão de vídeo, áudio ou comandos.</p>
             <ol class="pair-steps" aria-label="Passos de vinculação">
               <li>Abra o <strong>BX Dashboard v0.26</strong> no PS4, com a configuração privada pronta.</li>
               <li>Digite aqui os oito números mostrados na TV.</li>
@@ -409,7 +409,7 @@
             <p class="field-note"><a href="https://bx-remote-link.4rt949zpj8.workers.dev/health" target="_blank" rel="noopener noreferrer" id="pairHealthDirect">Abrir diagnóstico HTTPS direto (sem chave)</a></p>
             <p class="field-note" id="pairServerStatus" role="status" aria-live="polite">O servidor de conexão BX responde por HTTPS. Para vincular, a configuração privada precisa corresponder no servidor e no PS4.</p>
             <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/cloudflare/README.md" target="_blank" rel="noopener noreferrer">Como configurar o vínculo de teste</a> · O serviço ainda não transmite vídeo ou controles.</p>
-            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/releases" target="_blank" rel="noopener noreferrer">Versões e PKGs do PS4</a> · A v0.17 verifica e baixa novas versões e oferece instalação com confirmação no console (experimental).</p>
+            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/releases" target="_blank" rel="noopener noreferrer">Histórico de versões e pacotes oficiais</a></p>
             <label class="field" for="pairCode">Código de 8 números exibido pelo BX Dashboard no PS4</label>
             <input id="pairCode" type="text" inputmode="numeric" pattern="[0-9 -]{8,16}" maxlength="16" autocomplete="one-time-code" enterkeyhint="done" placeholder="1234 5678" aria-describedby="pairCodeHelp">
             <p id="pairCodeHelp" class="field-note">Os oito números aparecem na TV e expiram após cerca de dois minutos. Pode colar com espaço ou hífen; o código não é salvo no navegador.</p>
@@ -472,7 +472,7 @@
           throw new Error("invalid_address");
         }
       } catch (error) {
-        message("invalid", "Endereço inválido: use https://... (WSS é apenas para simulador).");
+        message("invalid", "Endereço inválido: use o endereço HTTPS do serviço BX.");
         return;
       }
       if (typeof fetch !== "function" || typeof AbortController !== "function") {
@@ -500,7 +500,7 @@
         if (info.pairingBackend === "cloudflare-durable-object" && info.configured !== true) {
           message("failed", "Servidor HTTPS responde, mas falta a chave privada no Cloudflare.");
         } else {
-          message("ok", "Servidor BX-REMOTE-LINK responde por HTTPS e informa chave configurada. Isso NÃO confirma que o PS4 está conectado. Abra o PKG v0.25 e verifique o código na TV.");
+          message("ok", "Servidor BX disponível e configuração reconhecida. Isso ainda não confirma que o PS4 está vinculado. Abra o BX Dashboard no console e confira o código exibido.");
         }
       } catch (error) {
         if (request !== current) return;
