@@ -37,6 +37,8 @@ typedef struct BXScreen {
     OrbisKernelEqueue flip_queue;
     OrbisVideoOutBufferAttribute attribute;
     char status[148];
+    char transport[64];
+    int transport_state;
     char stage[48];
     char hint[84];
     char code[12];
@@ -173,115 +175,60 @@ static void background_gradient(uint32_t *dst) {
         fill(dst,0,y,UI_W,1,color((uint8_t)r,(uint8_t)g,(uint8_t)b));
     }
 }
-static void stroke_card(uint32_t *dst,int x,int y,int w,int h,
-                        uint32_t bg,uint32_t border,int radius) {
-    rounded(dst,x,y,w,h,radius,border);
-    rounded(dst,x+2,y+2,w-4,h-4,radius>2?radius-2:0,bg);
+static void circle(uint32_t *dst,int cx,int cy,int radius,uint32_t shade) {
+    int y,x,limit;
+    if(radius<=0)return;
+    for(y=-radius;y<=radius;++y) {
+        limit=radius*radius-y*y;
+        for(x=-radius;x<=radius;++x)
+            if(x*x<=limit) fill(dst,cx+x,cy+y,1,1,shade);
+    }
 }
 static void draw_frame(uint32_t *dst) {
-    const uint32_t canvas=color(12,13,21), card=color(24,25,36),
-        raised=color(35,28,42), surface=color(17,20,30),
-        border=color(81,59,78), muted=color(177,169,188),
-        white=color(249,244,248), red=color(239,55,86),
-        rose=color(255,154,179), teal=color(100,225,170),
-        danger=color(238,105,128);
+    const uint32_t muted=color(153,164,181),white=color(244,247,252),
+        soft=color(91,105,126),line=color(44,55,73),
+        teal=color(74,226,174),amber=color(255,190,92),
+        red=color(255,92,112),pink=color(238,112,151);
+    const uint32_t stateColor=ui.transport_state==1?teal:
+        ui.transport_state==2?amber:red;
     const char *phase=ui.stage[0]?ui.stage:"INICIALIZANDO";
-    const char *status=ui.status[0]?ui.status:"AGUARDANDO REDE";
-    const uint32_t stateColor=ui.level==BX_DIAG_FAILURE?danger:
-         ui.level==BX_DIAG_GOOD?teal:rose;
-    const char *markers[4]={"CONFIG","REDE","VINCULO","FIM"};
-    const char *linkLabel =
-        ui.level==BX_DIAG_FAILURE ? "VERIFICACAO FALHOU" :
-        ui.level==BX_DIAG_WARNING ? "RECUPERACAO OU AVISO" :
-        ui.level==BX_DIAG_GOOD ? "ETAPA CONFIRMADA" :
-        "AGUARDANDO VERIFICACAO";
-    int i;
+    const char *transport=ui.transport[0]?ui.transport:"AGUARDANDO AGENTE";
     background_gradient(dst);
+    fill(dst,0,0,UI_W,5,color(93,116,255));
+    text(dst,94,67,"BX REMOTE PLAY",5,white,22);
+    text(dst,97,119,"PS4 CONSOLE MONITOR",2,muted,30);
+    text(dst,1500,83,"LIVE STATUS",3,pink,18);
+    fill(dst,94,174,1732,2,line);
 
-    /* Branding in a slim header, with a live but honest local state. */
-    fill(dst,0,0,UI_W,7,red);
-    rounded(dst,71,41,66,66,17,red);
-    text(dst,82,56,"BX",4,white,2);
-    text(dst,159,43,"BX REMOTE PLAY",6,white,19);
-    text(dst,161,97,"CENTRAL DE VINCULO  /  PS4 LOCAL",2,muted,50);
-    stroke_card(dst,1453,47,390,57,raised,border,18);
-    text(dst,1482,63,"VERSION 0.25   BETA",3,rose,20);
-    fill(dst,70,146,1773,2,border);
+    text(dst,100,225,"STATUS DA CONEXAO",3,muted,32);
+    circle(dst,184,447,72,color(27,34,49));
+    circle(dst,184,447,59,stateColor);
+    circle(dst,184,447,43,color(12,15,24));
+    circle(dst,184,447,13,stateColor);
 
-    text(dst,79,187,"CENTRAL DO CONSOLE",5,white,28);
-    text(dst,80,238,"CONECTIVIDADE, VINCULO E DIAGNOSTICO",2,muted,46);
+    text(dst,315,360,"AGENTE BX",2,pink,24);
+    text(dst,315,421,transport,6,stateColor,36);
+    text(dst,318,510,"LEITURA AUTOMATICA DO ESTADO DO PS4",2,muted,42);
+    text(dst,318,550,"ATUALIZACAO EM TEMPO REAL",2,soft,36);
 
-    /* Stable HUD banner: state is based on this console's diagnostic stage.
-       Neither an HTTPS reply nor a pairing ACK represents active gameplay. */
-    stroke_card(dst,1134,171,708,85,raised,border,18);
-    rounded(dst,1152,190,10,46,5,stateColor);
-    text(dst,1180,181,"ESTABILIDADE HTTPS",2,rose,32);
-    text(dst,1180,213,linkLabel,3,stateColor,35);
+    fill(dst,94,665,1732,2,line);
+    text(dst,100,710,"ETAPA DO APLICATIVO",2,pink,28);
+    text(dst,100,754,phase,4,white,42);
+    text(dst,100,825,"PROXIMA ACAO",2,pink,25);
+    text(dst,100,865,ui.hint[0]?ui.hint:"AGUARDANDO LEITURA DO AGENTE",
+         2,muted,78);
 
-    /* Four concise status cards; labels are not interactive menu buttons. */
-    for(i=0;i<4;++i) {
-        static const char *titles[4]={"01  CONFIG","02  REDE","03  VINCULO","04  ENCERRAR"};
-        static const char *sub[4]={
-            "ARQUIVO LOCAL PRIVADO","CONEXAO HTTPS SEGURA",
-            "APROVACAO PELO CONTROLE","FECHAR PELO MENU PS"};
-        const int y=279+i*132;
-        const uint32_t accent=ui.progress >= (unsigned)(i+1)
-            ? (ui.level==BX_DIAG_FAILURE?danger:teal):red;
-        stroke_card(dst,76,y,494,116,card,border,20);
-        rounded(dst,94,y+17,5,81,2,accent);
-        text(dst,119,y+22,titles[i],4,white,23);
-        text(dst,121,y+77,sub[i],2,muted,34);
-        if(ui.progress >= (unsigned)(i+1)) {
-            rounded(dst,507,y+29,43,44,12,color(25,66,51));
-            text(dst,519,y+40,"OK",2,teal,2);
-        }
-    }
-
-    /* Session focus panel: clear phase, progression, and owner pairing code. */
-    stroke_card(dst,598,278,1244,529,card,border,23);
-    rounded(dst,626,306,321,43,13,color(75,34,52));
-    text(dst,649,318,"ESTADO DA CONEXAO",2,rose,27);
-    text(dst,628,375,phase,5,stateColor,39);
-    if(ui.level==BX_DIAG_WARNING) {
-        text(dst,1380,391,"RECONEXAO LIMITADA",2,rose,28);
-    }
-    text(dst,629,445,"PROGRESSO LOCAL DO VINCULO",2,muted,43);
-    for(i=0;i<4;++i) {
-        const int x=629+i*291;
-        const uint32_t accent=ui.progress >= (unsigned)(i+1)
-            ? (ui.level==BX_DIAG_FAILURE?danger:teal):color(74,61,78);
-        rounded(dst,x,482,271,10,4,accent);
-        text(dst,x,510,markers[i],2,muted,13);
-    }
-    fill(dst,628,558,1182,2,border);
-    text(dst,630,582,"CODIGO TEMPORARIO",3,muted,26);
     if(ui.code[0]) {
-        rounded(dst,628,628,616,115,18,color(18,55,43));
-        text(dst,652,645,ui.code,10,teal,8);
-        text(dst,1298,666,"DIGITE NO IPHONE",3,rose,23);
+        text(dst,1370,710,"CODIGO DE VINCULO",2,pink,26);
+        text(dst,1368,764,ui.code,7,white,10);
     } else {
-        rounded(dst,628,628,616,115,18,surface);
-        text(dst,654,662,"AGUARDANDO CODIGO",4,muted,22);
-        text(dst,1292,667,"VINCULE PELO SITE",2,muted,24);
+        text(dst,1370,710,"VINCULO",2,pink,18);
+        text(dst,1370,764,"AGUARDANDO",3,muted,20);
     }
 
-    /* Recovery guidance always comes from a bounded local stage mapping. */
-    stroke_card(dst,598,827,1244,113,surface,border,18);
-    rounded(dst,616,848,6,69,3,stateColor);
-    text(dst,645,849,"PROXIMO PASSO",2,rose,27);
-    text(dst,645,885,ui.hint[0]?ui.hint:"CONSULTE O RELATORIO LOCAL",
-         3,white,58);
-
-    stroke_card(dst,76,827,493,113,raised,border,18);
-    text(dst,101,851,"STATUS DO APLICATIVO",2,rose,28);
-    text(dst,101,892,status,2,white,34);
-
-    stroke_card(dst,75,961,1767,85,color(25,23,33),border,17);
-    text(dst,102,981,"X  APROVAR/SEGUIR     O  RECUSAR     TRIANGULO  SERVICO",
-         3,white,86);
-    text(dst,106,1020,"OPTIONS CANCELA/ENCERRA   /   STREAMING DIRETO AINDA INDISPONIVEL",
-         2,muted,89);
-    (void)canvas;
+    fill(dst,94,967,1732,1,line);
+    text(dst,100,1001,"BX  /  CONEXAO E DIAGNOSTICO",2,soft,42);
+    text(dst,1360,1001,"STATUS NAO E PROVA DE VIDEO",2,soft,39);
 }
 static void draw(void) {
     OrbisVideoOutFlipStatus s;
@@ -327,6 +274,8 @@ int bx_ui_init(void) {
     ui.ready=1;
     strcpy(ui.stage,"INICIALIZANDO");
     strcpy(ui.status,"TESTE NATIVO    AGUARDANDO REDE");
+    strcpy(ui.transport,"AGENTE OFFLINE");
+    ui.transport_state=0;
     strcpy(ui.hint,"PREPARE CFG PRIVADA NO PS4");
     ui.progress=0u;
     ui.level=BX_DIAG_WAIT;
@@ -337,6 +286,17 @@ fail:
     return 0;
 }
 int bx_ui_enabled(void) {return ui.ready;}
+void bx_ui_transport(const char *message, int state) {
+    char next[sizeof(ui.transport)]={0};
+    if(!ui.ready || !message)return;
+    snprintf(next,sizeof(next),"%s",message);
+    if(state<0)state=0;
+    if(state>2)state=2;
+    if(strcmp(ui.transport,next)==0 && ui.transport_state==state)return;
+    memcpy(ui.transport,next,sizeof(next));
+    ui.transport_state=state;
+    draw();
+}
 void bx_ui_status(const char *message) {
     char next[sizeof(ui.status)]={0};
     if(!ui.ready || !message)return;
