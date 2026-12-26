@@ -33,7 +33,7 @@ confirmadas no PS4. AutoRun depende da versão instalada do GoldHEN.
 
 O instalador BRPM00002 **v0.04** passa a ler os relatórios locais do transporte, da trava e da instalação para gerar `/data/bx-rp-health-report.txt`. O arquivo mostra um código e uma ação segura sugerida, sem chaves ou logs completos. O site oferece análise local desse arquivo e procura automaticamente a release nativa mais recente (sem instalar no console).
 
-**O reparo não é universal.** A R4 recupera apenas arquivos temporários do BX e falhas previamente identificadas; não executa comandos arbitrários recebidos do servidor e não altera os arquivos de conta. A atualização automática de PKG no PS4 continua pendente de agente residente e testes físicos. Consulte [protocolo e limitações](../docs/HEALTH-OTA-R4.md).
+**O reparo não é universal.** A R4 recupera apenas arquivos temporários do BX e falhas previamente identificadas; não executa comandos arbitrários recebidos do servidor e não altera os arquivos de conta. O AutoRun do agente residente foi acrescentado na R5; atualização automática do PKG continua pendente e a permanência do agente requer teste físico. Consulte [protocolo e limitações](../docs/HEALTH-OTA-R4.md).
 
 ## Atualização Beta R3 — instalador de diagnóstico (08/12/2026)
 
