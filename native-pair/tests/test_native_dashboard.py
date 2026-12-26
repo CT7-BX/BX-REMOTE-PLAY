@@ -44,6 +44,7 @@ class NativeDashboardTests(unittest.TestCase):
         self.assertIn("if (bx_ui_enabled()) bx_ui_status(message);", MAIN)
         self.assertIn("sceSysUtilSendSystemNotificationWithText(222, message);", MAIN)
         self.assertIn("bx_ui_code(code);", MAIN)
+        self.assertIn("strlen(code)==6 || strlen(code)==8", UI)
         self.assertIn("bx_ui_pair_qr(pair_url);", MAIN)
         self.assertIn("BX-REMOTE-PLAY/remote/?pair=%s", MAIN)
         self.assertIn('bx_ui_stage("AUTORIZACAO NO PS4");', MAIN)
