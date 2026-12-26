@@ -124,7 +124,7 @@ int bx_resident_prepare(void) {
     input = fopen(SOURCE, "rb");
     if (!input) return -1;
     if (fread(magic, 1, sizeof(magic), input) != sizeof(magic) ||
-        memcmp(magic, "\\x7f" "ELF", 4) != 0) { result = -2; goto done; }
+        memcmp(magic, "\x7f" "ELF", 4) != 0) { result = -2; goto done; }
     rewind(input);
     if (mkdir("/data/payloads", 0755) != 0) {
         struct stat dir;
@@ -153,7 +153,7 @@ int bx_resident_prepare(void) {
 
     flag = fopen(ENABLED, "wb");
     if (!flag) { result = -34; goto done; }
-    if (fwrite("enabled_by_owner=1\nautorun=1\n", 1, 31, flag) != 31) {
+    if (fwrite("enabled_by_owner=1\nautorun=1\n", 1, sizeof("enabled_by_owner=1\nautorun=1\n") - 1, flag) != sizeof("enabled_by_owner=1\nautorun=1\n") - 1) {
         result = -35; goto done;
     }
     if (fclose(flag) != 0) { flag = NULL; result = -36; goto done; }
