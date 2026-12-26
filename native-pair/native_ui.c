@@ -388,9 +388,10 @@ void bx_ui_code(const char *code) {
     char next[sizeof(ui.code)]={0};
     size_t i;
     if(!ui.ready)return;
-    if(code && strlen(code)==8) {
-        for(i=0;i<8;++i)if(code[i]<'0'||code[i]>'9')break;
-        if(i==8)snprintf(next,sizeof(next),"%s",code);
+    if(code && (strlen(code)==6 || strlen(code)==8)) {
+        const size_t length = strlen(code);
+        for(i=0;i<length;++i)if(code[i]<'0'||code[i]>'9')break;
+        if(i==length)snprintf(next,sizeof(next),"%s",code);
     }
     if(strcmp(ui.code,next)==0)return;
     memcpy(ui.code,next,sizeof(next));
