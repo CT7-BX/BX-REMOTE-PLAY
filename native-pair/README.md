@@ -220,3 +220,16 @@ O arquivo público de versões tem um identificador de título fixo (`BRPM00001`
 A consulta ocorre **após** uma configuração privada válida, não quando o console está aguardando o arquivo `.cfg` pelo FTP. O manifesto é atualizado pela publicação de Releases verificados no GitHub, e não fica incorporado ao binário.
 
 O arquivo público é apenas aviso; mesmo com TLS e SHA-256 publicado, ele **não autoriza execução ou instalação automática**. Nunca inclua chaves privadas em `update.txt`.
+
+
+## v0.26 — relatório local de diagnóstico
+
+Ao iniciar após validar a configuração privada e inicializar HTTPS, o aplicativo grava
+`/data/bx-remote-play-device-report.txt` (fallback em `/user/data/`). O relatório contém
+somente versão do app e estados gerais de configuração, rede e pareamento. Não inclui
+IP, MAC, identificadores de conta, tokens, arquivos de configuração ou chaves protegidas.
+
+A versão de firmware e a chave de registro do Remote Play não são lidas por esta versão:
+a primeira ainda não está integrada ao coletor e a segunda é uma credencial protegida,
+que deve permanecer no fluxo oficial de autorização. O relatório deixa essas limitações
+explícitas. O recurso não habilita streaming nem controle de jogos.
