@@ -3,6 +3,7 @@
 /* Optional real PS4 VideoOut dashboard. Falls back to system notifications. */
 int bx_ui_init(void);
 void bx_ui_status(const char *message);
+void bx_ui_transport(const char *message, int state);
 void bx_ui_stage(const char *stage);
 void bx_ui_code(const char *code);
 void bx_ui_shutdown(void);
