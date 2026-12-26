@@ -13,6 +13,7 @@ test("pairing requires code, claimant and explicit console approval", () => {
   const pair = createPairingStore({ now: () => current });
   const { code, requestId } = pair.begin();
   assert.match(code, /^\d{6}$/);
+  assert.equal(code.length, 6);
   assert.throws(() => pair.claim("123", "local"), { code: "INVALID_CODE" });
   const { claimToken } = pair.claim(code, "local");
   assert.equal(pair.pending().status, "pending_confirmation");
