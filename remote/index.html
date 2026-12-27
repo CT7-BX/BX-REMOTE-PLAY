@@ -69,9 +69,9 @@
       <div class="actions"><button class="action" type="button" id="pairCheck">Verificar servidor</button></div>
       <p class="note"><a href="https://bx-remote-link.4rt949zpj8.workers.dev/health" target="_blank" rel="noopener noreferrer" id="pairHealthDirect">Abrir estado público do serviço</a></p>
       <p id="pairServerStatus" role="status" aria-live="polite">Servidor ainda não verificado.</p>
-      <label class="field" for="pairCode">Código exibido pelo aplicativo BX no PS4</label>
+      <label class="field" for="pairCode">Código do PS4 (alternativa manual)</label>
       <input id="pairCode" type="text" inputmode="numeric" pattern="[0-9 -]{8,16}" maxlength="16" autocomplete="one-time-code" placeholder="1234 5678" aria-describedby="pairCodeHelp">
-      <p class="note" id="pairCodeHelp">O código é temporário. Não compartilhe códigos, tokens ou arquivos privados.</p>
+      <p class="note" id="pairCodeHelp">O QR Code do PKG abre esta página no iPhone e solicita o vínculo automaticamente. Se necessário, digite o código manualmente. O código é temporário.</p>
       <div class="actions">
         <button class="action primary" type="button" id="pairClaim">Solicitar vínculo</button>
         <button class="action" type="button" id="pairCancel">Cancelar</button>
@@ -110,7 +110,7 @@
   <footer>BX-REMOTE-PLAY · CT7-BX · Interface PS4 Native · Vídeo, áudio e comandos permanecem experimentais até validação física no console.</footer>
 </div>
 <script src="./pair-core.js?v=0.01"></script>
-<script src="./pair-client.js?v=0.31"></script>
+<script src="./pair-client.js?v=0.32"></script>
 <script src="./native-updates.js?v=0.02"></script>
 <script src="./health-center.js?v=0.02"></script>
 <script src="./diagnostics.js?v=0.26"></script>
