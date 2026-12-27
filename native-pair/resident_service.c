@@ -1,5 +1,5 @@
 /*
- * BX-REMOTE-SERVICE v0.25 - experimental independent GoldHEN ELF process.
+ * BX-REMOTE-SERVICE v0.26 - experimental independent GoldHEN ELF process.
  * No video/audio/control: outbound HTTPS and explicit owner-approved 9295 probe only.
  * Does not persist a player authorization or expose local ports.
  * Must be explicitly enabled by the user through BX Pair Test.
