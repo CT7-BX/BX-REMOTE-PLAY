@@ -9,7 +9,7 @@ case "$dest" in "$root"|"$root/"|"/") echo "Refusing unsafe deployment output di
 if [[ -d "$dest" && -n "$(ls -A "$dest")" ]]; then echo "Refusing nonempty output directory: $dest" >&2; exit 3; fi
 mkdir -p "$dest/remote"
 cp "$root/index.html" "$dest/index.html"
-assets=(index.html game-core.js pair-client.js native-updates.js health-center.js diagnostics.js site-ui.js site-v2.css manifest.webmanifest icon.svg)
+assets=(index.html pair-core.js pair-client.js native-updates.js health-center.js diagnostics.js site-ui.js site-v2.css manifest.webmanifest icon.svg)
 for item in "${assets[@]}"; do
   test -s "$root/remote/$item" || { echo "Missing public asset $item" >&2; exit 1; }
   cp "$root/remote/$item" "$dest/remote/$item"
