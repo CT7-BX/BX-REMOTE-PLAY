@@ -8,13 +8,14 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const pairing = fs.readFileSync(path.join(root, "pair-client.js"), "utf8");
 const game = fs.readFileSync(path.join(root, "game.js"), "utf8");
 
-test("main screen has honest pairing entry point with consent messaging", () => {
+test("legacy pairing diagnostic is clearly separated from the BX Native player", () => {
   assert.match(html, /id="pairSection"/);
   assert.match(html, /id="pairEndpoint"/);
   assert.match(html, /id="pairCode"/);
   assert.match(html, /id="pairClaim"/);
   assert.match(html, /id="pairCancel"/);
-  assert.match(html, /BX Dashboard v0\.25 no PS4/);
+  assert.match(html, /Diagnóstico legado de vínculo/);
+  assert.match(html, /Player BX Native/);
   assert.match(html, /id="pairCheck"/);
   assert.match(html, /id="pairServerStatus"/);
   assert.match(html, /value="https:\/\/bx-remote-link\.4rt949zpj8\.workers\.dev"/);
@@ -56,8 +57,8 @@ test("approved temporary pairing exposes native PS4 readiness but does not adver
   assert.match(pairing, /diag\.loopbackTcp9295 === false/);
   assert.match(pairing, /diag\.checkedSecondsAgo > 90/);
   assert.match(pairing, /nenhum jogo|não existe transmissão de vídeo\/áudio/);
-  assert.match(html, /Comunicação independente PS4/);
-  assert.match(html, /src="\.\/pair-client\.js\?v=0\.29"/);
+  assert.match(html, /este fluxo antigo verifica apenas o vínculo de diagnóstico/);
+  assert.match(html, /src="\.\/pair-client\.js\?v=0\.32"/);
 });
 
 test("approved pairing connects to existing relay without manual secret entry", () => {
