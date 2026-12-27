@@ -10,8 +10,6 @@ Projeto de **acesso remoto ao PS4**, desenvolvido por **CT7-BX**. Este repositó
 
 O instalador BRPM00002 **v0.04** lê relatórios locais e gera `/data/bx-rp-health-report.txt` sem dados privados. O site ganhou análise local de logs e consulta automática de novas versões nativas com URL oficial e SHA-256 publicado. Reparações automáticas ficam limitadas a falhas de arquivos temporários e mecanismos já conhecidos; não alteram contas, tokens nem outros aplicativos.
 
-**Próximo teste de imagem real no BX:** o painel agora inclui o caminho experimental `PS4 → Chiaki no Mac → WebRTC P2P → iPhone`. O Mac precisa permanecer ligado e compartilhar a janela do Chiaki; isso ainda não é o transporte nativo sem Mac. [Abrir o roteiro do teste](docs/NEXT-IMAGE-TEST.md).
-
 **ATENÇÃO:** checagem automática **não é instalação automática do PKG no console**. O BRPM00002 ainda não possui serviço residente de download/instalação e o site não tem API de instalação no PS4. Instale atualizações manualmente até o mecanismo separado de OTA ser desenvolvido e validado em hardware.
 
 ## Beta R3 — diagnóstico do instalador e tela preta (08/12/2026)
@@ -42,7 +40,14 @@ O painel principal do GitHub Pages continua com diagnóstico e pareamento antigo
 
 ## Objetivo
 
-Permitir futuramente jogar e controlar um PS4 em casa por meio de um iPhone ou MacBook em outra rede, com prioridade para o **DualShock 4 físico** e controles virtuais opcionais.
+Desenvolver um sistema BX Native de Remote Play com execução e operação focadas exclusivamente no PS4, sem Mac, iPhone, Android, Chiaki, P2P externo ou gateways de terceiros como componentes necessários. A prioridade é validar o agente nativo no console, a sessão real, vídeo, áudio e comandos antes de anunciar qualquer recurso como funcional.
+
+## Escopo obrigatório
+
+- O PS4 é a única plataforma de execução e teste do projeto.
+- Não usar outros dispositivos ou clientes como fonte, receptor ou ponte de transmissão.
+- Não apresentar simuladores, relay de eco ou demonstrações como Remote Play real.
+- Só considerar imagem, áudio e controles concluídos após validação no hardware PS4.
 
 ## Situação do painel de diagnóstico legado
 
@@ -89,9 +94,10 @@ A raiz do site redireciona para `remote/`; mantemos esse caminho para evitar que
 - **Verificação 2:** GitHub Pages publica somente o front-end explicitamente permitido; DDP UDP 987 permite consultar o estado de **um PS4 informado na LAN**, sem escanear redes ou acordar o console. CLI e testes em `relay/`.
 - Essas verificações são **automatizadas/simuladas**. A instalação e execução no PS4 físico ainda não foram confirmadas.
 
-## Próximo passo: conexão real
+## Próximo passo: conexão nativa no PS4
 
-Veja o [plano do PS4 e do PKG](docs/PS4-CONNECTION-AND-PKG.md) para os requisitos de pareamento LAN, agente residente após GoldHEN e transporte de vídeo/áudio por gateway. O PKG atual continua sendo apenas um diagnóstico HTTPS, não executa streaming.
+Auditar o agente e o transporte nativo, validar sua inicialização e permanência no console e então integrar mídia e comandos sem depender de clientes ou pontes externas.
+
 
 ## Validação
 
