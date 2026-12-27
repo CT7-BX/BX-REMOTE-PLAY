@@ -1,43 +1,44 @@
 # BX-REMOTE-PLAY
 
-Projeto dedicado ao **BX Native para PS4**. Este repositório não deve misturar o BX-REMOTE-PLAY com o BX-HEN.
+Projeto independente do BX-HEN para desenvolver uma solução Remote Play com o **serviço nativo no PS4** e um **cliente web no Safari do iPhone**.
 
-🌐 **[Abrir o painel BX Native](https://ct7-bx.github.io/BX-REMOTE-PLAY/)**
+- [Painel BX-REMOTE-PLAY](https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/)
+- [Integração Native Web v18](docs/BETA-V18-INTEGRACAO.md)
+- [Estado de compilação e validação](native-transport/BUILD-STATUS.md)
 
-## Escopo obrigatório
+## Objetivo e limites
 
-- O PS4 é a única plataforma-alvo e o único equipamento de validação.
-- A solução final deve usar o serviço BX Native no PS4, sem clientes de streaming para Mac/iPhone/Android, Chiaki, P2P de terceiros, simuladores ou gateways externos. O iPhone pode ser usado exclusivamente como câmera/navegador para ler o QR temporário de pareamento; não é cliente de jogo nem recebe a transmissão.
-- O site é um painel de vínculo, atualização e diagnóstico para uso no fluxo PS4; não é apresentado como cliente de streaming.
-- Pareamento, resposta HTTPS ou porta TCP acessível não comprovam sessão de jogo.
-- Vídeo, áudio e comandos só serão considerados funcionais depois de teste real no PS4.
+- Equipamentos-alvo: PS4 e iPhone.
+- O serviço de transporte é executado no PS4; o iPhone acessa o cliente pelo navegador.
+- Não é necessário instalar um aplicativo Chiaki separado, usar Mac ou Android.
+- O cliente WASM atual é compilado de uma base upstream Chiaki-NG-Web fixada por commit, com as alterações BX, licença e fontes correspondentes. Portanto, não é correto descrevê-lo como uma implementação de protocolo escrita integralmente do zero pela BX.
+- A versão stream usa o relay autenticado do projeto BX; não é uma conexão direta PS4→iPhone.
+- Pareamento, resposta HTTPS, health check e build aprovado não comprovam uma sessão de jogo funcional.
 
-## Estado atual verificado
+## Estado técnico atual
 
-A release [Beta R4](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r4) contém o instalador BRPM00002 v0.04, o payload stream v16, o payload direto v11 e outros artefatos experimentais. A release avisa que esses componentes não foram validados ponta a ponta em hardware.
+- **Painel/integração:** Native Web v18.
+- **Transporte PS4 stream:** código v16.
+- **Cliente web:** código v17 em WASM.
+- **Instalador:** BRPM00002 v0.04.
+- **Modo direto LAN:** v11, alternativa separada; não iniciar junto com o modo stream.
+- **Release experimental existente:** [Beta R4 de 08/12/2026](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r4).
 
-O PKG R4 não é uma atualização funcional nova criada nesta alteração. O payload stream v16 ainda pertence à arquitetura experimental anterior; não vou republicá-lo como se fosse a solução BX Native final enquanto ele depender de um cliente externo/terceiro ou de uma ponte fora do PS4.
+Essas versões identificam os componentes de código e o painel; não significam que uma nova versão de PKG tenha sido criada pelo painel v18.
 
-O pacote `ps4-agent` é somente um diagnóstico HTTPS e **não** implementa Remote Play. O pacote `native-pair` é uma prova de vínculo e também não transmite jogos.
+## Validação necessária em hardware
 
-## Painel publicado
+A compilação automatizada verifica código, protocolo, empacotamento e fixtures de navegador. Ela não substitui testes com PS4 físico e Safari no iPhone. Antes de declarar a solução funcional, é necessário confirmar:
 
-A página `remote/` foi simplificada para conter somente:
+1. Instalação e inicialização do serviço no PS4.
+2. Registro de sessão com a configuração privada correta.
+3. Vídeo real em movimento.
+4. Áudio audível e sincronizado.
+5. Comandos respondendo dentro do jogo.
+6. Reconexão e estabilidade em sessão prolongada.
 
-- estado honesto da transmissão;
-- vínculo com o PS4 e aprovação no console;
-- verificação da release BRPM00002 e SHA-256;
-- leitura local de relatórios de diagnóstico;
-- verificações públicas de HTTPS e do navegador.
+Até esses testes serem concluídos, vídeo, áudio, controle e estabilidade ponta a ponta permanecem **experimentais/não validados**. Não compartilhar senha PSN, PIN, token, chave ou configuração privada.
 
-As antigas páginas de Mac, Android, Chiaki, P2P, WHEP e simulador não fazem parte do site publicado. Código legado pode permanecer no histórico/repositório enquanto é auditado, mas não é uma rota suportada nem deve ser usado como caminho oficial.
+## Separação dos projetos
 
-## Próximas etapas técnicas
-
-1. Auditar o código residente do BX Native e remover dependências de clientes/bridges externos.
-2. Definir um caminho nativo compatível com as APIs e limitações reais do PS4.
-3. Integrar sessão, imagem, áudio e comandos dentro do escopo PS4-only.
-4. Compilar um novo PKG com versão, hash e manifesto consistentes.
-5. Validar inicialização, estabilidade, vídeo, áudio e comandos no PS4 físico antes de publicar como funcional.
-
-**Limitação importante:** os workflows podem compilar artefatos e executar testes automatizados, mas não conseguem substituir o teste físico no console. Até a validação, o projeto permanece experimental.
+BX-REMOTE-PLAY permanece separado do BX-HEN e dos demais projetos BX. Nenhuma alteração neste repositório deve ser apresentada como alteração do BX-HEN.
