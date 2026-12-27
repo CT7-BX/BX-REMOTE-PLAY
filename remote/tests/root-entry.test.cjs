@@ -19,5 +19,5 @@ test("the remote app assets stay available at the redirected path", () => {
   const controller = path.join(base, "remote/controller-core.js");
   assert.ok(fs.existsSync(controller));
   assert.match(app, /src="\.\/controller-core\.js"/);
-  assert.match(app, /Nenhum sinal de vídeo/);
+  assert.match(app, /Player BX Native/);
 });
