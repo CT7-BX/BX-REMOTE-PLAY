@@ -1,4 +1,4 @@
-"""Native PS4 v0.26 connection stability contract.
+"""Native PS4 v0.27 connection stability contract.
 
 Does not claim physical remote play. Portable C test validates actual policy.
 """
@@ -9,7 +9,7 @@ MAIN = (ROOT/"main.c").read_text()
 UI = (ROOT/"native_ui.c").read_text()
 DIAG = (ROOT/"native_diag.c").read_text()
 MAKE = (ROOT/"Makefile").read_text()
-WORKFLOW = (ROOT/"../.github/workflows/native-pair-build.yml").read_text()
+WORKFLOW = (ROOT/"../.github/workflows/native-pair-ota-release.yml").read_text()
 
 class ConnectionV025(unittest.TestCase):
     def test_retries_only_safe_calls(self):
@@ -23,17 +23,18 @@ class ConnectionV025(unittest.TestCase):
         self.assertIn("POLL_ROUNDS", MAIN)
         self.assertIn("RECUPERANDO HTTPS", MAIN)
     def test_ui_truthful_and_accessible(self):
-        self.assertIn('"VERSION 0.26   BETA"', UI)
+        self.assertIn('"VERSION 0.27   BETA"', UI)
         self.assertIn('"ESTABILIDADE HTTPS"', UI)
         self.assertIn("STREAMING DIRETO AINDA INDISPONIVEL", UI)
         self.assertIn("RECUPERACAO OU AVISO", UI)
         self.assertIn('"RECUPERANDO HTTPS"', DIAG)
         self.assertIn("BX_DIAG_WARNING", DIAG)
     def test_build_and_release(self):
-        self.assertIn("VERSION := 0.26", MAKE)
+        self.assertIn("VERSION := 0.27", MAKE)
         self.assertIn("$(OUT)/pair_retry.o", MAKE)
         self.assertIn("native-pair/pair_retry.c native-pair/tests/pair_retry_test.c",WORKFLOW)
-        self.assertIn("pair-test-v0.26", WORKFLOW)
+        self.assertIn("tag=pair-test-v$version", WORKFLOW)
+        self.assertIn("sha256sum -c -", WORKFLOW)
 
 if __name__=="__main__":
     unittest.main()
