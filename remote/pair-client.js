@@ -310,16 +310,7 @@
             claimantToken = null;
             return;
           }
-          if (typeof state.playerToken !== "string") {
-            report("Servidor aprovou, mas não forneceu sessão de controles. Nenhum vídeo disponível.");
-            claimantToken = null;
-            return;
-          }
-          report("Vínculo aprovado. Conectando ao relay de controles...");
-          // Secrets stay in this transient browser session; no persistent storage.
-          window.dispatchEvent(new CustomEvent("bxremote:paired", {
-            detail: { endpoint: server.controlEndpoint, playerToken: state.playerToken }
-          }));
+          report("Vínculo aprovado. O transporte de controles ainda não está implementado no fluxo BX Native exclusivo do PS4.");
           claimantToken = null;
           return;
         }
