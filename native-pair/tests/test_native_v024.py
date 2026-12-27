@@ -62,8 +62,8 @@ class NativeV024Tests(unittest.TestCase):
         self.assertIn("VERSION := 0.27", MAKE)
         self.assertIn("CURRENT_UPDATE_MINOR 27u", MAIN)
         self.assertIn('RESIDENT_VERSION "0.27\\n"', (ROOT / "resident_install.c").read_text())
-        self.assertIn("tag=pair-test-v$version",WORKFLOW)
-        self.assertIn("sha256sum -c -",WORKFLOW)
+        self.assertIn("tag=pair-test-v$version",RELEASE)
+        self.assertIn("sha256sum -c -",RELEASE)
         self.assertIn("sha256sum -c -",WORKFLOW)
 
 if __name__=="__main__":
