@@ -18,6 +18,6 @@ test("the remote app assets stay available at the redirected path", () => {
   const app = fs.readFileSync(path.join(base, "remote/index.html"), "utf8");
   const core = path.join(base, "remote/pair-core.js");
   assert.ok(fs.existsSync(core));
-  assert.match(app, /src="\.\/controller-core\.js"/);
+  assert.match(app, /src="\.\/pair-core\.js/);
   assert.match(app, /Vídeo e áudio ainda não validados/);
 });
