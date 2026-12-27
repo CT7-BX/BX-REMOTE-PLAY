@@ -1,4 +1,4 @@
-"""Native PS4 v0.25: long-lived HTTPS recovery and modern VideoOut contract.
+"""Native PS4 v0.26: long-lived HTTPS recovery and modern VideoOut contract.
 
 Static checks complement OpenOrbis compile and validation; they cannot replace
 physical tests of wireless dropouts, UI display, or running games.
@@ -52,17 +52,17 @@ class NativeV024Tests(unittest.TestCase):
                 self.assertIn('"CODIGO TEMPORARIO"', UI)
             else:
                 self.assertIn(marker,UI)
-        self.assertIn('"VERSION 0.25   BETA"', UI)
+        self.assertIn('"VERSION 0.26   BETA"', UI)
         self.assertIn("sceVideoOutSubmitFlip", UI)
         self.assertIn("if(strcmp(ui.status,next)==0)return;", UI)
         self.assertNotIn("getDisplayMedia", UI)
         self.assertNotIn("console_token", UI)
 
     def test_version_alignment_and_release_integrity(self):
-        self.assertIn("VERSION := 0.25", MAKE)
+        self.assertIn("VERSION := 0.26", MAKE)
         self.assertIn("CURRENT_UPDATE_MINOR 25u", MAIN)
-        self.assertIn('RESIDENT_VERSION "0.25\\n"', (ROOT / "resident_install.c").read_text())
-        self.assertIn("pair-test-v0.25",WORKFLOW)
+        self.assertIn('RESIDENT_VERSION "0.26\\n"', (ROOT / "resident_install.c").read_text())
+        self.assertIn("pair-test-v0.26",WORKFLOW)
         self.assertIn("sha256sum -c -",WORKFLOW)
 
 if __name__=="__main__":
