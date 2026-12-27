@@ -161,6 +161,7 @@
       <div class="wordmark">BX-<strong>REMOTE</strong>-PLAY</div>
       <nav class="bx-toplinks" aria-label="Acessos rápidos">
         <a href="#stage" aria-current="page">Player</a>
+        <a href="#p2pSection">Teste de imagem</a>
         <a href="#pairSection">Vincular</a>
         <a href="#pkgUpdatesSection">Atualizações</a>
       </nav>
@@ -427,6 +428,27 @@
             </div>
             <p class="field-note">O código é temporário, não é um PIN PSN e não deve ser publicado. O servidor somente negocia a conexão, sem gravar a tela. Para o primeiro teste use a mesma rede Wi-Fi. Sem servidor TURN, outras redes ou CGNAT podem impedir a conexão. O áudio da janela depende do navegador do Mac.</p>
             <p class="field-note"><strong>Importante:</strong> os controles virtuais do BX não controlam o Chiaki nesta etapa; somente a imagem e o áudio capturados podem chegar aqui.</p>
+          </section>
+          <section class="media-config" aria-labelledby="p2pHeading" id="p2pSection">
+            <h3 id="p2pHeading">Teste de imagem real — Mac → iPhone</h3>
+            <p class="field-note"><strong>Este é o caminho disponível para o próximo teste com imagem real dentro do BX.</strong> Primeiro conecte o PS4 ao Chiaki no Mac. Depois, compartilhe somente a janela do Chiaki e receba a imagem aqui pelo WebRTC.</p>
+            <ol class="pair-steps" aria-label="Etapas do teste de imagem">
+              <li>No Mac, abra o Chiaki-NG e confirme que a imagem do seu PS4 aparece nele.</li>
+              <li><a href="./bridge.html" target="_blank" rel="noopener noreferrer">Abra o transmissor BX no Mac</a> e escolha a janela do Chiaki quando o navegador pedir autorização.</li>
+              <li>Copie o código temporário gerado no Mac e cole no campo abaixo, no iPhone ou neste navegador.</li>
+              <li>Toque em <strong>Receber imagem</strong>. Se houver áudio na captura, toque em <strong>Ativar áudio</strong>.</li>
+            </ol>
+            <label class="field" for="p2pRoomCode">Código privado temporário (64 caracteres)</label>
+            <input id="p2pRoomCode" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Cole aqui o código exibido no Mac" aria-describedby="p2pStatus">
+            <div class="toolbar-left" style="margin-top:11px">
+              <button class="action primary" id="p2pJoin" type="button">Receber imagem</button>
+              <button class="action plain" id="p2pLeave" type="button" disabled>Desconectar</button>
+              <button class="action plain" id="p2pAudio" type="button" disabled>Ativar áudio</button>
+            </div>
+            <p class="field-note" id="p2pStatus" role="status" aria-live="polite">Aguardando o transmissor do Mac. Nenhuma imagem foi recebida ainda.</p>
+            <p class="field-note"><strong>Limite deste teste:</strong> o Mac precisa ficar ligado e com o Chiaki conectado ao PS4. A imagem é capturada pelo próprio navegador, com sua autorização; o Worker só troca a sinalização e não grava nem retransmite o vídeo. Este modo não funciona com o Mac desligado e ainda não envia os controles do BX ao PS4.</p>
+            <p class="field-note">Use primeiro os dois aparelhos na mesma rede Wi-Fi. Sem servidor TURN, algumas redes móveis/CGNAT podem bloquear a conexão P2P. Nunca publique o código privado da transmissão.</p>
+            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/NEXT-IMAGE-TEST.md" target="_blank" rel="noopener noreferrer">Abrir roteiro completo do próximo teste de imagem</a></p>
           </section>
           <section class="media-config" aria-labelledby="mediaHeading" id="mediaSection">
             <span class="bx-flag warning">REQUER SERVIDOR DE MÍDIA</span>
