@@ -94,12 +94,13 @@ static inline void bx_instance_guard_note(int status){
     if(fclose(f)==0)(void)rename("/data/bx-rp-transport-guard.txt.tmp","/data/bx-rp-transport-guard.txt");
 }
 static void bx_instance_release(BXInstanceGuard *guard,const char *path){
+    (void)path;
+    /* Keep the marker inode permanently: unlinking a locked pathname lets a
+     * second process create and lock a different inode (split-brain race). */
     if(guard&&guard->fd>=0){
-        /* Release the kernel lock before unlinking its pathname. */
         (void)flock(guard->fd,LOCK_UN);
         (void)close(guard->fd);
         guard->fd=-1;
-        (void)unlink(path);
     }
 }
 #endif
