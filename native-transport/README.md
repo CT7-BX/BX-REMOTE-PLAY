@@ -4,6 +4,18 @@ Objetivo: PS4 → iPhone/Android na LAN e pela internet, sem PC/Mac ou celular
 em casa como ponte. O PKG instala um processo separado que encaminha o
 Remote Play nativo do console. Não captura a GPU nem altera BX-HEN.
 
+## Abrir o player pelo BX-REMOTE-PLAY
+
+A página principal do BX-REMOTE-PLAY é a central de preparação. O botão **Abrir Player BX Native** abre o cliente de transmissão oficial do próprio projeto em:
+
+`https://bx-native-stream.4rt949zpj8.workers.dev/`
+
+O player é aberto em navegação principal, não dentro de um iframe. O Worker entrega os cabeçalhos COOP/COEP necessários para o cliente WebAssembly isolado e o decodificador de vídeo do navegador. O cliente inclui o player Chiaki-NG WebAssembly, decodificação de vídeo e áudio e controles físicos/virtuais. Não é necessário instalar Chiaki, PXPlay ou outro aplicativo de terceiros.
+
+No player BX, a configuração é feita uma vez por aparelho: informar a chave privada de jogador, conectar ao payload do PS4, registrar o Uso remoto com o Account-ID Base64 e o PIN de oito dígitos e então usar **Jogar**. O registro e a chave ficam no armazenamento privado daquele navegador; não os publique nem os envie em capturas de tela.
+
+**Importante:** a presença do player e do Worker publicado não comprova que um PS4 específico esteja conectado. A imagem real só aparece quando o payload BX correto está ativo, a configuração privada corresponde e o registro Remote Play do console é válido. O teste final ainda precisa ser feito com um PS4 real.
+
 ## Beta R5 — agente residente automático (26/12/2026)
 
 O instalador BRPM00002 **v0.05** agora registra o ELF do BX na seção
