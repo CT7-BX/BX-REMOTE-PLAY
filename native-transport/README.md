@@ -60,7 +60,10 @@ O transporte por lotes HTTPS pode ser limitado por RTT, banda e quotas do relay.
 Nenhum plano Cloudflare foi alterado. Fonte de referência:
 https://developers.cloudflare.com/workers/runtime-apis/websockets/#binary-messages
 
-## Instalação para teste físico
+## Instalação para teste físico — referência histórica
+
+**A sequência abaixo está obsoleta para o escopo atual:** contém passos de player em celular e cliente externo. Não execute esses passos como procedimento oficial BX. A validação deve ser refeita com um fluxo nativo exclusivamente no PS4.
+
 
 1. Copiar a configuração privada `bx-rp-transport.cfg` para
    `/user/data/bx-rp-transport.cfg` no PS4. Não substituir `bx-remote-pair.cfg`.
