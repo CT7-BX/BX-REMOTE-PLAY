@@ -155,22 +155,14 @@ test("actual WebRTC input round-trip between test peers with explicit per-packet
   assert.equal(roomClose,code);
 });
 
-test("pages expose opt-in controls without claiming PS4 controls, and load protocol before bridge",()=>{
+test("main page exposes only the BX Native player, not retired P2P sharing controls",()=>{
   const base=path.resolve(__dirname,"..");
   const page=fs.readFileSync(path.join(base,"index.html"),"utf8");
-  const mac=fs.readFileSync(path.join(base,"bridge.html"),"utf8");
-  const viewer=fs.readFileSync(path.join(base,"p2p-viewer.js"),"utf8");
-  const source=fs.readFileSync(path.join(base,"p2p-sender.js"),"utf8");
-  const pages=fs.readFileSync(path.resolve(base,"../.github/scripts/build-pages.sh"),"utf8");
-  assert.ok(page.indexOf("input-transport.js")<page.indexOf("bridge-p2p.js"));
-  assert.ok(mac.indexOf("input-transport.js")<mac.indexOf("bridge-p2p.js"));
-  for(const id of ["p2pInputEnable","p2pInputStatus"])assert.ok(page.includes('id="'+id+'"'));
-  for(const id of ["senderControlStatus","senderControlInput"])assert.ok(mac.includes('id="'+id+'"'));
-  assert.match(page,/id="streamVideo"/);
-  assert.match(viewer,/getInputSnapshot/);
-  assert.match(viewer,/inputTimer = setInterval\(sendCurrentInput, 40\)/);
-  assert.match(source,/onInput: \(frame, meta\)/);
-  assert.match(mac,/não envia esses comandos ao Chiaki nem ao PS4/);
-  for(const file of ["input-transport.js","bridge-p2p.js"])
-    assert.ok(pages.includes("  "+file+"\n"));
+  const legacy=fs.readFileSync(path.join(base,"bridge.html"),"utf8");
+  assert.ok(page.includes('id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
+  assert.match(page,/Player BX Native/);
+  assert.doesNotMatch(page,/p2pInputEnable|p2pInputStatus|p2pSection|p2pRoomCode|p2pJoin/);
+  assert.doesNotMatch(page,/input-transport\.js|bridge-p2p\.js|p2p-viewer\.js|p2p-sender\.js/);
+  assert.match(legacy,/Esta página foi desativada/);
+  assert.doesNotMatch(legacy,/startShare|stopShare|roomCode|Chiaki/);
 });
