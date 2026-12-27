@@ -10,6 +10,8 @@ Projeto de **acesso remoto ao PS4**, desenvolvido por **CT7-BX**. Este repositó
 
 O instalador BRPM00002 **v0.04** lê relatórios locais e gera `/data/bx-rp-health-report.txt` sem dados privados. O site ganhou análise local de logs e consulta automática de novas versões nativas com URL oficial e SHA-256 publicado. Reparações automáticas ficam limitadas a falhas de arquivos temporários e mecanismos já conhecidos; não alteram contas, tokens nem outros aplicativos.
 
+**Próximo teste de imagem real no BX:** o painel agora inclui o caminho experimental `PS4 → Chiaki no Mac → WebRTC P2P → iPhone`. O Mac precisa permanecer ligado e compartilhar a janela do Chiaki; isso ainda não é o transporte nativo sem Mac. [Abrir o roteiro do teste](docs/NEXT-IMAGE-TEST.md).
+
 **ATENÇÃO:** checagem automática **não é instalação automática do PKG no console**. O BRPM00002 ainda não possui serviço residente de download/instalação e o site não tem API de instalação no PS4. Instale atualizações manualmente até o mecanismo separado de OTA ser desenvolvido e validado em hardware.
 
 ## Beta R3 — diagnóstico do instalador e tela preta (08/12/2026)
