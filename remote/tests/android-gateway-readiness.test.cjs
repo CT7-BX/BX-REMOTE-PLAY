@@ -55,25 +55,21 @@ test("hardware values are capped and conservative; presence of screen API never 
   assert.doesNotMatch(report(x),/captura de PS4 estabelecida/i);
 });
 
-test("gateway landing page and main site link are real assets without PSN token leakage",()=>{
+test("Android gateway is retired from the single-service BX interface",()=>{
   const html=local("remote/index.html");
   const gateway=local("remote/gateway.html");
   const browser=local("remote/android-readiness.js");
-  const scripts=local(".github/scripts/build-pages.sh");
   const manifest=local("android-gateway/app/src/main/AndroidManifest.xml");
   const android=local("android-gateway/app/src/main/java/com/ct7bx/gateway/MainActivity.java");
-  assert.match(html,/href="\.\/gateway\.html"/);
-  assert.match(html,/id="androidGatewaySection"/);
-  assert.match(gateway,/id="androidCheck"/);
-  assert.match(gateway,/id="androidOutput"/);
-  assert.match(gateway,/android-readiness\.js\?v=0\.26/);
-  assert.match(gateway,/ainda não implementada/);
+  const scripts=local(".github/scripts/build-pages.sh");
+  assert.doesNotMatch(html,/href="\.\/gateway\.html"|id="androidGatewaySection"/);
+  assert.match(html,/Player BX Native/);
+  assert.match(gateway,/Esta página foi desativada/);
+  assert.match(gateway,/BX Native/);
+  assert.doesNotMatch(gateway,/androidCheck|androidOutput|android-readiness\.js|androidShareLink/);
   assert.doesNotMatch(browser,/localStorage|sessionStorage|Authorization|console_token|navigator\.geolocation/);
   assert.match(manifest,/<uses-permission android:name="android.permission.INTERNET"/);
   assert.match(android,/MediaCodecList/);
-  assert.match(android,/isLowRamDevice/);
-  assert.match(android,/MediaProjectionManager/);
-  assert.doesNotMatch(android,/startForegroundService|MediaProjection\\.createVirtualDisplay/);
-  for(const file of ["gateway.html","android-readiness.js"])
-    assert.ok(scripts.includes("  "+file+"\n"));
+  assert.doesNotMatch(android,/startForegroundService|MediaProjection\.createVirtualDisplay/);
+  for(const file of ["gateway.html","android-readiness.js"]) assert.ok(scripts.includes("  "+file+"\n"));
 });
