@@ -108,22 +108,18 @@ test("health server unreachable and invalid published manifest show actionable f
   assert.equal(res.find(x=>x.key==="update").state,"attention");
   assert.equal(diag.report(res).includes("abcde"),false);
 });
-test("site binds source manager before game.js and preserves real player controls",()=>{
+test("main page routes real gameplay to the deployed BX Native player",()=>{
   const html = fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
   const game = fs.readFileSync(path.join(ROOT,"game.js"),"utf8");
-  const whep = fs.readFileSync(path.join(ROOT,"media-controls.js"),"utf8");
-  const p2p = fs.readFileSync(path.join(ROOT,"p2p-viewer.js"),"utf8");
   const pages = fs.readFileSync(path.resolve(ROOT,"../.github/scripts/build-pages.sh"),"utf8");
-  assert.ok(html.indexOf("media-source-core.js") < html.indexOf("game.js?v=0.27"));
-  for (const id of ["runDiagnostics","copyDiagnostics","diagnosticsStatus","diagnosticsOutput",
-    "streamVideo","touchOverlay","p2pJoin","mediaConnect","bridgeProbeRequest"])
+  assert.ok(html.indexOf("media-source-core.js") < html.indexOf("game.js?v=0.29"));
+  for(const id of ["runDiagnostics","copyDiagnostics","diagnosticsStatus","diagnosticsOutput",
+    "streamVideo","touchOverlay","bridgeProbeRequest","openNativePlayer"])
     assert.match(html,new RegExp('id="'+id+'"'));
+  assert.ok(html.includes('href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
   assert.match(game,/BXMediaSources\?\.createSwitcher/);
   assert.match(game,/bxremote:media-preempt/);
-  assert.match(whep,/attachMediaStream\(stream, "whep"\)/);
-  assert.match(p2p,/attachMediaStream\(stream, "p2p"\)/);
-  assert.match(whep,/previous === "whep"/);
-  assert.match(p2p,/previous === "p2p"/);
+  assert.doesNotMatch(html,/media-controls\.js|p2p-viewer\.js|bridge-p2p\.js/);
   for(const file of ["media-source-core.js","diagnostics.js"])
     assert.ok(pages.includes("  "+file+"\n"));
 });
