@@ -22,7 +22,7 @@
 static void install_report(BXInstallResult result){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R5\\nversion=0.05\\nstatus=%s\\nstatus_code=%d\\nos_error=%d\\nbytes=%zu\\nguard_stage=%s\\nguard_errno=%d\\nprivate_data=none\\n",
+    fprintf(f,"BX Native installer R5\nversion=0.05\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nguard_stage=%s\nguard_errno=%d\nprivate_data=none\n",
         bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes,
         bx_guard_stage?bx_guard_stage:"unknown",bx_guard_errno);
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
