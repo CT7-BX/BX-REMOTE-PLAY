@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const vm = require("node:vm");
-const game = require("../game-core.js");
+const game = require("../pair-core.js");
 
 const script = readFileSync(resolve(__dirname, "../pair-client.js"), "utf8");
 
@@ -163,7 +163,7 @@ test("wrong URL and invalid PIN never contact any backend", async () => {
   assert.equal(contacted, 0);
 });
 
-test("legacy WSS simulator still creates a player session after approval", async () => {
+test("approved pairing never starts an external WSS control client", async () => {
   const b = browserWith(async url => {
     if (url.endsWith("/v1/pair/claim"))
       return jsonResponse({ claimToken: "e".repeat(64) });
@@ -171,11 +171,10 @@ test("legacy WSS simulator still creates a player session after approval", async
       return jsonResponse({ status: "approved", controlAvailable: true,
         playerToken: "f".repeat(64) });
     throw Error("unexpected url");
-  }, "wss://my-relay.example/v1/link");
+  });
   await b.get("pairClaim").fire("click");
-  assert.equal(b.dispatched.length, 1);
-  assert.equal(b.dispatched[0].type, "bxremote:paired");
-  assert.equal(b.dispatched[0].detail.endpoint, "wss://my-relay.example/v1/link");
+  assert.equal(b.dispatched.length, 0);
+  assert.match(b.get("pairStatus").textContent, /transporte de controles ainda não está implementado/i);
 });
 
 
