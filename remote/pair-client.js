@@ -5,7 +5,7 @@
 (() => {
   "use strict";
 
-  const game = window.BXRemoteGame;
+  const game = window.BXPairCore;
   const $ = id => document.getElementById(id);
   if (!game || !$("pairClaim") || !$("pairEndpoint") || !$("pairCode")) return;
 
