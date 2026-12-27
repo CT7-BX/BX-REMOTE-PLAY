@@ -5,7 +5,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const pairing = fs.readFileSync(path.join(root, "pair-client.js"), "utf8");
-const core = fs.readFileSync(path.join(root, "game-core.js"), "utf8");
+const core = fs.readFileSync(path.join(root, "pair-core.js"), "utf8");
 
 test("PS4-only site exposes the native pairing controls and no device bridge", () => {
   for (const id of ["pairSection","pairEndpoint","pairCode","pairClaim","pairCancel","pairCheck","pairServerStatus","pairStatus","bridgeProbeRequest","bridgeProbeStatus"]) {
