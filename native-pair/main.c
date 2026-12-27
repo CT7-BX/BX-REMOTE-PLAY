@@ -424,7 +424,7 @@ static void show_code(const char *code) {
     bx_ui_code(code);
     bx_ui_stage("AGUARDANDO VINCULO");
     snprintf(message, sizeof(message),
-        "BX-REMOTE: Codigo %s. Abra o site e escolha Vincular (LAB).", code);
+        "BX-REMOTE: QR Code %s. Escaneie com o iPhone para solicitar vinculo.", code);
     notice(message);
 }
 
