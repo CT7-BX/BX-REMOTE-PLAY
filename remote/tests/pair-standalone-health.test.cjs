@@ -61,7 +61,7 @@ test("health check shows progress immediately, then clearly reports HTTPS succes
   await pending;
   assert.deepEqual(urls, ["https://bx-remote-link.4rt949zpj8.workers.dev/health"]);
   assert.equal(page.get("pairServerStatus").dataset.relayCheck, "ok");
-  assert.match(page.get("pairServerStatus").textContent, /não confirma que o PS4 está conectado/i);
+  assert.match(page.get("pairServerStatus").textContent, /não confirma que o PS4 está vinculado/i);
   assert.equal(page.get("pairCheck").disabled, false);
 });
 
@@ -79,7 +79,7 @@ test("WSS simulator address is not silently accepted for the HTTPS check", async
   await page.get("pairCheck").fire("click");
   assert.equal(contacted, 0);
   assert.equal(page.get("pairServerStatus").dataset.relayCheck, "invalid");
-  assert.match(page.get("pairServerStatus").textContent, /WSS é apenas para simulador/);
+  assert.match(page.get("pairServerStatus").textContent, /Endereço inválido: use o endereço HTTPS do serviço BX/);
 });
 
 test("network or CORS error still reports failure and restores clickable button", async () => {
