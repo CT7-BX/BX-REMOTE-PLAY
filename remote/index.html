@@ -42,6 +42,7 @@
     .screen-empty h2{font-size:clamp(1.15rem,2.2vw,1.55rem);margin:0}
     .screen-empty p{color:#b4a5b0;line-height:1.55;max-width:440px;margin:9px 0 0;font-size:.88rem}
     .screen-empty[hidden],.virtual-pad[hidden]{display:none!important}
+    .screen-empty a{pointer-events:auto;margin-top:18px}
     .virtual-pad{position:absolute;inset:0;z-index:5;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
     .virtual-pad button,.virtual-pad .stick{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
     .virtual-pad button{color:white;background:#34232cdd;border:1px solid #aa6676;border-radius:13px;min-width:41px;min-height:40px;font-weight:800;box-shadow:0 3px 8px #0007;backdrop-filter:blur(8px)}
@@ -164,7 +165,7 @@
         <a href="#pairSection">Conexão</a>
         <a href="#pkgUpdatesSection">Atualizar BX</a>
       </nav>
-      <div class="beta">Interface 0.33 · Beta</div>
+      <div class="beta">Interface 0.34 · Beta</div>
     </header>
     <main>
       <div class="intro">
@@ -197,7 +198,7 @@
             </div>
             <div class="bx-mode-steps" id="bxModeSteps" aria-label="Checklist de preparação"></div>
             <div class="bx-cockpit-actions">
-              <a class="bx-main-action" id="bxModeAction" href="#pairSection">Abrir vínculo do PS4</a>
+              <a class="bx-main-action" id="bxModeAction" href="https://bx-native-stream.4rt949zpj8.workers.dev/">Abrir Player BX Native</a>
               <button class="bx-copy-action" id="bxCopyChecklist" type="button">Copiar checklist</button>
             </div>
             <p class="bx-cockpit-note" id="bxModeNote">Vínculo aprovado não significa sessão de jogo.</p>
@@ -211,7 +212,7 @@
             <h3>Estado do BX</h3>
             <p class="bx-system-sub">Status atualizado conforme os testes disponíveis. Vínculo não significa streaming ativo.</p>
             <div class="bx-live-summary" id="bxLiveSummary" role="group" aria-label="Estado atual do sistema"></div>
-            <div id="bxGameplayWarning" class="bx-true-status">Vídeo independente do PS4 ainda não integrado</div>
+            <div id="bxGameplayWarning" class="bx-true-status">Abra o Player BX Native para iniciar a transmissão do PS4.</div>
             <a class="bx-system-action" href="#systemDiagnostics">Abrir diagnóstico completo</a>
             <p class="bx-guide-disclosure">O checklist é manual. Só os indicadores de conexão confirmam respostas técnicas.</p>
           </div>
@@ -224,7 +225,8 @@
             <div class="screen-empty" id="emptyState">
               <div class="glyph" aria-hidden="true">▣</div>
               <h2>Nenhum sinal de vídeo</h2>
-              <p>Área reservada para a imagem do PS4. O streaming de vídeo e áudio ainda não está conectado ao console.</p>
+              <p>Para receber a imagem, o áudio e os controles reais do PS4, abra o Player BX Native. Ele usa a conexão e o decodificador próprios do serviço BX.</p>
+              <a class="action primary" id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/">Abrir Player BX Native</a>
             </div>
             <button type="button" id="exitFullscreenInStage" class="stage-exit">Sair da tela cheia</button>
             <div class="stage-head">
@@ -281,7 +283,7 @@
             </div>
           </div>
           <p class="mini-tip" id="fullscreenHint"></p>
-          <pre id="gameLog" role="status" aria-live="polite">Player BX aguardando sinal: o receptor nativo de vídeo e áudio ainda não está integrado.</pre>
+          <pre id="gameLog" role="status" aria-live="polite">Painel de preparação BX. Para iniciar uma sessão e receber imagem, áudio e controles, abra o Player BX Native.</pre>
         </div>
         <aside class="panel" id="sessionPanel" aria-label="Configurações da sessão">
           <h2>Ferramentas BX</h2>
@@ -353,7 +355,7 @@
             <option value="remote">Acesso pela internet</option>
           </select>
           <p class="field-note" id="routeNote">A seleção ainda não altera o caminho de transmissão.</p>
-          <div class="callout">Status atual: o vínculo e o diagnóstico podem ser testados. A imagem, o áudio e os comandos do PS4 ainda não são recebidos pelo player.</div>
+          <div class="callout">O player de transmissão já está disponível no serviço BX Native. A sessão depende do pacote e da configuração corretos no PS4.</div>
           <h3>Diagnóstico do serviço</h3>
           <section class="media-config" id="systemDiagnostics" aria-labelledby="systemDiagnosticsTitle">
             <h3 id="systemDiagnosticsTitle">Verificação rápida do BX</h3>
@@ -370,10 +372,10 @@
             <li><span class="indicator" id="gamepadIndicator"></span><span id="gamepadLabel">Controle físico não identificado</span></li>
             <li><span class="indicator" id="touchIndicator"></span><span id="touchLabel">Controles virtuais em avaliação</span></li>
             <li><span class="indicator" id="relayIndicator"></span><span id="relayLabel">Canal BX aguardando conexão</span></li>
-            <li><span class="indicator" id="mediaIndicator"></span><span id="mediaLabel">Vídeo PS4 não integrado</span></li>
+            <li><span class="indicator" id="mediaIndicator"></span><span id="mediaLabel">Player BX Native disponível</span></li>
           </ul>
           <details class="relay-config" id="firstTestsSection">
-            <summary>Checklist de instalação</summary>
+            <summary>Checklist legado do Pair Test</summary>
             <p class="field-note">Marque cada etapa após concluí-la no console. As marcações não substituem os testes de conexão.</p>
             <div class="first-tests-steps">
               <label><input type="checkbox" data-test-step> PS4 com GoldHEN ativo e BX Dashboard v0.26 instalado</label>
@@ -393,9 +395,9 @@
             <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/FIRST-HARDWARE-TESTS.md" target="_blank" rel="noopener noreferrer">Guia completo de teste do PKG</a>
           </details>
           <details class="relay-config" id="pairSection">
-            <summary>Vincular PS4 — conexão experimental</summary>
-            <p class="field-note"><strong>Comunicação PS4 ↔ BX:</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste verifica diretamente a comunicação entre o PS4 e o serviço BX; ainda não transmite vídeo ou áudio.</p>
-            <p class="field-note">O vínculo conecta o PS4 ao serviço BX. Ele ainda não inicia a transmissão de vídeo, áudio ou comandos.</p>
+            <summary>Diagnóstico legado de vínculo — não usado para transmitir</summary>
+            <p class="field-note"><strong>Atenção:</strong> este fluxo antigo verifica apenas o vínculo de diagnóstico. Ele não inicia a transmissão e não é usado pelo Player BX Native.</p>
+            <p class="field-note">Para jogar, use o botão <strong>Abrir Player BX Native</strong> acima. A configuração de jogador e o registro Remote Play são feitos diretamente nele.</p>
             <ol class="pair-steps" aria-label="Passos de vinculação">
               <li>Abra o <strong>BX Dashboard v0.26</strong> no PS4, com a configuração privada pronta.</li>
               <li>Digite aqui os oito números mostrados na TV.</li>
@@ -552,6 +554,6 @@
   <script src="./health-center.js?v=0.01"></script>
   <script src="./site-ui.js?v=0.22"></script>
   <script src="./diagnostics.js?v=0.25"></script>
-  <script src="./command-center.js?v=0.33"></script>
+  <script src="./command-center.js?v=0.34"></script>
 </body>
 </html>
