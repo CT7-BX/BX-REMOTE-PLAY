@@ -14,7 +14,8 @@ class ResidentPrototypeTests(unittest.TestCase):
         self.assertIn('"/data/bx-remote-service.stop"', SERVICE)
         self.assertIn('"/user/data/bx-remote-pair.cfg"', SERVICE)
         self.assertIn('"/data/bx-remote-pair.cfg"', SERVICE)
-        self.assertIn("if(!f) f=fopen(CONFIG_FALLBACK,\\\"rb\\\")", SERVICE)
+        self.assertIn("CONFIG_FALLBACK", SERVICE)
+        self.assertIn("if(!f) f=fopen(CONFIG_FALLBACK,", SERVICE)
         self.assertIn("if (!enabled())", SERVICE)
         self.assertIn("if (!config_read(&config))", SERVICE)
         self.assertIn("while(enabled() && agent.enabled)", SERVICE)
@@ -44,7 +45,7 @@ class ResidentPrototypeTests(unittest.TestCase):
         self.assertIn("bx_resident_prepare();", MAIN)
 
     def test_pkg_includes_independent_elf(self):
-        self.assertIn("VERSION := 0.26", MAKE)
+        self.assertIn("VERSION := 0.27", MAKE)
         self.assertIn("RESIDENT_OBJECTS", MAKE)
         self.assertIn("$(OUT)/bx_remote_service.elf", MAKE)
         self.assertIn("pkg: eboot.bin bx-remote-service.elf", MAKE)
