@@ -2,9 +2,15 @@
 
 Este documento acompanha a compilação integral da integração nativa experimental. Não representa aprovação para uso estável.
 
+## Alteração R6 em validação (27/12/2026)
+
+- A trava do instalador/transporte foi substituída por criação/remoção atômica de diretório (`mkdir`/`rmdir`) para evitar depender de locks consultivos no `/data` do PS4.
+- Marcadores antigos só são recuperados automaticamente quando a data comprova que são de um boot anterior; marcadores atuais/desconhecidos continuam protegidos.
+- A workflow desta PR precisa passar novamente. Mesmo com build verde, a instalação ainda precisa ser testada no PS4 físico.
+
 ## Componentes que a workflow compila
 
-- Payload PS4 stream v16 (ELF) e instalador BRPM00002 v0.04 (PKG).
+- Payload PS4 stream v16 (ELF) e instalador BRPM00002 v0.06 (PKG).
 - Payload PS4 direto v11 (ELF), separado do modo stream.
 - Cliente web v17 em WASM, com os arquivos de origem correspondentes e licença do projeto upstream.
 - Testes de protocolo, filas, recuperação, relay e navegador.
