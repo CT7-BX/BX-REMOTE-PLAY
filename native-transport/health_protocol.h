@@ -24,6 +24,8 @@ typedef struct {
  BXHealthCode code;
  char phase[48];
  char build[24];
+ char guard_stage[32];
+ int guard_errno;
  int error_code;
  int installation_status;
  int has_report;
@@ -57,18 +59,22 @@ static int bx_health_read(const char *path,char *buf,size_t cap){
 static BXHealth bx_health_from_reports(const char *transport,const char *guard,const char *install){
  BXHealth h={.code=BX_HEALTH_UNKNOWN,.installation_status=-1};
  char temp[32],status[48];
+ if(install&&bx_health_value(install,"guard_stage",h.guard_stage,sizeof(h.guard_stage))){
+   if(bx_health_value(install,"guard_errno",temp,sizeof(temp)))h.guard_errno=atoi(temp);
+ }
+ if(guard&&bx_health_value(guard,"stage",h.guard_stage,sizeof(h.guard_stage))){
+   if(bx_health_value(guard,"os_error",temp,sizeof(temp)))h.guard_errno=atoi(temp);
+ }
  if(install&&bx_health_value(install,"status",status,sizeof(status))){
    if(strcmp(status,"never_started")){
      if(bx_health_value(install,"status_code",temp,sizeof(temp)))h.installation_status=atoi(temp);
      h.code=!strcmp(status,"installed")?BX_HEALTH_INSTALLED_PENDING_START:BX_HEALTH_INSTALL_FAILED;
-     /* A successful installation does not prove a stream is active.
-      * Avoid reporting obsolete state from a previous ELF log. */
      return h;
    }
  }
  if(guard&&bx_health_value(guard,"phase",temp,sizeof(temp))){
    if(!strcmp(temp,"already_running")){h.code=BX_HEALTH_ALREADY_RUNNING;return h;}
-   if(!strcmp(temp,"legacy_lock_needs_restart")){h.code=BX_HEALTH_LEGACY_LOCK;return h;}
+   if(!strcmp(temp,"legacy_lock_needs_restart")||!strcmp(temp,"legacy_or_unknown_marker")){h.code=BX_HEALTH_LEGACY_LOCK;return h;}
    if(!strcmp(temp,"guard_filesystem_error")){h.code=BX_HEALTH_INSTALL_FAILED;return h;}
  }
  if(!transport||!bx_health_value(transport,"phase",h.phase,sizeof(h.phase)))return h;
@@ -103,6 +109,8 @@ static void bx_health_write(const char *path,const BXHealth *h){
  fprintf(f,"BX health protocol v1\ncode=%d\naction=%s\n",h->code,bx_health_action(h->code));
  if(h->phase[0])fprintf(f,"phase=%s\n",h->phase);
  if(h->build[0])fprintf(f,"build=%s\n",h->build);
+ if(h->guard_stage[0])fprintf(f,"guard_stage=%s\n",h->guard_stage);
+ if(h->guard_errno)fprintf(f,"guard_errno=%d\n",h->guard_errno);
  fprintf(f,"install_status=%d\nprivacy=redacted\nauto_fix=only_safe_temp_cleanup\n",h->installation_status);
  fclose(f);
 }

@@ -20,7 +20,7 @@ Projeto independente do BX-HEN para desenvolver uma solução Remote Play com o 
 - **Painel/integração:** Native Web v18.
 - **Transporte PS4 stream:** código v16.
 - **Cliente web:** código v17 em WASM.
-- **Instalador:** BRPM00002 v0.04.
+- **Instalador:** BRPM00002 v0.06 (R6, em validação; trava atômica por diretório).
 - **Modo direto LAN:** v11, alternativa separada; não iniciar junto com o modo stream.
 - **Release experimental existente:** [Beta R4 de 08/12/2026](https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/tag/beta-2026-12-08-r4).
 
