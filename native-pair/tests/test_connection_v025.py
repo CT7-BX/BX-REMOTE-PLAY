@@ -9,7 +9,8 @@ MAIN = (ROOT/"main.c").read_text()
 UI = (ROOT/"native_ui.c").read_text()
 DIAG = (ROOT/"native_diag.c").read_text()
 MAKE = (ROOT/"Makefile").read_text()
-WORKFLOW = (ROOT/"../.github/workflows/native-pair-build.yml").read_text()\nRELEASE = (ROOT/"../.github/workflows/native-pair-ota-release.yml").read_text()
+WORKFLOW = (ROOT/"../.github/workflows/native-pair-build.yml").read_text()
+RELEASE = (ROOT/"../.github/workflows/native-pair-ota-release.yml").read_text()
 
 class ConnectionV025(unittest.TestCase):
     def test_retries_only_safe_calls(self):
