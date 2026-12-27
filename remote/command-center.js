@@ -13,15 +13,15 @@
   const ROUTES = Object.freeze([
     Object.freeze({
       id:"native", label:"BX Native", short:"PS4 → BX", icon:"◇",
-      state:"Serviço BX em desenvolvimento", status:"planned",
-      description:"O único modo do BX-REMOTE-PLAY. A conexão, o player e os controles serão integrados diretamente ao serviço, sem depender de aplicativos de terceiros. O streaming nativo ainda precisa ser concluído e validado.",
+      state:"Player BX Native disponível", status:"experimental",
+      description:"O streaming real do PS4 é executado no Player BX Native, parte do próprio serviço BX. Abra o player para configurar o console, registrar o Uso remoto e iniciar a transmissão.",
       steps:Object.freeze([
-        "Instalar a versão oficial do BX no PS4 e preparar a configuração privada.",
-        "Iniciar o serviço BX residente no console.",
-        "Vincular o PS4 ao serviço BX e confirmar a comunicação HTTPS.",
-        "Aguardar a integração e validação do vídeo, áudio e comandos nativos."
-      ]),action:"Abrir conexão BX",target:"#pairSection",
-      extra:"Vínculo e diagnóstico não significam que o streaming de jogos já esteja ativo."
+        "No PS4, instale o pacote BX Native e mantenha o GoldHEN ativo.",
+        "Configure o arquivo privado do transporte e inicie o serviço BX residente.",
+        "Abra o Player BX Native e informe sua chave de jogador.",
+        "Registre o PS4 com o Account-ID Base64 e o PIN de Uso remoto; depois toque em Jogar."
+      ]),action:"Abrir Player BX Native",target:"https://bx-native-stream.4rt949zpj8.workers.dev/",
+      extra:"O player abre em página própria do BX para habilitar WebAssembly e decodificação de vídeo em tempo real. Não é um aplicativo de terceiros."
     })
   ]);
   const DEFAULT = "native";
@@ -29,23 +29,23 @@
     return ROUTES.find(route => route.id === id) || ROUTES[0];
   }
   function connectionSummary({backendState, pairStatus, mediaSource, pkgVersion} = {}) {
-    const status = backendState === "ok" ? "Servidor BX disponível" :
-      backendState === "failed" ? "Servidor BX indisponível" :
-        "Servidor BX não verificado";
+    const status = backendState === "ok" ? "Diagnóstico BX disponível" :
+      backendState === "failed" ? "Diagnóstico BX indisponível" :
+        "Diagnóstico BX não verificado";
     // Do not treat a simulated relay or media attachment as native PS4.
     const approved = typeof pairStatus === "string" &&
       pairStatus.startsWith("Vínculo aprovado com o PS4 (HTTP).");
-    const media = "Streaming BX não iniciado";
+    const media = "Player BX Native disponível";
     const version = typeof pkgVersion === "string" &&
       /^v\d{1,3}\.\d{1,3}(?:\.\d{1,3})?/.test(pkgVersion)
         ? pkgVersion.match(/^v\d{1,3}\.\d{1,3}(?:\.\d{1,3})?/)[0]
         : "não consultada";
     return Object.freeze({
       backend:status,
-      pairing:approved ? "Vínculo aprovado; streaming ainda indisponível" : "PS4 ainda não vinculado",
+      pairing:"Configuração do PS4 no Player BX Native",
       media,
       pkg:"PKG publicado: " + version,
-      gameplay:"Vídeo independente do PS4 ainda não integrado"
+      gameplay:"Abra o Player BX Native para registrar o PS4 e iniciar a imagem e o áudio."
     });
   }
   function progress(checked, total) {
@@ -138,15 +138,15 @@
     const pair = $("pairStatus");
     const pkg = $("pkgLatestVersion");
     const info = core.connectionSummary({
-      backendState:health?.dataset.relayCheck === "ok" ? "ok" :
-        health?.dataset.relayCheck === "failed" ? "failed" : "unknown",
+      backendState:health?.dataset.bxCheck === "ok" ? "ok" :
+        health?.dataset.bxCheck === "failed" ? "failed" : "unknown",
       pairStatus:pair?.textContent || "",
       pkgVersion:pkg?.textContent || "",
       mediaSource:window.BXRemotePlayer?.activeMediaSource?.() || null
     });
     const entries = [
-      ["Servidor", info.backend], ["PS4",info.pairing],
-      ["Streaming",info.media],["Pacote",info.pkg]
+      ["Diagnóstico", info.backend], ["Configuração",info.pairing],
+      ["Player",info.media],["Pacote",info.pkg]
     ];
     summary.textContent = "";
     for (const [label,value] of entries) {
