@@ -19,7 +19,7 @@ test("site keeps the real PS4 pairing, diagnostics and release-check controls", 
   for (const id of ["stage","pairSection","pairEndpoint","pairCheck","pairServerStatus","pairCode","pairClaim","pairCancel","pairStatus","bridgeProbeRequest","bridgeProbeStatus","nativeUpdatePanel","nativeUpdateStatus","nativeUpdateHash","nativeUpdateCheck","nativeUpdateDownload","nativeUpdateRelease","healthLogUpload","healthLogAnalysis","systemDiagnostics","runDiagnostics","copyDiagnostics","diagnosticsStatus","diagnosticsOutput"]) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
-  assert.match(html, /src="\.\/game-core\.js/);
+  assert.match(html, /src="\.\/pair-core\.js/);
   assert.match(html, /src="\.\/pair-client\.js/);
   assert.match(html, /src="\.\/native-updates\.js/);
   assert.match(html, /src="\.\/health-center\.js/);
