@@ -224,8 +224,8 @@
             <video class="stream" id="streamVideo" autoplay muted playsinline webkit-playsinline preload="none" aria-label="Vídeo da sessão, quando disponível"></video>
             <div class="screen-empty" id="emptyState">
               <div class="glyph" aria-hidden="true">▣</div>
-              <h2>Nenhum sinal de vídeo</h2>
-              <p>Para receber a imagem, o áudio e os controles reais do PS4, abra o Player BX Native. Ele usa a conexão e o decodificador próprios do serviço BX.</p>
+              <h2>Player BX Native</h2>
+              <p>Esta é a central de preparação. Para receber imagem, áudio e controles reais do PS4, abra o player dedicado do serviço BX.</p>
               <a class="action primary" id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/">Abrir Player BX Native</a>
             </div>
             <button type="button" id="exitFullscreenInStage" class="stage-exit">Sair da tela cheia</button>
@@ -287,7 +287,7 @@
         </div>
         <aside class="panel" id="sessionPanel" aria-label="Configurações da sessão">
           <h2>Ferramentas BX</h2>
-          <span class="bx-panel-note">Atualização, controles, diagnóstico e conexão do PS4.</span>
+          <span class="bx-panel-note">Atualização, diagnóstico e preparação do PS4.</span>
           <details class="relay-config pkg-updates" id="nativeUpdatePanel" open>
             <summary>Manutenção do BX</summary>
             <p class="field-note">Verifica a versão oficial do BX e apresenta o arquivo e seu SHA-256. A instalação do PKG é confirmada no próprio PS4.</p>
@@ -410,7 +410,7 @@
             </div>
             <p class="field-note"><a href="https://bx-remote-link.4rt949zpj8.workers.dev/health" target="_blank" rel="noopener noreferrer" id="pairHealthDirect">Abrir diagnóstico HTTPS direto (sem chave)</a></p>
             <p class="field-note" id="pairServerStatus" role="status" aria-live="polite">Servidor ainda não verificado. Toque em Testar servidor HTTPS. Para vincular, a configuração privada precisa corresponder no servidor e no PS4.</p>
-            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/cloudflare/README.md" target="_blank" rel="noopener noreferrer">Como configurar o vínculo de teste</a> · O serviço ainda não transmite vídeo ou controles.</p>
+            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/cloudflare/README.md" target="_blank" rel="noopener noreferrer">Documentação do diagnóstico legado</a> · Este diagnóstico não transmite vídeo ou controles.</p>
             <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/releases" target="_blank" rel="noopener noreferrer">Histórico de versões e pacotes oficiais</a></p>
             <label class="field" for="pairCode">Código de 8 números exibido pelo BX Dashboard no PS4</label>
             <input id="pairCode" type="text" inputmode="numeric" pattern="[0-9 -]{8,16}" maxlength="16" autocomplete="one-time-code" enterkeyhint="done" placeholder="1234 5678" aria-describedby="pairCodeHelp">
@@ -434,7 +434,7 @@
       <a href="#stage"><span aria-hidden="true">▣</span>Player</a>
       <a href="#systemDiagnostics"><span aria-hidden="true">⌁</span>Diagnóstico</a>
     </nav>
-    <footer class="foot">BX-REMOTE-PLAY · CT7-BX · Interface 0.33 · Serviço BX experimental — o streaming direto dos jogos ainda está em desenvolvimento.</footer>
+    <footer class="foot">BX-REMOTE-PLAY · CT7-BX · Interface 0.34 · Player BX Native experimental — transmissão de imagem e áudio no player dedicado.</footer>
   </div>
   <!-- Self-contained HTTPS health check: must work even if the controller
        bundle, game-core, or pairing script fails to load in a mobile browser. -->
