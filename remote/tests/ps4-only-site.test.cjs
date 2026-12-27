@@ -27,7 +27,7 @@ test("site keeps the real PS4 pairing, diagnostics and release-check controls", 
 });
 
 test("Pages allowlist excludes all external-player and simulator pages", () => {
-  for (const asset of ["game-core.js","pair-client.js","native-updates.js","health-center.js","diagnostics.js","site-ui.js","site-v2.css","manifest.webmanifest","icon.svg"]) {
+  for (const asset of ["pair-core.js","pair-client.js","native-updates.js","health-center.js","diagnostics.js","site-ui.js","site-v2.css","manifest.webmanifest","icon.svg"]) {
     assert.ok(pages.includes(asset), asset);
   }
   for (const forbidden of ["bridge.html","gateway.html","relay-lab.html","bridge-p2p.js","p2p-sender.js","p2p-viewer.js","media-whep.js","android-readiness.js","input-transport.js"]) {
