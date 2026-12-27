@@ -111,23 +111,14 @@ test("viewer accepts only an authorized session offer and attaches real media tr
   assert.equal(received.at(-1),null);
 });
 
-test("both interfaces make capture and sharing restrictions explicit; no secret in URL",()=>{
+test("main page exposes only the BX Native player, not retired P2P sharing controls",()=>{
   const base=path.resolve(__dirname,"..");
-  const html=fs.readFileSync(path.join(base,"index.html"),"utf8");
-  const sender=fs.readFileSync(path.join(base,"bridge.html"),"utf8");
-  const sendScript=fs.readFileSync(path.join(base,"p2p-sender.js"),"utf8");
-  const pages=fs.readFileSync(path.resolve(base,"../.github/scripts/build-pages.sh"),"utf8");
-  assert.match(html,/id="p2pSection"/);
-  assert.match(html,/id="p2pRoomCode"/);
-  assert.match(html,/id="p2pJoin"/);
-  assert.match(html,/src="\.\/bridge-p2p\.js\?v=0\.27"/);
-  assert.match(html,/src="\.\/p2p-viewer\.js\?v=0\.27"/);
-  assert.match(sender,/id="startShare"/);
-  assert.match(sender,/id="stopShare"/);
-  assert.match(sender,/id="roomCode"/);
-  assert.match(sendScript,/navigator\.mediaDevices\?\.getDisplayMedia/);
-  assert.match(sender,/Não selecione sua área de trabalho inteira/);
-  assert.match(sender,/não dispensa o Mac/);
-  for(const name of ["bridge.html","bridge-p2p.js","p2p-sender.js","p2p-viewer.js"])
-    assert.ok(pages.includes("  "+name+"\n"));
+  const page=fs.readFileSync(path.join(base,"index.html"),"utf8");
+  const legacy=fs.readFileSync(path.join(base,"bridge.html"),"utf8");
+  assert.ok(page.includes('id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
+  assert.match(page,/Player BX Native/);
+  assert.doesNotMatch(page,/p2pInputEnable|p2pInputStatus|p2pSection|p2pRoomCode|p2pJoin/);
+  assert.doesNotMatch(page,/input-transport\.js|bridge-p2p\.js|p2p-viewer\.js|p2p-sender\.js/);
+  assert.match(legacy,/Esta página foi desativada/);
+  assert.doesNotMatch(legacy,/startShare|stopShare|roomCode|Chiaki/);
 });
