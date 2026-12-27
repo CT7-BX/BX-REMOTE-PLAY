@@ -13,6 +13,7 @@ MAIN = (ROOT / "main.c").read_text()
 UI = (ROOT / "native_ui.c").read_text()
 MAKE = (ROOT / "Makefile").read_text()
 WORKFLOW = (ROOT / "../.github/workflows/native-pair-build.yml").read_text()
+RELEASE = (ROOT / "../.github/workflows/native-pair-ota-release.yml").read_text()
 
 class NativeV024Tests(unittest.TestCase):
     def test_resident_reconnects_after_network_initialization_and_heartbeat_failures(self):
