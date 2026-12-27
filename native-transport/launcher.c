@@ -1,4 +1,4 @@
-/* BX PS4 installer (health build R5). One-shot app, not a video player.
+/* BX PS4 installer (atomic guard R6). One-shot app, not a video player.
  * Install only our own ELF; no HEN or PS4 firmware changes.
  */
 #include <stdio.h>
@@ -22,7 +22,7 @@
 static void install_report(BXInstallResult result){
     FILE *f=fopen(REPORT_TMP,"wb");
     if(!f)return;
-    fprintf(f,"BX Native installer R5\nversion=0.05\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nguard_stage=%s\nguard_errno=%d\nprivate_data=none\n",
+    fprintf(f,"BX Native installer R6\nversion=0.06\nstatus=%s\nstatus_code=%d\nos_error=%d\nbytes=%zu\nguard_stage=%s\nguard_errno=%d\nprivate_data=none\n",
         bx_install_reason(result.status),(int)result.status,result.os_error,result.bytes,
         bx_guard_stage?bx_guard_stage:"unknown",bx_guard_errno);
     if(fclose(f)==0)(void)rename(REPORT_TMP,REPORT);
@@ -77,7 +77,7 @@ int main(void){
     diagnose();
     char notice[240];
     if(result.status==BX_INSTALL_OK){
-        sceSysUtilSendSystemNotificationWithText(222,"BX Native R5: Instalacao concluida (stream v16). Feche o instalador e inicie o ELF pelo LaunchPad.");
+        sceSysUtilSendSystemNotificationWithText(222,"BX Native R6: Instalacao concluida (stream v16). Feche o instalador e inicie o ELF pelo LaunchPad.");
         show_account();
     }else{
         snprintf(notice,sizeof(notice),"BX Native R5: FALHA na instalacao (codigo %d, %s). Veja /data/bx-rp-health-report.txt",
