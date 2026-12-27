@@ -104,7 +104,7 @@ test("HTTP-only approval is reported without initiating game controls or video",
   assert.equal(b.get("pairCode").value, "");
 });
 
-test("approved phone starts real one-shot PS4 resident command without a Mac", async () => {
+test("approved PS4 pairing can request the resident service probe", async () => {
   const token = "7".repeat(64);
   const calls = [];
   const b = browserWith(async (url, options) => {
