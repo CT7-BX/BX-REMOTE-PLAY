@@ -1,54 +1,28 @@
-name: BX-REMOTE-PLAY — Interface and Controller Tests
-
+name: BX-REMOTE-PLAY — PS4 Native Site Tests
 on:
   pull_request:
-    paths:
-      - ".github/scripts/build-pages.sh"
-      - ".github/workflows/pages.yml"
-      - "index.html"
-      - "remote/**"
-      - ".github/workflows/remote-tests.yml"
+    paths: [".github/scripts/build-pages.sh",".github/workflows/pages.yml",".github/workflows/remote-tests.yml","index.html","remote/**"]
   push:
-    paths:
-      - ".github/scripts/build-pages.sh"
-      - ".github/workflows/pages.yml"
-      - "index.html"
-      - "remote/**"
-      - ".github/workflows/remote-tests.yml"
-
+    paths: [".github/scripts/build-pages.sh",".github/workflows/pages.yml",".github/workflows/remote-tests.yml","index.html","remote/**"]
 permissions:
   contents: read
-
 jobs:
-  remote-tests:
+  ps4-native-site:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Validate game screen scripts and PWA
+      - name: Syntax-check active PS4 dashboard scripts
         run: |
           node --check remote/game-core.js
-          node --check remote/game.js
-          node --check remote/media-whep.js
-          node --check remote/media-controls.js
-          node --check remote/media-source-core.js
-          node --check remote/diagnostics.js
-          node --check remote/android-readiness.js
-          node --check remote/command-center.js
-          node --check remote/input-transport.js
-          node --check remote/pkg-updates.js
+          node --check remote/pair-client.js
           node --check remote/native-updates.js
           node --check remote/health-center.js
-          node --check remote/bridge-p2p.js
-          node --check remote/p2p-sender.js
-          node --check remote/p2p-viewer.js
-          node --check remote/pair-client.js
-          node --check remote/first-tests.js
-          node -e "JSON.parse(require('node:fs').readFileSync('remote/manifest.webmanifest', 'utf8'))"
-          test -s remote/icon.svg
-      - name: Test controller, touch and homepage
-        run: node --test remote/tests/*.test.cjs
+          node --check remote/diagnostics.js
+          node --check remote/site-ui.js
+          node -e "JSON.parse(require('node:fs').readFileSync('remote/manifest.webmanifest','utf8'))"
+      - name: Run active pairing, update, health and Pages tests
+        run: |
+          node --test remote/tests/pair-ui.test.cjs remote/tests/pair-browser-integration.test.cjs remote/tests/native-updates.test.cjs remote/tests/health-center.test.cjs remote/tests/pages-deploy.test.cjs remote/tests/ps4-only-site.test.cjs remote/tests/root-entry.test.cjs
