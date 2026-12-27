@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const pairing = fs.readFileSync(path.join(root, "pair-client.js"), "utf8");
 const core = fs.readFileSync(path.join(root, "pair-core.js"), "utf8");
+const pairCore = require("../pair-core.js");
 
 test("PS4-only site exposes the native pairing controls and no device bridge", () => {
   for (const id of ["pairSection","pairEndpoint","pairCode","pairClaim","pairCancel","pairCheck","pairServerStatus","pairStatus","bridgeProbeRequest","bridgeProbeStatus"]) {
@@ -28,4 +29,15 @@ test("pairing client requires explicit PS4 approval and keeps temporary credenti
   assert.match(pairing, /controller\.abort\(\)/);
   assert.doesNotMatch(pairing, /localStorage|sessionStorage|document\.cookie/);
   assert.match(core, /normalizePairingCode/);
+});
+
+test("pairing accepts HTTPS origins only and rejects WebSocket or insecure remote URLs", () => {
+  assert.equal(pairCore.validPairingServer("https://bx.example/").apiBase, "https://bx.example");
+  assert.equal(pairCore.validPairingServer("https://bx.example/v1/link").apiBase, "https://bx.example");
+  assert.equal(pairCore.validPairingServer("http://localhost/").apiBase, "http://localhost");
+  assert.equal(pairCore.validPairingServer("wss://bx.example/v1/link"), null);
+  assert.equal(pairCore.validPairingServer("http://bx.example/"), null);
+  assert.equal(pairCore.validPairingServer("https://bx.example/?token=secret"), null);
+  assert.equal(pairCore.normalizePairingCode("1234-5678"), "12345678");
+  assert.equal(pairCore.normalizePairingCode("1234567"), null);
 });
