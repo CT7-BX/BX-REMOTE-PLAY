@@ -1,5 +1,5 @@
 /*
- * BX-REMOTE-PLAY PS4 Pairing Proof v0.25
+ * BX-REMOTE-PLAY PS4 Pairing Proof v0.26
  *
  * NEW, SEPARATE PKG. Not the existing HTTPS diagnostic.
  * Foreground-only console-side HTTP pairing test, with local DualShock consent.
@@ -48,7 +48,7 @@
 #define CONFIG_AUTO_RECHECK_TICKS 50 /* re-read .cfg every five seconds */
 #define UPDATE_MANIFEST_URL "https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/update.txt"
 #define CURRENT_UPDATE_MAJOR 0u
-#define CURRENT_UPDATE_MINOR 25u
+#define CURRENT_UPDATE_MINOR 26u
 
 typedef struct HttpContext {
     int initialized_net;
