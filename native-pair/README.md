@@ -1,6 +1,6 @@
-# BX-REMOTE-PLAY — PKG PS4 v0.25 (experimental)
+# BX-REMOTE-PLAY — PKG PS4 v0.26 (experimental)
 
-## v0.25 — conexões mais estáveis e novo HUD
+## v0.26 — QR Code nativo e vínculo pelo iPhone
 
 O painel VideoOut ganhou um indicador de **saúde HTTPS** que distingue recuperação da rede, etapas confirmadas e falhas. O desenho segue leve, usando os próprios pixels do PS4, sem fontes externas e sem renderizar quadros idênticos.
 
