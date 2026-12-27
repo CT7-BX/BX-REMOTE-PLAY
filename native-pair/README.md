@@ -9,7 +9,7 @@ O painel VideoOut ganhou um indicador de **saúde HTTPS** que distingue recupera
 
 O pareamento passou a ter **tentativas limitadas com intervalos progressivos** na primeira verificação HTTPS e durante consultas idempotentes de heartbeat/pending. Em quedas temporárias, revalida o servidor; erros permanentes (401, 403, 404 e respostas inválidas) não geram repetição. OPTIONS pode cancelar a espera. O código de vínculo e a aprovação **nunca** são reenviados automaticamente, evitando operações duplicadas.
 
-A v0.25 continua um PKG de diagnóstico e vínculo. Não transmite vídeo/áudio/controles de jogos. A compilação OpenOrbis e os testes de contrato não substituem testes no PS4 real.
+A v0.26 continua um PKG de diagnóstico e vínculo. Não transmite vídeo/áudio/controles de jogos. A compilação OpenOrbis e os testes de contrato não substituem testes no PS4 real.
 
 
 ## Histórico v0.24 — interface nativa e reconexão
