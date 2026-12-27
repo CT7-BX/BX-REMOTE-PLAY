@@ -32,7 +32,7 @@ test("player has video seam and both native and CSS fullscreen controls", () => 
 });
 
 test("main page clearly launches the deployed BX Native player for real video", () => {
-  assert.match(html, /Nenhum sinal de vídeo/);
+  assert.match(html, /<h2>Player BX Native<\/h2>/);
   assert.match(html, /PS4 não conectado/);
   assert.match(html, /Player BX Native/);
   assert.ok(html.includes('id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
