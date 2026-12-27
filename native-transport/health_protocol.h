@@ -24,6 +24,8 @@ typedef struct {
  BXHealthCode code;
  char phase[48];
  char build[24];
+ char guard_stage[32];
+ int guard_errno;
  int error_code;
  int installation_status;
  int has_report;
@@ -66,9 +68,8 @@ static BXHealth bx_health_from_reports(const char *transport,const char *guard,c
      return h;
    }
  }
- if(guard&&bx_health_value(guard,"phase",temp,sizeof(temp))){
-   if(!strcmp(temp,"already_running")){h.code=BX_HEALTH_ALREADY_RUNNING;return h;}
-   if(!strcmp(temp,"legacy_lock_needs_restart")){h.code=BX_HEALTH_LEGACY_LOCK;return h;}
+ if(guard&&bx_health_value(guard,"stage",h.guard_stage,sizeof(h.guard_stage))) {\n   if(bx_health_value(guard,"os_error",temp,sizeof(temp)))h.guard_errno=atoi(temp);\n }\n if(guard&&bx_health_value(guard,"phase",temp,sizeof(temp))){\n   if(!strcmp(temp,"already_running")){h.code=BX_HEALTH_ALREADY_RUNNING;return h;}
+   if(!strcmp(temp,"legacy_lock_needs_restart")||!strcmp(temp,"legacy_or_unknown_marker")){h.code=BX_HEALTH_LEGACY_LOCK;return h;}
    if(!strcmp(temp,"guard_filesystem_error")){h.code=BX_HEALTH_INSTALL_FAILED;return h;}
  }
  if(!transport||!bx_health_value(transport,"phase",h.phase,sizeof(h.phase)))return h;
