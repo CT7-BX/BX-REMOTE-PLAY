@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b0c11">
-  <meta name="description" content="BX-REMOTE-PLAY: painel nativo e exclusivo para PS4.">
+  <meta name="description" content="BX-REMOTE-PLAY: cliente web experimental e transporte nativo PS4 para iPhone.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./site-v2.css?v=0.28">
-  <title>BX-REMOTE-PLAY · PS4 Native</title>
+  <link rel="stylesheet" href="./site-v2.css?v=0.29">
+  <title>BX-REMOTE-PLAY · Native v18</title>
   <style>
     :root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0b0c11;color:#f5f1f5}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29131d 0,#0d0c11 52%,#09090c 100%);min-height:100vh}
@@ -45,25 +45,35 @@
     <nav class="bx-toplinks" aria-label="Navegação principal">
       <a href="#stage">Estado</a><a href="#pairSection">Vínculo PS4</a><a href="#nativeUpdatePanel">PKG</a><a href="#systemDiagnostics">Diagnóstico</a>
     </nav>
-    <span class="beta">PS4 ONLY · BETA</span>
+    <span class="beta">NATIVE BETA · WEB V18</span>
   </header>
   <main>
     <p class="eyebrow">BX NATIVE · PLAYSTATION 4</p>
     <h1>Central BX Native</h1>
-    <p class="lead">Painel exclusivo do PS4. Aqui ficam o vínculo, a verificação do pacote e os relatórios do serviço BX Native. O fluxo oficial acontece no próprio console.</p>
+    <p class="lead">Remote Play experimental para PS4 no navegador do iPhone. A base recuperada combina transporte nativo stream v16 e cliente web v17, com diagnóstico, pacote e estado separados para não confundir pareamento com transmissão.</p>
 
     <section class="status" id="stage" aria-labelledby="stageTitle">
-      <strong id="stageTitle">Estado real da transmissão</strong>
+      <strong id="stageTitle">Estado da base Remote Play</strong>
       <div class="display">
-        <h2>Vídeo e áudio ainda não validados</h2>
-        <p>O pareamento e a resposta de rede não comprovam uma sessão de jogo. A transmissão nativa, o áudio e os comandos só serão marcados como funcionais depois de testes reais no PS4.</p>
+        <h2>Transporte v16 + cliente web v17</h2>
+        <p>A implementação nativa e o cliente WASM foram compilados em CI. Há registro histórico de sessão física com o transporte v15 e métricas de rede, mas a combinação atual v16 + cliente v17 ainda precisa de nova validação completa no PS4 e no Safari do iPhone.</p>
       </div>
-      <p class="note">Não há simulação de gameplay nesta página.</p>
+      <p class="note">Compilação aprovada não equivale a transmissão validada. Vídeo, áudio, controles, reconexão e estabilidade devem ser confirmados na combinação atual.</p>
+    </section>
+
+    <section class="card" id="nativePlayer">
+      <h2>Player Remote Play</h2>
+      <p class="muted">Abra o cliente experimental diretamente no Safari do iPhone. O PS4 precisa estar ligado, com o serviço stream v16 iniciado e a configuração privada correta. Não é necessário Mac, Android ou um aplicativo externo de streaming.</p>
+      <div class="actions">
+        <a class="action primary" href="https://bx-native-stream.4rt949zpj8.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir player experimental</a>
+        <a class="action" href="../docs/BETA-V18-INTEGRACAO.md">Ver versão e limitações</a>
+      </div>
+      <p class="note">O player é uma beta experimental. Não insira senha da PSN; use somente os dados de vínculo e a chave privada previstos na configuração BX. Se o serviço público não responder, isso não significa que o payload do PS4 esteja com defeito.</p>
     </section>
 
     <section class="card" id="pairSection">
       <h2>Vincular o PS4</h2>
-      <p class="muted">O vínculo é uma etapa de autenticação e diagnóstico. Ele não inicia nem comprova transmissão de jogos.</p>
+      <p class="muted">Este é o vínculo do serviço de pareamento/diagnóstico BRPM00001. Ele é separado do registro Remote Play do transporte BRPM00002 e não inicia nem comprova transmissão de jogos.</p>
       <label class="field" for="pairEndpoint">Servidor HTTPS BX</label>
       <input id="pairEndpoint" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://bx-remote-link.4rt949zpj8.workers.dev" aria-describedby="pairServerStatus">
       <div class="actions"><button class="action" type="button" id="pairCheck">Verificar servidor</button></div>
@@ -114,6 +124,6 @@
 <script src="./native-updates.js?v=0.02"></script>
 <script src="./health-center.js?v=0.02"></script>
 <script src="./diagnostics.js?v=0.26"></script>
-<script src="./site-ui.js?v=0.28"></script>
+<script src="./site-ui.js?v=0.29"></script>
 </body>
 </html>
