@@ -20,7 +20,8 @@ int main(void){
     char dir[]="/tmp/bx-guard-XXXXXX",path[128];assert(mkdtemp(dir));
     assert(snprintf(path,sizeof(path),"%s/marker",dir)>0);
     BXInstanceGuard first={.fd=-1},second={.fd=-1};
-    assert(bx_instance_acquire(&first,path)==1);\n    assert(strcmp(bx_guard_stage,"acquired")==0);
+    assert(bx_instance_acquire(&first,path)==1);
+    assert(strcmp(bx_guard_stage,"acquired")==0);
     /* A second descriptor in this same process must not bypass the lock. */
     BXInstanceGuard duplicate={.fd=-1};
     assert(bx_instance_acquire(&duplicate,path)==0);
@@ -36,7 +37,8 @@ int main(void){
     bx_instance_release(&first,path);
     /* Empty legacy marker from current boot is potentially an active v15. */
     write_raw(path,NULL);
-    assert(bx_instance_acquire(&first,path)==-1);\n    assert(strcmp(bx_guard_stage,"legacy_marker")==0);
+    assert(bx_instance_acquire(&first,path)==-1);
+    assert(strcmp(bx_guard_stage,"legacy_marker")==0);
     assert(access(path,F_OK)==0);
     /* Old legacy file from a previous boot can be recovered safely. */
     struct utimbuf old={.actime=1000,.modtime=1000};
@@ -44,7 +46,8 @@ int main(void){
     assert(bx_instance_acquire(&first,path)==1);
     bx_instance_release(&first,path);
     write_raw(path,"unknown-data");
-    assert(bx_instance_acquire(&first,path)==-1);\n    assert(strcmp(bx_guard_stage,"unknown_marker")==0);
+    assert(bx_instance_acquire(&first,path)==-1);
+    assert(strcmp(bx_guard_stage,"unknown_marker")==0);
     assert(access(path,F_OK)==0);
     assert(unlink(path)==0&&rmdir(dir)==0);
     puts("BX instance guard regression passed");
