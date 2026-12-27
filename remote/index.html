@@ -165,7 +165,7 @@
         <a href="#pairSection">Vincular</a>
         <a href="#pkgUpdatesSection">Atualizações</a>
       </nav>
-      <div class="beta">Interface 0.27 · Beta</div>
+      <div class="beta">Interface 0.28 · Beta</div>
     </header>
     <main>
       <div class="intro">
@@ -182,7 +182,7 @@
         <div class="bx-cockpit-main">
           <div class="bx-cockpit-head">
             <span class="bx-kicker">BX COMMAND CENTER · PRÓXIMA GERAÇÃO</span>
-            <span class="bx-version-chip">INTERFACE v0.27</span>
+            <span class="bx-version-chip">INTERFACE v0.28</span>
           </div>
           <h2>Escolha sua rota.</h2>
           <p class="bx-cockpit-sub">Escolha uma rota, acompanhe as etapas e abra somente a ferramenta necessária.</p>
@@ -192,7 +192,7 @@
               <h3 id="bxModeTitle" aria-live="polite">BX Native</h3>
               <span class="bx-mode-state" id="bxModeState">Em desenvolvimento</span>
             </div>
-            <p id="bxModeDescription">Preparação da conexão PS4 e iPhone.</p>
+            <p id="bxModeDescription">Preparação da conexão nativa com o PS4.</p>
             <div class="bx-step-progress-row">
               <span>PREPARAÇÃO · MARCAÇÕES MANUAIS</span>
               <span id="bxModeProgress">0 de 4 etapas marcadas manualmente</span>
@@ -228,8 +228,6 @@
         <small>Atalhos para testes e configurações</small>
       </div>
       <nav class="bx-quicknav" aria-label="Escolha o que deseja fazer">
-        <a href="#noMacPlay"><span class="bx-quick-icon" aria-hidden="true">▶</span><span><strong>Jogar sem Mac</strong><small>Teste com aplicativo Remote Play no iPhone</small></span></a>
-        <a href="./gateway.html"><span class="bx-quick-icon" aria-hidden="true">▣</span><span><strong>Gateway Android</strong><small>Avaliar um celular antigo como ponte experimental</small></span></a>
         <a href="#pairSection"><span class="bx-quick-icon" aria-hidden="true">⌁</span><span><strong>Conectar PS4</strong><small>Vínculo HTTPS e diagnóstico independente</small></span></a>
         <a href="#pkgUpdatesSection"><span class="bx-quick-icon" aria-hidden="true">↓</span><span><strong>Atualizar BX</strong><small>Consulte e baixe o PKG oficial</small></span></a>
       </nav>
@@ -371,119 +369,12 @@
           </select>
           <p class="field-note" id="routeNote">A escolha orienta os próximos testes; ainda não muda o caminho de vídeo.</p>
           <div class="callout">O servidor atual apenas testa controles com um <strong>console simulado</strong>. Para imagem e áudio do PS4 precisamos integrar o Remote Play nativo ao gateway.</div>
-          <details class="relay-config" id="realAvTest">
-            <summary>Testar imagem e áudio reais do PS4 — primeira etapa</summary>
-            <p class="field-note">A confirmação do vínculo BX v0.19 não inicia uma sessão Remote Play. Para testar vídeo e som dos jogos, use primeiro o Remote Play nativo do PS4 com um cliente compatível na mesma rede.</p>
-            <ol class="pair-steps" aria-label="Teste de vídeo e áudio do PS4">
-              <li>Feche o PKG BX-REMOTE-PLAY usando o menu PS e deixe o PS4 ligado. Em <strong>Configurações → Configurações de conexão do Uso remoto</strong>, habilite o Uso remoto. Confira o recurso Remote Play Enabler do GoldHEN, se necessário.</li>
-              <li>Em <strong>Adicionar dispositivo</strong>, obtenha o PIN temporário do Remote Play. <strong>Ele não é o código de oito dígitos do vínculo BX.</strong> Nunca envie esse PIN ou sua conta aqui.</li>
-              <li>No Mac ou computador <strong>na mesma rede local do PS4</strong>, abra um cliente Chiaki compatível e registre o console usando esse PIN. A versão Chiaki-NG-Web precisa de um proxy Node local que acesse o console por TCP/UDP; um site público distante não alcança automaticamente o IP privado do seu PS4.</li>
-              <li>Abra um jogo com o PKG BX fechado. Verifique se o Chiaki mostra <strong>imagem em movimento e som</strong>. Esse é o teste real inicial; o transporte ainda não está integrado ao player BX.</li>
-            </ol>
-            <p class="field-note"><a href="https://github.com/CSystem77/Chiaki-NG-Web" target="_blank" rel="noopener noreferrer">Cliente Chiaki-NG-Web (código e instalação)</a> · <a href="https://chiaki-ng.github.io/chiaki-ng/setup/configuration/" target="_blank" rel="noopener noreferrer">Configuração do Remote Play no PS4</a> · <a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/REAL-AV-TEST-PLAN.md" target="_blank" rel="noopener noreferrer">Plano de teste BX</a></p>
-            <p class="field-note">O cliente externo tem sua própria sessão e políticas de dados. Prefira instalação local para não compartilhar informações do console com terceiros.</p>
-          </details>
-          <section class="media-config" id="androidGatewaySection" aria-labelledby="androidGatewayTitle">
-            <span class="bx-flag warning">ANDROID ANTIGO · COMPATIBILIDADE EM TESTES</span>
-            <h3 id="androidGatewayTitle">BX Android Gateway — segunda opção sem Mac</h3>
-            <p class="field-note">Já temos um aplicativo de diagnóstico v0.2 para Android 7+, que verifica memória, codecs e leituras pontuais de bateria e temperatura. A central funciona mesmo sem saber o modelo do seu celular. A transmissão PS4 → Android → iPhone ainda não foi implementada.</p>
-            <div class="toolbar-left">
-              <a class="action primary" href="./gateway.html">Abrir central Android</a>
-              <a class="action plain" href="https://github.com/CT7-BX/BX-REMOTE-PLAY/actions/workflows/android-gateway-build.yml" target="_blank" rel="noopener noreferrer">Ver compilação do APK experimental</a>
-            </div>
-            <p class="field-note">O Chrome Android não oferece a captura de tela web necessária neste cenário; o futuro gateway deverá solicitar permissão pelo Android. O APK atual diagnostica hardware e testa o HTTPS público sob pedido, sem transmitir jogos.</p>
-          </section>
-          <section class="media-config" id="noMacPlay" aria-labelledby="noMacHeading">
-            <span class="bx-flag ready">CLIENTE EXTERNO · SEM MAC</span>
-            <h3 id="noMacHeading">Jogar no iPhone sem Mac — teste do Remote Play real</h3>
-            <p class="field-note">A opção para jogar agora usando só PS4 e iPhone é um <strong>cliente Remote Play nativo no celular</strong>. Ela testa imagem, áudio e controle reais sem Mac. O BX ainda não é esse cliente; o vídeo aparecerá no aplicativo externo, não neste site.</p>
-            <p class="field-note">No PS4: ative <strong>Configurações → Configurações de conexão do Uso remoto → Habilitar Uso remoto</strong>. No iPhone e no PS4, use inicialmente a mesma rede Wi-Fi. Não compartilhe PIN, conta ou chaves de registro conosco.</p>
-            <div class="toolbar-left">
-              <a class="action primary" href="https://apps.apple.com/br/app/ps-remote-play/id1436192460" target="_blank" rel="noopener noreferrer">PS Remote Play — gratuito, exige conta PSN</a>
-              <a class="action plain" href="https://streamingdv.github.io/mirrorplay/index" target="_blank" rel="noopener noreferrer">PXPlay para iPhone — cliente alternativo</a>
-            </div>
-            <p class="field-note">O app oficial normalmente exige uma conta PlayStation e condições de firmware compatíveis; em um PS4 com GoldHEN, isso pode impedir o vínculo. O PXPlay oferece registro local e configurações próprias, mas não há garantia de compatibilidade com a sua versão do console. Não atualize o firmware só para este teste.</p>
-            <p class="field-note">Se um desses clientes conseguir transmitir o jogo, saberemos que o PS4 oferece Remote Play real. A integração da mesma sessão ao BX precisa de um cliente e transporte de mídia próprios, ainda em desenvolvimento.</p>
-          </section>
-          <section class="media-config" aria-labelledby="p2pHeading" id="p2pSection">
-            <span class="bx-flag warning">TESTE EXPERIMENTAL · REQUER MAC</span>
-            <h3 id="p2pHeading">Receber imagem do Mac — teste P2P real</h3>
-            <p class="field-note"><strong>Primeiro caminho para testar imagem real no BX:</strong> abra o Chiaki em um Mac conectado ao PS4, escolha a janela para compartilhar com sua autorização e receba o vídeo aqui, pelo WebRTC. O Mac precisa permanecer ligado durante este teste; o PKG v0.25 não envia imagem sozinho.</p>
-            <p class="field-note"><a class="action plain" href="./bridge.html" target="_blank" rel="noopener noreferrer">Abrir transmissor no Mac</a></p>
-            <label class="field" for="p2pRoomCode">Código privado da transmissão (64 caracteres)</label>
-            <input id="p2pRoomCode" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Cole o código exibido no Mac" aria-describedby="p2pStatus">
-            <div class="toolbar-left" style="margin-top:11px">
-              <button class="action primary" id="p2pJoin" type="button">Receber imagem</button>
-              <button class="action plain" id="p2pLeave" type="button" disabled>Desconectar</button>
-              <button class="action plain" id="p2pAudio" type="button" disabled>Ativar áudio</button>
-            </div>
-            <p class="field-note" id="p2pStatus" role="status" aria-live="polite">Nenhuma sessão P2P conectada. Primeiro compartilhe a janela do Chiaki no Mac.</p>
-            <div class="bx-input-test" aria-label="Teste independente de controles WebRTC">
-              <span class="bx-flag warning">CANAL DE CONTROLES · TESTE ENTRE NAVEGADORES</span>
-              <p class="field-note">O iPhone pode enviar os botões virtuais ou do controle físico ao navegador do Mac pelo mesmo WebRTC. <strong>Esta etapa apenas verifica a chegada dos comandos e sua confirmação; ainda não controla o Chiaki nem o PS4.</strong></p>
-              <div class="toolbar-left">
-                <button class="action primary" id="p2pInputEnable" type="button" disabled>Iniciar teste de controles</button>
-              </div>
-              <p id="p2pInputStatus" role="status" aria-live="polite">Conecte uma sessão P2P para habilitar o canal de comandos.</p>
-            </div>
-            <p class="field-note">O código é temporário, não é um PIN PSN e não deve ser publicado. O servidor somente negocia a conexão, sem gravar a tela. Para o primeiro teste use a mesma rede Wi-Fi. Sem servidor TURN, outras redes ou CGNAT podem impedir a conexão. O áudio da janela depende do navegador do Mac.</p>
-            <p class="field-note"><strong>Importante:</strong> os controles virtuais do BX não controlam o Chiaki nesta etapa; somente a imagem e o áudio capturados podem chegar aqui.</p>
-          </section>
-          <section class="media-config" aria-labelledby="p2pHeading" id="p2pSection">
-            <h3 id="p2pHeading">Teste de imagem real — Mac → iPhone</h3>
-            <p class="field-note"><strong>Este é o caminho disponível para o próximo teste com imagem real dentro do BX.</strong> Primeiro conecte o PS4 ao Chiaki no Mac. Depois, compartilhe somente a janela do Chiaki e receba a imagem aqui pelo WebRTC.</p>
-            <ol class="pair-steps" aria-label="Etapas do teste de imagem">
-              <li>No Mac, abra o Chiaki-NG e confirme que a imagem do seu PS4 aparece nele.</li>
-              <li><a href="./bridge.html" target="_blank" rel="noopener noreferrer">Abra o transmissor BX no Mac</a> e escolha a janela do Chiaki quando o navegador pedir autorização.</li>
-              <li>Copie o código temporário gerado no Mac e cole no campo abaixo, no iPhone ou neste navegador.</li>
-              <li>Toque em <strong>Receber imagem</strong>. Se houver áudio na captura, toque em <strong>Ativar áudio</strong>.</li>
-            </ol>
-            <label class="field" for="p2pRoomCode">Código privado temporário (64 caracteres)</label>
-            <input id="p2pRoomCode" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Cole aqui o código exibido no Mac" aria-describedby="p2pStatus">
-            <div class="toolbar-left" style="margin-top:11px">
-              <button class="action primary" id="p2pJoin" type="button">Receber imagem</button>
-              <button class="action plain" id="p2pLeave" type="button" disabled>Desconectar</button>
-              <button class="action plain" id="p2pAudio" type="button" disabled>Ativar áudio</button>
-            </div>
-            <p class="field-note" id="p2pStatus" role="status" aria-live="polite">Aguardando o transmissor do Mac. Nenhuma imagem foi recebida ainda.</p>
-            <p class="field-note"><strong>Limite deste teste:</strong> o Mac precisa ficar ligado e com o Chiaki conectado ao PS4. A imagem é capturada pelo próprio navegador, com sua autorização; o Worker só troca a sinalização e não grava nem retransmite o vídeo. Este modo não funciona com o Mac desligado e ainda não envia os controles do BX ao PS4.</p>
-            <p class="field-note">Use primeiro os dois aparelhos na mesma rede Wi-Fi. Sem servidor TURN, algumas redes móveis/CGNAT podem bloquear a conexão P2P. Nunca publique o código privado da transmissão.</p>
-            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/NEXT-IMAGE-TEST.md" target="_blank" rel="noopener noreferrer">Abrir roteiro completo do próximo teste de imagem</a></p>
-          </section>
-          <section class="media-config" aria-labelledby="mediaHeading" id="mediaSection">
-            <span class="bx-flag warning">REQUER SERVIDOR DE MÍDIA</span>
-            <h3 id="mediaHeading">Vídeo e áudio reais — gateway (beta)</h3>
-            <p class="field-note">O BX pode reproduzir um fluxo WebRTC/WHEP de um gateway <strong>já ligado a uma fonte real</strong>. O vínculo HTTPS do PKG não transmite mídia, e o Worker BX-REMOTE-LINK não é um servidor WHEP.</p>
-            <label class="field" for="mediaConnectionMode">Como deseja testar?</label>
-            <select id="mediaConnectionMode" aria-describedby="mediaBridgeStatus">
-              <option value="setup" selected>Não tenho gateway — mostrar o que falta</option>
-              <option value="whep">Já tenho um servidor WHEP funcional</option>
-            </select>
-            <div id="mediaNoGateway">
-              <strong>Sem fonte de mídia conectada</strong>
-              <p class="field-note">Não há endereço automático para preencher. O PKG v0.25 e o Worker fazem pareamento, mas ainda não capturam nem encaminham vídeo e áudio dos jogos.</p>
-              <p class="field-note">Para verificar a transmissão real do PS4 agora, use um cliente Remote Play compatível (Chiaki-NG) na mesma rede do console. Para assistir dentro do BX, precisamos desenvolver e hospedar a ponte entre Remote Play e WebRTC.</p>
-              <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/REAL-AV-TEST-PLAN.md" target="_blank" rel="noopener noreferrer">Abrir procedimento de teste com PS4 real</a></p>
-            </div>
-            <div id="mediaGatewayFields" hidden>
-            <label class="field" for="mediaEndpoint">Endereço HTTPS do seu gateway WHEP</label>
-            <input id="mediaEndpoint" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-              placeholder="https://seu-gateway.example/live/whep" aria-describedby="mediaBridgeStatus">
-            <label class="field" for="mediaToken">Token do gateway (opcional; não é o código do PS4)</label>
-            <input id="mediaToken" type="password" autocomplete="off" spellcheck="false"
-              placeholder="Credencial de mídia, se exigida">
-            <div class="toolbar-left" style="margin-top:11px">
-              <button class="action primary" id="mediaConnect" type="button">Conectar vídeo</button>
-              <button class="action plain" id="mediaDisconnect" type="button" disabled>Desconectar</button>
-              <button class="action plain" id="mediaResume" type="button" disabled>Ativar áudio</button>
-            </div>
-            </div>
-            <p class="field-note" id="mediaBridgeStatus" role="status" aria-live="polite" data-state="idle">Aguardando um gateway de mídia real. O PKG não envia a imagem dos jogos.</p>
-            <p class="field-note" id="mediaHealth" role="region" aria-label="Métricas de áudio e vídeo" aria-live="off" data-video="no" data-audio="no">Sem dados reais recebidos. Nenhuma fonte de vídeo ou áudio foi confirmada.</p>
-            <p class="field-note">O contador acima informa quadros realmente decodificados e bytes de áudio WebRTC recebidos. Não prova que a fonte seja um PS4 nem que o som esteja audível.</p>
-            <p class="field-note">Sem gateway próprio? <a href="https://chiaki.csphere.fr/" target="_blank" rel="noopener noreferrer">Abrir Chiaki-NG-Web</a> (cliente externo de terceiros, em outra aba). Ele utiliza seu próprio proxy de Remote Play e não fornece automaticamente uma URL WHEP para o BX.</p>
-            <p class="field-note"><a href="https://github.com/CT7-BX/BX-REMOTE-PLAY/blob/main/docs/REAL-MEDIA-GATEWAY.md" target="_blank" rel="noopener noreferrer">Entenda como conectar o vídeo real e o que falta</a>.</p>
-          </section>
+          
+          
+          
+          
+          
+          
           <h3>Diagnóstico</h3>
           <section class="media-config" id="systemDiagnostics" aria-labelledby="systemDiagnosticsTitle">
             <h3 id="systemDiagnosticsTitle">Verificação rápida do BX</h3>
@@ -687,16 +578,12 @@
   <script src="./game-core.js?v=0.10"></script>
   <script src="./media-source-core.js?v=0.23"></script>
   <script src="./game.js?v=0.27"></script>
-  <script src="./media-whep.js?v=0.21"></script>
-  <script src="./media-controls.js?v=0.23"></script>
   <script src="./pair-client.js?v=0.29"></script>
   <script src="./first-tests.js"></script>
   <script src="./pkg-updates.js?v=0.21"></script>
   <script src="./native-updates.js?v=0.01"></script>
   <script src="./health-center.js?v=0.01"></script>
   <script src="./input-transport.js?v=0.27"></script>
-  <script src="./bridge-p2p.js?v=0.27"></script>
-  <script src="./p2p-viewer.js?v=0.27"></script>
   <script src="./site-ui.js?v=0.22"></script>
   <script src="./diagnostics.js?v=0.25"></script>
   <script src="./command-center.js?v=0.30"></script>
