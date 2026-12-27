@@ -1,7 +1,7 @@
 /* BX Command Center v0.34
- * Progressive enhancement; not a Remote Play implementation.
- * No credentials, pairing codes, controller state or private network access.
- * Checklists reflect user-confirmed prep only; never a connection claim.
+ * BX Native launcher and preparation summary.
+ * Actual Remote Play media runs in the isolated BX Native player origin.
+ * No credentials, pairing codes or private network access are read here.
  */
 (function (root, factory) {
   "use strict";
