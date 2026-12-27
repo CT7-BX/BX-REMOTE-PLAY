@@ -1,6 +1,9 @@
-# BX-REMOTE-PLAY — PKG PS4 v0.25 (experimental)
+# BX-REMOTE-PLAY — PKG PS4 v0.26 (experimental)
 
-## v0.25 — conexões mais estáveis e novo HUD
+## v0.26 — QR Code nativo e vínculo pelo iPhone
+
+O PKG agora gera o QR Code na própria tela VideoOut do PS4, contendo somente a URL pública do painel e o PIN temporário de oito dígitos. Ao escanear com a câmera do iPhone, o painel abre e envia o PIN automaticamente; o PIN é removido da barra de endereço antes da solicitação. O iPhone serve apenas para a etapa de pareamento, nunca como cliente de vídeo, áudio ou controle. O vínculo continua exigindo aprovação explícita pelo controle no PS4 e expira conforme o prazo do servidor.
+
 
 O painel VideoOut ganhou um indicador de **saúde HTTPS** que distingue recuperação da rede, etapas confirmadas e falhas. O desenho segue leve, usando os próprios pixels do PS4, sem fontes externas e sem renderizar quadros idênticos.
 

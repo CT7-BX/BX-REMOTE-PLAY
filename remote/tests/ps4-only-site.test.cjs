@@ -11,7 +11,8 @@ test("public interface is PS4-only and contains no mixed-device routes", () => {
   assert.match(html, /Central BX Native/);
   assert.match(html, /Vincular o PS4/);
   assert.match(html, /Atualização do PKG nativo/);
-  assert.doesNotMatch(html, /iPhone|iPad|MacBook|Chiaki|Android Gateway|simulador|P2P|WHEP|Gateway Android|celular/i);
+  assert.match(html, /iPhone/); // only the camera/browser QR step
+  assert.doesNotMatch(html, /iPhone[^.]{0,80}(?:stream|vídeo|áudio|controle)|(?:stream|vídeo|áudio|controle)[^.]{0,80}iPhone|iPad|MacBook|Chiaki|Android Gateway|simulador|P2P|WHEP|Gateway Android/i);
   assert.doesNotMatch(html, /getDisplayMedia|mediaDevices/);
 });
 

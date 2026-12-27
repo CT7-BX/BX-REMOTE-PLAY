@@ -13,8 +13,9 @@ test("PS4-only site exposes the native pairing controls and no device bridge", (
     assert.ok(html.includes('id="' + id + '"'), id);
   }
   assert.match(html, /PS4 ONLY/);
-  assert.match(html, /aplicativo BX no PS4/);
-  assert.doesNotMatch(html, /iPhone|MacBook|Chiaki|Android|simulador|P2P|WHEP|celular/i);
+  assert.match(html, /QR Code do PKG|aplicativo BX no PS4/);
+  assert.match(html, /iPhone/); // camera/browser is permitted only for QR pairing
+  assert.doesNotMatch(html, /iPhone[^.]{0,80}(?:stream|vídeo|áudio|controle)|(?:stream|vídeo|áudio|controle)[^.]{0,80}iPhone|MacBook|Chiaki|Android|simulador|P2P|WHEP|Gateway/i);
   assert.match(html, /src="\.\/pair-core\.js/);
   assert.match(html, /src="\.\/pair-client\.js/);
 });

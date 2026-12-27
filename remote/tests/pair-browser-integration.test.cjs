@@ -7,7 +7,7 @@ const game = require("../pair-core.js");
 
 const script = readFileSync(resolve(__dirname, "../pair-client.js"), "utf8");
 
-function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.workers.dev") {
+function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.workers.dev", search = "") {
   const nodes = new Map();
   const dispatched = [];
   const windowHandlers = new Map();
@@ -31,6 +31,8 @@ function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.wo
   nodes.get("pairEndpoint").value = endpoint;
   nodes.get("pairCode").value = "12345678";
   const window = {
+    location: { search, pathname: "/remote/", hash: "" },
+    history: { replaceState(_state, _title, url) { window.location.search = ""; window.location.cleaned = url; } },
     BXPairCore: game,
     addEventListener(name, callback) { windowHandlers.set(name, callback); },
     dispatchEvent(event) { dispatched.push(event); }
@@ -44,6 +46,7 @@ function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.wo
     setTimeout: (fn, ms) => setTimeout(fn, ms === 1250 || ms === 2500 ? 0 : ms),
     clearTimeout,
     fetch: fetchMock,
+    URLSearchParams,
     CustomEvent: class {
       constructor(type, { detail }) { this.type = type; this.detail = detail; }
     }
