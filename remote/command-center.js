@@ -1,4 +1,4 @@
-/* BX Command Center v0.33
+/* BX Command Center v0.34
  * Progressive enhancement; not a Remote Play implementation.
  * No credentials, pairing codes, controller state or private network access.
  * Checklists reflect user-confirmed prep only; never a connection claim.
@@ -28,13 +28,10 @@
   function resolveRoute(id) {
     return ROUTES.find(route => route.id === id) || ROUTES[0];
   }
-  function connectionSummary({backendState, pairStatus, mediaSource, pkgVersion} = {}) {
+  function connectionSummary({backendState, pkgVersion} = {}) {
     const status = backendState === "ok" ? "Diagnóstico BX disponível" :
       backendState === "failed" ? "Diagnóstico BX indisponível" :
         "Diagnóstico BX não verificado";
-    // Do not treat a simulated relay or media attachment as native PS4.
-    const approved = typeof pairStatus === "string" &&
-      pairStatus.startsWith("Vínculo aprovado com o PS4 (HTTP).");
     const media = "Player BX Native disponível";
     const version = typeof pkgVersion === "string" &&
       /^v\d{1,3}\.\d{1,3}(?:\.\d{1,3})?/.test(pkgVersion)
