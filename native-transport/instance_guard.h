@@ -1,6 +1,6 @@
 /* BX transport instance guard v4.
  * Atomic mkdir/rmdir avoids advisory file-lock syscalls that may fail on
- * particular PS4 /data filesystem implementations.
+ * particular PS4 /data filesystem implementations. This path is shared by the installer and both transport launch modes.
  * Old regular-file markers are removed only when their mtime proves they
  * predate this boot. Current-boot and unknown markers fail closed.
  */
