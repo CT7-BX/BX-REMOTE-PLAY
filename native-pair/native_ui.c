@@ -6,6 +6,7 @@
  */
 #include "native_ui.h"
 #include "native_diag.h"
+#include "qrcodegen.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -40,6 +41,8 @@ typedef struct BXScreen {
     char stage[48];
     char hint[84];
     char code[12];
+    uint8_t qr[qrcodegen_BUFFER_LEN_MAX];
+    int qr_size;
     unsigned progress;
     enum BXDiagnosticLevel level;
 } BXScreen;
@@ -255,14 +258,23 @@ static void draw_frame(uint32_t *dst) {
     }
     fill(dst,628,558,1182,2,border);
     text(dst,630,582,"CODIGO TEMPORARIO",3,muted,26);
-    if(ui.code[0]) {
-        rounded(dst,628,628,616,115,18,color(18,55,43));
-        text(dst,652,645,ui.code,10,teal,8);
-        text(dst,1298,666,"DIGITE NO IPHONE",3,rose,23);
+    if(ui.code[0] && ui.qr_size > 0) {
+        int qx=650, qy=610, scale=4, quiet=4, x, y;
+        int box=(ui.qr_size+quiet*2)*scale;
+        rounded(dst,qx-7,qy-7,box+14,box+14,8,color(250,250,250));
+        for(y=0;y<ui.qr_size;++y)
+            for(x=0;x<ui.qr_size;++x)
+                if(qrcodegen_getModule(ui.qr,x,y))
+                    fill(dst,qx+(x+quiet)*scale,qy+(y+quiet)*scale,
+                         scale,scale,color(5,5,8));
+        text(dst,930,646,"ESCANEIE COM IPHONE",3,rose,27);
+        text(dst,930,690,"ABRE O PAINEL BX",3,white,25);
+        text(dst,930,734,"E SOLICITA O VINCULO",2,muted,30);
+        text(dst,930,770,ui.code,4,teal,12);
     } else {
         rounded(dst,628,628,616,115,18,surface);
         text(dst,654,662,"AGUARDANDO CODIGO",4,muted,22);
-        text(dst,1292,667,"VINCULE PELO SITE",2,muted,24);
+        text(dst,1292,667,"VINCULO PELO SITE",2,muted,24);
     }
 
     /* Recovery guidance always comes from a bounded local stage mapping. */
@@ -365,6 +377,8 @@ void bx_ui_stage(const char *stage) {
 }
 void bx_ui_code(const char *code) {
     char next[sizeof(ui.code)]={0};
+    char url[160];
+    uint8_t temp[qrcodegen_BUFFER_LEN_MAX];
     size_t i;
     if(!ui.ready)return;
     if(code && strlen(code)==8) {
@@ -373,6 +387,17 @@ void bx_ui_code(const char *code) {
     }
     if(strcmp(ui.code,next)==0)return;
     memcpy(ui.code,next,sizeof(next));
+    ui.qr_size=0;
+    memset(ui.qr,0,sizeof(ui.qr));
+    if(next[0]) {
+        snprintf(url,sizeof(url),
+            "https://ct7-bx.github.io/BX-REMOTE-PLAY/remote/?pair=%s",next);
+        if(qrcodegen_encodeText(url,temp,ui.qr,qrcodegen_Ecc_LOW,
+             1,10,qrcodegen_Mask_AUTO,false))
+            ui.qr_size=qrcodegen_getSize(ui.qr);
+    }
+    memset(temp,0,sizeof(temp));
+    memset(url,0,sizeof(url));
     draw();
 }
 void bx_ui_shutdown(void) {
