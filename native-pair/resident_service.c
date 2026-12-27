@@ -21,6 +21,7 @@
 #define ENABLED_PATH "/data/bx-remote-service.enabled"
 #define STOP_PATH "/data/bx-remote-service.stop"
 #define CONFIG_PATH "/user/data/bx-remote-pair.cfg"
+#define CONFIG_FALLBACK "/data/bx-remote-pair.cfg"
 #define REPORT_PATH "/data/bx-remote-service-report.txt"
 #define MAX_RESPONSE 256
 
@@ -66,6 +67,11 @@ static int config_read(BXPairConfig *config) {
     size_t n;
     FILE *f=fopen(CONFIG_PATH,"rb");
     int valid=0;
+    /* Match the foreground PKG: the private config may live in either
+     * user/data or data. Without this fallback, the resident ELF exits
+     * immediately even when the PKG itself can read the same config.
+     */
+    if(!f) f=fopen(CONFIG_FALLBACK,"rb");
     if(!f) return 0;
     n=fread(buffer,1,sizeof(buffer)-1,f);
     if(!ferror(f) && n>0 && n<sizeof(buffer)-1) {
