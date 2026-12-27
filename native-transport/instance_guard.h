@@ -17,6 +17,7 @@
 #include <unistd.h>
 #define BX_GUARD_PATH "/data/bx-rp-transport.running"
 #define BX_GUARD_MAGIC "BXLOCK3\n"
+#define BX_GUARD_MAGIC_V2 "BXLOCK2\n"
 typedef struct {int fd;} BXInstanceGuard;
 static const char *bx_guard_stage = "not_started";
 static int bx_guard_errno = 0;
