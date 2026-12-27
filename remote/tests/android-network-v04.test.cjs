@@ -46,12 +46,13 @@ test("network health checks are user initiated, bounded, async and public only",
   assert.doesNotMatch(app,/Authorization|console_token|PSN_PASSWORD|startForegroundService|createVirtualDisplay\(/);
 });
 
-test("permissions are limited to INTERNET and no streaming or private console access",()=>{
+test("Android diagnostic APK remains non-streaming and its web route is retired",()=>{
   const matches=[...manifest.matchAll(/<uses-permission\s+android:name="([^"]+)"/g)].map(x=>x[1]);
   assert.deepEqual(matches,["android.permission.INTERNET"]);
   assert.match(manifest,/usesCleartextTraffic="false"/);
   assert.doesNotMatch(app,/RECORD_AUDIO|CAMERA|ACCESS_FINE_LOCATION/);
   assert.doesNotMatch(app,/requestPermissions\(/);
-  assert.match(gateway,/APK experimental v0\.5/);
+  assert.match(gateway,/Esta página foi desativada/);
+  assert.doesNotMatch(gateway,/APK experimental|android-readiness\.js/);
   assert.match(app,/Streaming PS4 integrado ao BX: NÃO IMPLEMENTADO/);
 });
