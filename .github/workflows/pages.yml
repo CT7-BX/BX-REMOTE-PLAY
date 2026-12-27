@@ -19,30 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Stage static player files only
+      - name: Stage PS4 Native dashboard only
         run: bash .github/scripts/build-pages.sh _site
-      - name: Verify deploy content
+      - name: Verify deployed allowlist and reject legacy clients
         run: |
-          test -s _site/index.html
-          test -s _site/remote/game.js
-          test -s _site/remote/site-v2.css
-          test -s _site/remote/site-ui.js
-          test -s _site/remote/command-center.js
-          test -s _site/remote/command-center.css
-          test -s _site/remote/pkg-updates.js
-          test -s _site/remote/bridge.html
-          test -s _site/remote/gateway.html
-          test -s _site/remote/android-readiness.js
-          test -s _site/remote/bridge-p2p.js
-          test -s _site/remote/input-transport.js
-          test -s _site/remote/p2p-sender.js
-          test -s _site/remote/p2p-viewer.js
-          test -s _site/remote/media-whep.js
-          test -s _site/remote/media-controls.js
-          test -s _site/remote/media-source-core.js
-          test -s _site/remote/diagnostics.js
-          test -s _site/remote/update.txt
-          test -s _site/remote/ps4-probe.txt
+          set -euo pipefail
+          for file in index.html remote/index.html remote/game-core.js remote/pair-client.js remote/native-updates.js remote/health-center.js remote/diagnostics.js remote/site-ui.js remote/site-v2.css remote/manifest.webmanifest remote/icon.svg; do
+            test -s "_site/$file"
+          done
+          for forbidden in remote/bridge.html remote/gateway.html remote/relay-lab.html remote/bridge-p2p.js remote/p2p-sender.js remote/p2p-viewer.js remote/media-whep.js remote/android-readiness.js remote/input-transport.js; do
+            test ! -e "_site/$forbidden"
+          done
           test ! -e _site/relay/server.mjs
           test ! -e _site/ps4-agent/main.c
           test ! -e _site/.github
