@@ -1,4 +1,4 @@
 title_id=BRPM00001
-version=0.25
-sha256=775a446f344d4210872fcd73646f8d6cfe1a64c72eba9438fd149ef09d6f3cf1
-pkg_url=https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/download/pair-test-v0.25/BX-REMOTE-PLAY-Pair-Test-v0.25.pkg
+version=0.27
+sha256=c6407e0fd561d32edadcb77a9f861e42dd4716a9249baa3feabda16c27a77eae
+pkg_url=https://github.com/CT7-BX/BX-REMOTE-PLAY/releases/download/pair-test-v0.27/BX-REMOTE-PLAY-Pair-Test-v0.27.pkg
