@@ -4,6 +4,12 @@ Objetivo: PS4 → iPhone/Android na LAN e pela internet, sem PC/Mac ou celular
 em casa como ponte. O PKG instala um processo separado que encaminha o
 Remote Play nativo do console. Não captura a GPU nem altera BX-HEN.
 
+## Atualização R6 — bloqueio atômico compatível com /data (27/12/2026)
+
+O instalador e o transporte passam a usar `mkdir`/`rmdir` atômicos como trava compartilhada, em vez de depender de `fcntl`/`flock no sistema de arquivos `/data` do PS4. Marcadores regulares das versões antigas só são removidos quando o horário comprova que são anteriores ao boot atual. Marcadores do boot atual e tipos desconhecidos são preservados por segurança; se houver marcador antigo ativo/ambíguo, reinicie o PS4 normalmente antes de tentar novamente. Uma queda do processo pode deixar o diretório de trava até o próximo boot; o código falha fechado em vez de permitir duas instâncias.
+
+O PKG R6 é uma tentativa de correção de instalação. Build e testes em host não comprovam comportamento em console físico.
+
 ## Atualização Beta R4 — diagnóstico local e protocolo de reparo (08/12/2026)
 
 O instalador BRPM00002 **v0.04** passa a ler os relatórios locais do transporte, da trava e da instalação para gerar `/data/bx-rp-health-report.txt`. O arquivo mostra um código e uma ação segura sugerida, sem chaves ou logs completos. O site oferece análise local desse arquivo e procura automaticamente a release nativa mais recente (sem instalar no console).
