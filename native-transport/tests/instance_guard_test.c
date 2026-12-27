@@ -3,6 +3,7 @@
 #include "../instance_guard.h"
 #include <assert.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/wait.h>
 #include <utime.h>
 static void write_raw(const char *path,const char *text){
