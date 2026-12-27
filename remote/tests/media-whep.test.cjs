@@ -187,53 +187,13 @@ test("received video frames prevent the missing-video warning", async () => {
   receiver.stop();
 });
 
-test("main screen exposes WHEP controls separately from HTTP pairing and WSS simulator", () => {
+test("main screen launches BX Native instead of exposing the retired WHEP gateway", () => {
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.match(html, /id="mediaSection"/);
-  assert.match(html, /id="mediaEndpoint"/);
-  assert.match(html, /id="mediaToken"[^>]+type="password"|id="mediaToken"/);
-  assert.match(html, /id="mediaDisconnect"/);
-  assert.match(html, /id="mediaConnectionMode"/);
-  assert.match(html, /id="mediaGatewayFields" hidden/);
-  assert.match(html, /id="mediaNoGateway"/);
-  assert.match(html, /<video[^>]+autoplay muted playsinline/);
-  assert.match(html, /Sem fonte de mídia conectada/);
-  assert.match(html, /id="realAvTest"/);
-  assert.match(html, /id="mediaHealth"/);
-  assert.match(html, /não é o código de oito dígitos/);
-  assert.match(html, /Chiaki-NG-Web/);
-  assert.match(html, /src="\.\/media-whep\.js(?:\?v=[\d.]+)?"/);
-  assert.match(html, /src="\.\/media-controls\.js(?:\?v=[\d.]+)?"/);
-  assert.match(html, /o Worker BX-REMOTE-LINK não é um servidor WHEP/);
-  assert.match(html, /id="pairSection"/);
-  assert.match(html, /id="relaySection"/);
+  assert.ok(html.includes('id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
+  assert.match(html,/Player BX Native/);
+  assert.match(html,/id="streamVideo"/);
+  for(const id of ["mediaSection","mediaEndpoint","mediaToken","mediaDisconnect","mediaConnectionMode",
+    "mediaGatewayFields","mediaNoGateway","realAvTest","mediaHealth"])
+    assert.equal(html.includes('id="'+id+'"'),false,id);
+  assert.doesNotMatch(html,/media-controls\.js|media-whep\.js|whep-receiver\.js/);
 });
-
-// Headers arriving do not mean the SDP body has finished arriving.
-for (const cancel of [false, true]) {
-  test(`WHEP stalled SDP body ${cancel ? "cancels promptly" : "times out"} and releases session`, { timeout: 1000 }, async () => {
-    const peer = new FakePeer(), calls = [];
-    let bodyStarted;
-    const reading = new Promise(resolve => { bodyStarted = resolve; });
-    const receiver = createReceiver({
-      endpoint: base, requestTimeoutMs: 30,
-      createPeer: () => peer, createStream: () => new FakeStream(),
-      fetcher: async (url, options) => {
-        calls.push({ url, options });
-        if (options.method === "DELETE") return { status: 200 };
-        return { ...goodResponse(), text: () => {
-          bodyStarted();
-          return new Promise(() => {}); // Ignores AbortSignal deliberately.
-        } };
-      }
-    });
-    const started = receiver.start();
-    const rejected = assert.rejects(started, cancel ? /cancelled/ : /gateway_timeout/);
-    await reading;
-    if (cancel) receiver.stop();
-    await rejected;
-    assert.equal(peer.closed, true);
-    assert.equal(peer.remoteDescription, undefined);
-    assert.equal(calls.filter(call => call.options.method === "DELETE").length, 1);
-  });
-}
