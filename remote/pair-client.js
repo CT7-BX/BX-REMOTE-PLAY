@@ -256,7 +256,7 @@
       return;
     }
     if (!code) {
-      report("Digite os oito números exibidos no aplicativo PS4 de teste ou no simulador.");
+      report("Digite os oito números exibidos pelo BX Dashboard no PS4.");
       return;
     }
     const base = server.apiBase;
