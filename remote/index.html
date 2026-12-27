@@ -161,7 +161,6 @@
       <div class="wordmark">BX-<strong>REMOTE</strong>-PLAY</div>
       <nav class="bx-toplinks" aria-label="Acessos rápidos">
         <a href="#stage" aria-current="page">Player</a>
-        <a href="#p2pSection">Teste de imagem</a>
         <a href="#pairSection">Vincular</a>
         <a href="#pkgUpdatesSection">Atualizações</a>
       </nav>
@@ -368,7 +367,7 @@
             <option value="remote">Outra rede (relay)</option>
           </select>
           <p class="field-note" id="routeNote">A escolha orienta os próximos testes; ainda não muda o caminho de vídeo.</p>
-          <div class="callout">O servidor atual apenas testa controles com um <strong>console simulado</strong>. Para imagem e áudio do PS4 precisamos integrar o Remote Play nativo ao gateway.</div>
+          <div class="callout">O simulador não comprova funcionamento no console. A integração nativa de imagem, áudio e comandos ainda precisa ser validada no PS4.</div>
           
           
           
@@ -385,7 +384,7 @@
             </div>
             <p id="diagnosticsStatus" role="status" aria-live="polite">Nenhuma verificação executada.</p>
             <div id="diagnosticsOutput" class="bx-diag-results" role="group" aria-label="Resultados do diagnóstico"></div>
-            <p class="field-note">Um servidor configurado não comprova que o PS4 está online. Para testar a comunicação real, faça o vínculo e use <strong>Testar comunicação PS4 ↔ celular</strong>.</p>
+            <p class="field-note">Um servidor configurado não comprova que o PS4 está online. Para testar a comunicação real, faça o vínculo e use <strong>Testar comunicação do serviço PS4</strong>.</p>
           </section>
           <ul class="progress-list">
             <li><span class="indicator" id="gamepadIndicator"></span><span id="gamepadLabel">Controle físico não identificado</span></li>
@@ -395,7 +394,7 @@
           </ul>
           <details class="relay-config" id="firstTestsSection">
             <summary>Primeiros testes — checklist e diagnóstico</summary>
-            <p class="field-note">Preparação para testes no PS4 físico. O vídeo real depende de gateway; o PKG precisa de novos testes físicos. Os itens abaixo são marcados por você e não significam validação automática.</p>
+            <p class="field-note">Preparação para testes no PS4 físico. O vídeo real depende da integração nativa; o PKG precisa de novos testes físicos. Os itens abaixo são marcados por você e não significam validação automática.</p>
             <div class="first-tests-steps">
               <label><input type="checkbox" data-test-step> PS4 com GoldHEN ativo e BX Dashboard v0.25 instalado</label>
               <label><input type="checkbox" data-test-step> Servidor HTTPS/WSS protegido configurado, com tokens privados</label>
@@ -415,7 +414,7 @@
           </details>
           <details class="relay-config" id="pairSection">
             <summary>Vincular PS4 — conexão experimental</summary>
-            <p class="field-note"><strong>Comunicação independente PS4 ↔ celular (v0.25):</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste não exige Mac e não transmite vídeo ou áudio; apenas valida um pré-requisito da ponte nativa.</p>
+            <p class="field-note"><strong>Comunicação independente do serviço nativo PS4 (v0.25):</strong> com o serviço ELF atualizado e iniciado manualmente no PS4, após aprovar o vínculo você verá aqui se a porta local TCP 9295 do Remote Play respondeu. Esse teste não exige Mac e não transmite vídeo ou áudio; apenas valida um pré-requisito da ponte nativa.</p>
             <p class="field-note">Pode testar o pareamento HTTP com o BX Dashboard v0.25 no PS4 ou com um console simulado. A interface nativa já foi confirmada em hardware, mas a ligação não transmite jogos. A aprovação do vínculo não habilita vídeo, áudio ou controle real.</p>
             <ol class="pair-steps" aria-label="Passos de vinculação">
               <li>Abra o <strong>BX Dashboard v0.25</strong> no PS4, com a configuração privada pronta.</li>
@@ -440,7 +439,7 @@
             </div>
             <p class="field-note" id="pairStatus" role="status" aria-live="polite">Sem solicitação de vínculo. Abra o aplicativo PS4 de teste ou o simulador para gerar um código.</p>
             <div class="toolbar-left" style="margin-top:11px">
-              <button class="action plain" type="button" id="bridgeProbeRequest" disabled>Testar comunicação PS4 ↔ celular</button>
+              <button class="action plain" type="button" id="bridgeProbeRequest" disabled>Testar comunicação do serviço PS4</button>
             </div>
             <p class="field-note" id="bridgeProbeStatus" role="status" aria-live="polite">Para testar a resposta do serviço residente sem Mac, vincule o console e aprove pelo DualShock. Este teste não transmite vídeo ou som.</p>
           </details>
