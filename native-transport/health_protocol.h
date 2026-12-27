@@ -109,8 +109,8 @@ static void bx_health_write(const char *path,const BXHealth *h){
  fprintf(f,"BX health protocol v1\ncode=%d\naction=%s\n",h->code,bx_health_action(h->code));
  if(h->phase[0])fprintf(f,"phase=%s\n",h->phase);
  if(h->build[0])fprintf(f,"build=%s\n",h->build);
- if(h->guard_stage[0])fprintf(f,"guard_stage=%s\\n",h->guard_stage);
- if(h->guard_errno)fprintf(f,"guard_errno=%d\\n",h->guard_errno);
+ if(h->guard_stage[0])fprintf(f,"guard_stage=%s\n",h->guard_stage);
+ if(h->guard_errno)fprintf(f,"guard_errno=%d\n",h->guard_errno);
  fprintf(f,"install_status=%d\nprivacy=redacted\nauto_fix=only_safe_temp_cleanup\n",h->installation_status);
  fclose(f);
 }
