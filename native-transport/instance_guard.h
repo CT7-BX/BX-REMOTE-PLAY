@@ -68,7 +68,7 @@ static int bx_instance_acquire(BXInstanceGuard *guard,const char *path){
         bx_guard_set_error("validate_marker",0);
         if(bytes!=(off_t)sizeof(magic)||lseek(fd,0,SEEK_SET)<0||
            read(fd,magic,sizeof(magic))!=(ssize_t)sizeof(magic)||
-           memcmp(magic,BX_GUARD_MAGIC,sizeof(magic))!=0){
+           (memcmp(magic,BX_GUARD_MAGIC,sizeof(magic))!=0&&memcmp(magic,BX_GUARD_MAGIC_V2,sizeof(magic))!=0)){
             saved_errno=errno;close(fd);
             bx_guard_set_error("unknown_marker",saved_errno);return -1;
         }
