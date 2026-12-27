@@ -77,8 +77,8 @@
     select,input{display:block;width:100%;border:1px solid #625363;border-radius:9px;padding:11px 12px;background:#100f16;color:#eee}
     .field-note{font-size:.76rem;color:#9f939f;margin:5px 0 10px}
     #pairServerStatus{padding:11px 12px;border:1px solid #785361;border-radius:10px;background:#211822;color:#fff4f5;line-height:1.55;min-height:3.2em}
-    #pairServerStatus[data-relay-check="ok"]{border-color:#498769;color:#a9f2c8}
-    #pairServerStatus[data-relay-check="failed"],#pairServerStatus[data-relay-check="invalid"]{border-color:#c36b77;color:#ffd8de}
+    #pairServerStatus[data-bx-check="ok"]{border-color:#498769;color:#a9f2c8}
+    #pairServerStatus[data-bx-check="failed"],#pairServerStatus[data-bx-check="invalid"]{border-color:#c36b77;color:#ffd8de}
     #pairCheck:disabled{opacity:.78;cursor:progress}
 
     .media-config{margin:18px 0 3px;padding:14px;border:1px solid #674656;border-radius:12px;background:#17171e}
@@ -449,7 +449,7 @@
     var current = 0;
     var controller = null;
     function message(state, text) {
-      status.dataset.relayCheck = state;
+      status.dataset.bxCheck = state;
       status.textContent = text;
     }
     function cancel() {
@@ -545,7 +545,7 @@
   <script src="./game-core.js?v=0.10"></script>
   <script src="./media-source-core.js?v=0.23"></script>
   <script src="./game.js?v=0.28"></script>
-  <script src="./pair-client.js?v=0.31"></script>
+  <script src="./pair-client.js?v=0.32"></script>
   <script src="./first-tests.js"></script>
   <script src="./pkg-updates.js?v=0.21"></script>
   <script src="./native-updates.js?v=0.01"></script>
