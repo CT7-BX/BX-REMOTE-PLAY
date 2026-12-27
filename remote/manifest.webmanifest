@@ -1,7 +1,7 @@
 {
   "name": "BX-REMOTE-PLAY",
-  "short_name": "BX Remote",
-  "description": "Interface de controle experimental para PS4; transmissão em desenvolvimento.",
+  "short_name": "BX Native",
+  "description": "Painel nativo e exclusivo para PS4.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
