@@ -7,7 +7,7 @@ Projeto dedicado ao **BX Native para PS4**. Este repositório não deve misturar
 ## Escopo obrigatório
 
 - O PS4 é a única plataforma-alvo e o único equipamento de validação.
-- A solução final deve usar o serviço BX Native, sem Mac, iPhone, Android, Chiaki, P2P de terceiros, simuladores ou gateways externos.
+- A solução final deve usar o serviço BX Native no PS4, sem clientes de streaming para Mac/iPhone/Android, Chiaki, P2P de terceiros, simuladores ou gateways externos. O iPhone pode ser usado exclusivamente como câmera/navegador para ler o QR temporário de pareamento; não é cliente de jogo nem recebe a transmissão.
 - O site é um painel de vínculo, atualização e diagnóstico para uso no fluxo PS4; não é apresentado como cliente de streaming.
 - Pareamento, resposta HTTPS ou porta TCP acessível não comprovam sessão de jogo.
 - Vídeo, áudio e comandos só serão considerados funcionais depois de teste real no PS4.
