@@ -16,7 +16,7 @@ jobs:
           node-version: "24"
       - name: Syntax-check active PS4 dashboard scripts
         run: |
-          node --check remote/game-core.js
+          node --check remote/pair-core.js
           node --check remote/pair-client.js
           node --check remote/native-updates.js
           node --check remote/health-center.js
