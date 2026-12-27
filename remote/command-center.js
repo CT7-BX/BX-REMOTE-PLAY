@@ -135,8 +135,8 @@
     const pair = $("pairStatus");
     const pkg = $("pkgLatestVersion");
     const info = core.connectionSummary({
-      backendState:health?.dataset.bxCheck === "ok" ? "ok" :
-        health?.dataset.bxCheck === "failed" ? "failed" : "unknown",
+      backendState:health?.dataset.relayCheck === "ok" ? "ok" :
+        health?.dataset.relayCheck === "failed" ? "failed" : "unknown",
       pairStatus:pair?.textContent || "",
       pkgVersion:pkg?.textContent || "",
       mediaSource:window.BXRemotePlayer?.activeMediaSource?.() || null
