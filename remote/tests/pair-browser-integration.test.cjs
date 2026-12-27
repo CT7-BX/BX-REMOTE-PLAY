@@ -31,7 +31,7 @@ function browserWith(fetchMock, endpoint = "https://bx-remote-link.4rt949zpj8.wo
   nodes.get("pairEndpoint").value = endpoint;
   nodes.get("pairCode").value = "12345678";
   const window = {
-    BXRemoteGame: game,
+    BXPairCore: game,
     addEventListener(name, callback) { windowHandlers.set(name, callback); },
     dispatchEvent(event) { dispatched.push(event); }
   };
