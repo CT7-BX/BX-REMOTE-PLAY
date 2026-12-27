@@ -207,14 +207,14 @@
     $("qualityNote").textContent =
       "Meta " + choice.height + "p, " + choice.fps + " fps, até " +
       (choice.kbps / 1000).toFixed(1) +
-      " Mb/s. Ainda não muda a imagem: falta o gateway Remote Play.";
+      " Mb/s. Para transmitir, abra o Player BX Native e ajuste a qualidade nele.";
   }
 
   function updateRoute() {
     const choices = {
-      auto: "Preferir acesso direto quando possível; usar relay se necessário (planejado).",
-      lan: "Na mesma rede, a meta é usar caminho direto para reduzir atrasos (pendente).",
-      remote: "Em outra rede, o PS4 precisará de saída autenticada e relay/TURN (pendente)."
+      auto: "Use Automático no Player BX Native para escolher a rota disponível.",
+      lan: "Na mesma rede, o modo Direto experimental pode ser selecionado no Player BX Native.",
+      remote: "Em outra rede, use Automático no Player BX Native."
     };
     $("routeNote").textContent = choices[route.value] || choices.auto;
   }
