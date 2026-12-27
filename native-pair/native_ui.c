@@ -1,5 +1,5 @@
 /*
- * BX-REMOTE-PLAY native PS4 dashboard v0.25.
+ * BX-REMOTE-PLAY native PS4 dashboard v0.26.
  * Real RGB CPU framebuffer via OpenOrbis VideoOut, not the website, a
  * notification overlay, or a screenshot. No external fonts/graphics assets.
  * Fail open: pairing remains usable when the display cannot initialize.
