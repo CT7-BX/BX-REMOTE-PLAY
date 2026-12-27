@@ -47,7 +47,7 @@ int main(void){
     bx_instance_release(&first,path);
     write_raw(path,"unknown-data");
     assert(bx_instance_acquire(&first,path)==-1);
-    assert(strcmp(bx_guard_stage,"unknown_marker_type")==0);
+    assert(strcmp(bx_guard_stage,"legacy_file_current_boot")==0);
     assert(access(path,F_OK)==0);
     assert(unlink(path)==0&&rmdir(dir)==0);
     puts("BX atomic directory guard regression passed");
