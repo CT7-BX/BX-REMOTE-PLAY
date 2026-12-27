@@ -36,7 +36,8 @@ test("main page clearly launches the deployed BX Native player for real video", 
   assert.match(html, /PS4 não conectado/);
   assert.match(html, /Player BX Native/);
   assert.ok(html.includes('id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
-  assert.match(html, /decodificador próprios do serviço BX/);
+  assert.match(html, /central de preparação/);
+  assert.match(html, /player dedicado do serviço BX/);
   assert.match(engine, /RTT BX/);
   assert.doesNotMatch(engine, /localStorage|sessionStorage/);
   assert.doesNotMatch(html, /autoplay.*https?:\/\/.*video/);
