@@ -24,7 +24,7 @@ jobs:
       - name: Verify deployed allowlist and reject legacy clients
         run: |
           set -euo pipefail
-          for file in index.html remote/index.html remote/game-core.js remote/pair-client.js remote/native-updates.js remote/health-center.js remote/diagnostics.js remote/site-ui.js remote/site-v2.css remote/manifest.webmanifest remote/icon.svg; do
+          for file in index.html remote/index.html remote/pair-core.js remote/pair-client.js remote/native-updates.js remote/health-center.js remote/diagnostics.js remote/site-ui.js remote/site-v2.css remote/manifest.webmanifest remote/icon.svg; do
             test -s "_site/$file"
           done
           for forbidden in remote/bridge.html remote/gateway.html remote/relay-lab.html remote/bridge-p2p.js remote/p2p-sender.js remote/p2p-viewer.js remote/media-whep.js remote/android-readiness.js remote/input-transport.js; do
