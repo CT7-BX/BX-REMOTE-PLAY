@@ -275,7 +275,7 @@
           <div class="toolbar">
             <div class="toolbar-left">
               <button class="action primary" id="fullscreenBtn" type="button">⛶ Tela cheia</button>
-              <button class="action plain" id="toggleTouch" type="button">◎ Controles</button>
+              <button class="action plain" id="toggleTouch" type="button" hidden>◎ Controles</button>
             </div>
             <div class="toolbar-right">
               <span class="tag" id="padStatus" role="status">Detectando controle…</span>
@@ -318,7 +318,7 @@
             </div>
             <p class="field-note">O download não instala o pacote automaticamente. Siga o procedimento de instalação exibido no PS4.</p>
           </details>
-          <div class="panel-row">
+          <div class="panel-row" hidden>
             <div>
               <label class="field" for="touchMode">Controles na tela</label>
               <select id="touchMode">
@@ -348,13 +348,13 @@
               <p class="field-note" id="qualityNote">Predefinição futura; ainda não altera a transmissão.</p>
             </div>
           </div>
-          <label class="field" for="connectionRoute">Conexão BX</label>
-          <select id="connectionRoute">
+          <label class="field" for="connectionRoute" hidden>Conexão BX</label>
+          <select id="connectionRoute" hidden>
             <option value="auto">Automático</option>
             <option value="lan">Rede local (mesma internet)</option>
             <option value="remote">Acesso pela internet</option>
           </select>
-          <p class="field-note" id="routeNote">A seleção ainda não altera o caminho de transmissão.</p>
+          <p class="field-note" id="routeNote" hidden>A rota é configurada no Player BX Native.</p>
           <div class="callout">O player de transmissão já está disponível no serviço BX Native. A sessão depende do pacote e da configuração corretos no PS4.</div>
           <h3>Diagnóstico do serviço</h3>
           <section class="media-config" id="systemDiagnostics" aria-labelledby="systemDiagnosticsTitle">
@@ -546,7 +546,7 @@
   <script src="./controller-core.js"></script>
   <script src="./game-core.js?v=0.10"></script>
   <script src="./media-source-core.js?v=0.23"></script>
-  <script src="./game.js?v=0.28"></script>
+  <script src="./game.js?v=0.29"></script>
   <script src="./pair-client.js?v=0.32"></script>
   <script src="./first-tests.js"></script>
   <script src="./pkg-updates.js?v=0.21"></script>
