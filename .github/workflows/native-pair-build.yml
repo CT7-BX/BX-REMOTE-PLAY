@@ -46,6 +46,9 @@ jobs:
             native-pair/pair_retry.c native-pair/tests/pair_retry_test.c -o /tmp/bx-pair-retry
           /tmp/bx-pair-retry
           cc -std=c11 -Wall -Wextra -Werror -pedantic \
+            native-pair/qrcodegen.c native-pair/tests/qr_pair_test.c -o /tmp/bx-qr-pair
+          /tmp/bx-qr-pair
+          cc -std=c11 -Wall -Wextra -Werror -pedantic \
             native-pair/update_manifest.c native-pair/tests/update_manifest_test.c -o /tmp/bx-update-manifest
           /tmp/bx-update-manifest
           cc -std=c11 -Wall -Wextra -Werror -pedantic \
