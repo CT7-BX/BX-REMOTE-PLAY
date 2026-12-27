@@ -9,7 +9,7 @@ MAIN = (ROOT/"main.c").read_text()
 UI = (ROOT/"native_ui.c").read_text()
 DIAG = (ROOT/"native_diag.c").read_text()
 MAKE = (ROOT/"Makefile").read_text()
-WORKFLOW = (ROOT/"../.github/workflows/native-pair-ota-release.yml").read_text()
+WORKFLOW = (ROOT/"../.github/workflows/native-pair-build.yml").read_text()\nRELEASE = (ROOT/"../.github/workflows/native-pair-ota-release.yml").read_text()
 
 class ConnectionV025(unittest.TestCase):
     def test_retries_only_safe_calls(self):
@@ -33,8 +33,8 @@ class ConnectionV025(unittest.TestCase):
         self.assertIn("VERSION := 0.27", MAKE)
         self.assertIn("$(OUT)/pair_retry.o", MAKE)
         self.assertIn("native-pair/pair_retry.c native-pair/tests/pair_retry_test.c",WORKFLOW)
-        self.assertIn("tag=pair-test-v$version", WORKFLOW)
-        self.assertIn("sha256sum -c -", WORKFLOW)
+        self.assertIn("tag=pair-test-v$version", RELEASE)
+        self.assertIn("sha256sum -c -", RELEASE)
 
 if __name__=="__main__":
     unittest.main()
