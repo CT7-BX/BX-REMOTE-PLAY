@@ -108,15 +108,15 @@ A pipeline [Build PS4 Probe](https://github.com/CT7-BX/BX-REMOTE-PLAY/actions/wo
 node --test remote/tests/*.test.cjs
 ```
 
-A leitura do DualShock 4 depende do navegador; validar fisicamente no Safari do iPhone e no MacBook.
+A leitura e o envio de comandos precisam ser validados no ambiente de execução do PS4.
 
 ## Próximos marcos
 
 1. Testar leitura real de botões e analógicos nos dispositivos.
 2. Investigar captura de vídeo/áudio e entrada de controles no PS4 com GoldHEN.
-3. Implementar um agente PS4 ou gateway Remote Play com sessão autenticada e transporte de mídia.
+3. Consolidar o agente nativo do PS4 com sessão autenticada e transporte de mídia, sem gateway externo.
 4. Criar sinalização/relay seguro, necessário para conexão entre redes em cenários como CGNAT.
-5. Validar ponta a ponta controle e vídeo no iPhone e MacBook.
+5. Validar ponta a ponta imagem, áudio e comandos no PS4 físico.
 
 O **GitHub Pages** hospeda apenas o front-end; não substitui o servidor de relay e não permite conexão direta automática ao PS4.
 
@@ -135,7 +135,7 @@ Há um gerador local que cria um par de configurações privadas para PS4 e back
 
 ### Primeiros testes físicos
 
-Use o [roteiro de testes no PS4 e no iPhone/Mac](docs/FIRST-HARDWARE-TESTS.md) para testar primeiro o PKG de diagnóstico HTTPS e depois o PKG de pareamento experimental. A interface tem checklist e relatório local sem credenciais; nenhum vídeo do console foi transmitido ou validado ainda.
+Use o roteiro de testes físicos do PS4 para testar primeiro o PKG de diagnóstico HTTPS e depois o PKG de pareamento experimental. A interface tem checklist e relatório local sem credenciais; nenhum vídeo do console foi transmitido ou validado ainda.
 
 ## Servidor BX-REMOTE-LINK experimental (Cloudflare)
 
