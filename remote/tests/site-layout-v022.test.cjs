@@ -11,36 +11,31 @@ const theme = fs.readFileSync(path.join(ROOT, "site-v2.css"), "utf8");
 const logic = fs.readFileSync(path.join(ROOT, "site-ui.js"), "utf8");
 const native = fs.readFileSync(path.resolve(ROOT, "../native-pair/native_ui.c"), "utf8");
 
-test("same branded theme is applied to player and Mac source page", () => {
-  assert.match(html, /href="\.\/site-v2\.css\?v=0\.27"/);
-  assert.match(bridge, /href="\.\/site-v2\.css\?v=0\.27"/);
-  assert.match(bridge, /<body class="bridge-page">/);
-  assert.match(html, /Interface 0\.26/);
-  assert.match(bridge, /Imagem real/);
+test("main BX page keeps its theme and legacy Mac route is retired", () => {
+  assert.match(html, /href="\.\/site-v2\.css\?v=0\.29"/);
+  assert.match(html, /Interface 0\.34/);
+  assert.match(bridge, /Esta página foi desativada/);
+  assert.match(bridge, /BX Native/);
+  assert.doesNotMatch(bridge, /site-v2\.css|bridge-page|startShare|roomCode/);
   assert.match(theme, /\.bx-quicknav/);
-  assert.match(theme, /body\.bridge-page \.bridge-metrics/);
   assert.match(theme, /@media\(max-width:720px\)/);
   assert.match(theme, /prefers-reduced-motion/);
   assert.match(theme, /:focus-visible/);
 });
 
-test("quick actions point to existing sections, with no fake PS4 media promises", () => {
-  for (const id of ["stage", "noMacPlay", "pairSection", "pkgUpdatesSection"]) {
+test("quick actions open the real BX Native player and expose no retired alternatives", () => {
+  for (const id of ["stage", "pairSection", "pkgUpdatesSection", "openNativePlayer"]) {
     assert.match(html, new RegExp('id="' + id + '"'));
-    assert.match(html, new RegExp('href="#' + id + '"'));
   }
+  assert.ok(html.includes('href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
   assert.match(html, /streaming direto dos jogos ainda está em desenvolvimento/i);
   assert.match(html, /id="streamVideo"/);
   assert.match(html, /id="touchOverlay"/);
   assert.match(html, /id="bridgeProbeRequest"/);
-  assert.ok(html.includes('href="./gateway.html"'));
-  assert.match(html, /id="androidGatewaySection"/);
-  assert.match(html, /id="mediaEndpoint"/);
-  assert.match(html, /id="p2pRoomCode"/);
-  assert.match(bridge, /id="startShare"/);
-  assert.match(bridge, /id="stopShare"/);
-  assert.match(bridge, /id="copyCode"/);
-  assert.match(bridge, /id="roomCode"/);
+  assert.doesNotMatch(html, /href="\.\/gateway\.html"|href="\.\/bridge\.html"/);
+  assert.doesNotMatch(html, /id="androidGatewaySection"|id="mediaEndpoint"|id="p2pRoomCode"/);
+  assert.match(bridge, /Esta página foi desativada/);
+  assert.doesNotMatch(bridge, /id="startShare"|id="stopShare"|id="copyCode"/);
   assert.match(native, /LIVE STATUS/);
   assert.match(native, /STATUS NAO E PROVA DE VIDEO/);
 });
