@@ -25,7 +25,7 @@
     if (bridgeController) bridgeController.abort();
     bridgeController = null;
     bridgeBusy = false;
-    if ($("bridgeProbeRequest")) $("bridgeProbeRequest").textContent = "Testar comunicação PS4 ↔ celular";
+    if ($("bridgeProbeRequest")) $("bridgeProbeRequest").textContent = "Testar serviço residente no PS4";
   }
   function resetBridge() {
     cancelBridgeRequest();
@@ -175,7 +175,7 @@
         if (current === bridgeSerial) {
           bridgeBusy = false;
           bridgeController = null;
-          bridgeButton.textContent = "Testar comunicação PS4 ↔ celular";
+          bridgeButton.textContent = "Testar serviço residente no PS4";
           bridgeButton.disabled = !bridgeToken || Date.now() >= bridgeDeadline;
         }
       }
@@ -256,7 +256,7 @@
       return;
     }
     if (!code) {
-      report("Digite os oito números exibidos no aplicativo PS4 de teste ou no simulador.");
+      report("Digite os oito números exibidos pelo aplicativo BX no PS4.");
       return;
     }
     const base = server.apiBase;
@@ -278,7 +278,7 @@
         throw new Error("INVALID_CLAIM");
       }
       claimantToken = claim.claimToken;
-      report("Aguardando aprovação pelo DualShock 4 no PS4 de teste ou pelo simulador...");
+      report("Aguardando aprovação pelo DualShock 4 no PS4...");
     } catch (error) {
       if (current === requestId) {
         report(errorMessage(error));
@@ -306,7 +306,7 @@
             bridgeDeadline = Date.now() + 110000;
             if (bridgeButton) bridgeButton.disabled = false;
             if (bridgeStatus)
-              bridgeStatus.textContent = "PS4 vinculado. Toque no botão para solicitar uma verificação diretamente ao serviço ELF, sem Mac.";
+              bridgeStatus.textContent = "PS4 vinculado. Solicite a verificação do serviço residente no próprio console.";
             claimantToken = null;
             return;
           }
