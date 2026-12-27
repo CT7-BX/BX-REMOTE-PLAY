@@ -34,7 +34,7 @@ class ConnectionV025(unittest.TestCase):
         self.assertIn("VERSION := 0.27", MAKE)
         self.assertIn("$(OUT)/pair_retry.o", MAKE)
         self.assertIn("native-pair/pair_retry.c native-pair/tests/pair_retry_test.c",WORKFLOW)
-        self.assertIn("tag=pair-test-v$version", RELEASE)
+        self.assertIn('tag="pair-test-v$version"', RELEASE)
         self.assertIn("sha256sum -c -", RELEASE)
 
 if __name__=="__main__":
