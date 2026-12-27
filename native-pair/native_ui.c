@@ -208,7 +208,7 @@ static void draw_frame(uint32_t *dst) {
     text(dst,159,43,"BX REMOTE PLAY",6,white,19);
     text(dst,161,97,"CENTRAL DE VINCULO  /  PS4 LOCAL",2,muted,50);
     stroke_card(dst,1453,47,390,57,raised,border,18);
-    text(dst,1482,63,"VERSION 0.25   BETA",3,rose,20);
+    text(dst,1482,63,"VERSION 0.26   BETA",3,rose,20);
     fill(dst,70,146,1773,2,border);
 
     text(dst,79,187,"CENTRAL DO CONSOLE",5,white,28);
