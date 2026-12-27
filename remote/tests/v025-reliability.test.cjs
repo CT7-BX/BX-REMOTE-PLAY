@@ -98,18 +98,14 @@ test("Android v0.4 reads hardware on demand and keeps report through rotation",(
   assert.doesNotMatch(manifest,/android.permission.RECORD_AUDIO|android.permission.CAMERA/);
 });
 
-test("iPhone can share the exact public Android page without any pairing data",()=>{
+test("iPhone main page no longer exposes the retired Android gateway",()=>{
   const gateway=source("remote/gateway.html");
-  const script=source("remote/android-readiness.js");
   const home=source("remote/index.html");
-  assert.match(gateway,/id="androidShareLink"/);
-  assert.match(gateway,/id="androidShareStatus"/);
-  assert.match(gateway,/id="androidManualLink"/);
-  assert.match(gateway,/android-readiness\.js\?v=0\.26/);
-  assert.match(script,/navigator\.share\(/);
-  assert.match(script,/navigator\.clipboard\.writeText\(url\)/);
-  assert.match(script,/new URL\("\.\/gateway\.html", window\.location\.href\)/);
-  assert.doesNotMatch(script,/localStorage|sessionStorage|Authorization/);
-  assert.match(home,/Interface 0\.26/);
+  assert.match(gateway,/Esta página foi desativada/);
+  assert.match(gateway,/BX Native/);
+  assert.doesNotMatch(gateway,/androidShareLink|androidShareStatus|androidManualLink|android-readiness\.js/);
+  assert.doesNotMatch(home,/href="\.\/gateway\.html"|androidGatewaySection/);
+  assert.match(home,/Player BX Native/);
+  assert.match(home,/Interface 0\.34/);
   assert.match(home,/diagnostics\.js\?v=0\.25/);
 });
