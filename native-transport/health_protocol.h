@@ -59,8 +59,7 @@ static int bx_health_read(const char *path,char *buf,size_t cap){
 static BXHealth bx_health_from_reports(const char *transport,const char *guard,const char *install){
  BXHealth h={.code=BX_HEALTH_UNKNOWN,.installation_status=-1};
  char temp[32],status[48];
- if(install&&bx_health_value(install,"status",status,sizeof(status))){
-   if(strcmp(status,"never_started")){
+ if(install&&bx_health_value(install,"guard_stage",h.guard_stage,sizeof(h.guard_stage))) {\n   if(bx_health_value(install,"guard_errno",temp,sizeof(temp)))h.guard_errno=atoi(temp);\n }\n if(guard&&bx_health_value(guard,"stage",h.guard_stage,sizeof(h.guard_stage))) {\n   if(bx_health_value(guard,"os_error",temp,sizeof(temp)))h.guard_errno=atoi(temp);\n }\n if(install&&bx_health_value(install,"status",status,sizeof(status))){\n   if(strcmp(status,"never_started")){
      if(bx_health_value(install,"status_code",temp,sizeof(temp)))h.installation_status=atoi(temp);
      h.code=!strcmp(status,"installed")?BX_HEALTH_INSTALLED_PENDING_START:BX_HEALTH_INSTALL_FAILED;
      /* A successful installation does not prove a stream is active.
@@ -68,7 +67,7 @@ static BXHealth bx_health_from_reports(const char *transport,const char *guard,c
      return h;
    }
  }
- if(guard&&bx_health_value(guard,"stage",h.guard_stage,sizeof(h.guard_stage))) {\n   if(bx_health_value(guard,"os_error",temp,sizeof(temp)))h.guard_errno=atoi(temp);\n }\n if(guard&&bx_health_value(guard,"phase",temp,sizeof(temp))){\n   if(!strcmp(temp,"already_running")){h.code=BX_HEALTH_ALREADY_RUNNING;return h;}
+ if(guard&&bx_health_value(guard,"phase",temp,sizeof(temp))){\n   if(!strcmp(temp,"already_running")){h.code=BX_HEALTH_ALREADY_RUNNING;return h;}
    if(!strcmp(temp,"legacy_lock_needs_restart")||!strcmp(temp,"legacy_or_unknown_marker")){h.code=BX_HEALTH_LEGACY_LOCK;return h;}
    if(!strcmp(temp,"guard_filesystem_error")){h.code=BX_HEALTH_INSTALL_FAILED;return h;}
  }
