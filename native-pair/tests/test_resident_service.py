@@ -13,6 +13,8 @@ class ResidentPrototypeTests(unittest.TestCase):
         self.assertIn('"/data/bx-remote-service.enabled"', SERVICE)
         self.assertIn('"/data/bx-remote-service.stop"', SERVICE)
         self.assertIn('"/user/data/bx-remote-pair.cfg"', SERVICE)
+        self.assertIn('"/data/bx-remote-pair.cfg"', SERVICE)
+        self.assertIn("if(!f) f=fopen(CONFIG_FALLBACK,\\\"rb\\\")", SERVICE)
         self.assertIn("if (!enabled())", SERVICE)
         self.assertIn("if (!config_read(&config))", SERVICE)
         self.assertIn("while(enabled() && agent.enabled)", SERVICE)
