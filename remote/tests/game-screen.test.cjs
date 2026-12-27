@@ -31,13 +31,16 @@ test("player has video seam and both native and CSS fullscreen controls", () => 
   assert.match(engine, /navigator\.wakeLock/);
 });
 
-test("player clearly discloses lack of real PS4 streaming", () => {
+test("main page clearly launches the deployed BX Native player for real video", () => {
   assert.match(html, /Nenhum sinal de vídeo/);
   assert.match(html, /PS4 não conectado/);
-  assert.match(html, /console simulado/);
-  assert.match(engine, /RTT relay/);
+  assert.match(html, /Player BX Native/);
+  assert.ok(html.includes('id="openNativePlayer" href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
+  assert.match(html, /decodificador próprios do serviço BX/);
+  assert.match(engine, /RTT BX/);
   assert.doesNotMatch(engine, /localStorage|sessionStorage/);
   assert.doesNotMatch(html, /autoplay.*https?:\/\/.*video/);
+  assert.doesNotMatch(html, /iframe.*bx-native-stream/);
 });
 
 test("relay session discards stale socket callbacks and clears sequence", () => {
