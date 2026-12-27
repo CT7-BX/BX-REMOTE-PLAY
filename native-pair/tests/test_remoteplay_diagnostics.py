@@ -41,7 +41,7 @@ class RemotePlayDiagnosticsTests(unittest.TestCase):
         self.assertIn('$(OUT)/remoteplay_probe.o', MAKE)
         self.assertIn('remoteplay_probe.h', MAKE)
         self.assertIn("VERSION := 0.26", MAKE)
-        self.assertIn("CURRENT_UPDATE_MINOR 25u", MAIN)
+        self.assertIn("CURRENT_UPDATE_MINOR 26u", MAIN)
         self.assertIn("$(OUT)/bx_remote_service.elf", MAKE)
         self.assertIn("bx-remote-service.elf", MAKE)
 
