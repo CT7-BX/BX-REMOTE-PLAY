@@ -186,7 +186,7 @@
     stopHealthCheck();
     cancelActiveClaim();
     $("pairClaim").disabled = false;
-    $("pairServerStatus").dataset.relayCheck = "not_tested";
+    $("pairServerStatus").dataset.bxCheck = "not_tested";
     $("pairServerStatus").textContent = "Endereço alterado. Teste novamente o servidor.";
     report("Servidor alterado. Solicitação anterior cancelada.");
   });
@@ -199,13 +199,13 @@
     stopHealthCheck();
     const current = healthRequestId;
     if (!server) {
-      target.dataset.relayCheck = "invalid";
+      target.dataset.bxCheck = "invalid";
       target.textContent = "Endereço inválido. Informe HTTPS; HTTP só em localhost.";
       return;
     }
     const button = $("pairCheck");
     button.disabled = true;
-    target.dataset.relayCheck = "not_tested";
+    target.dataset.bxCheck = "not_tested";
     target.textContent = "Verificando o servidor HTTPS de vínculo...";
     const controller = new AbortController();
     activeHealthController = controller;
@@ -227,15 +227,15 @@
       }
       if (info.pairingBackend === "cloudflare-durable-object" &&
           info.configured !== true) {
-        target.dataset.relayCheck = "unconfigured";
+        target.dataset.bxCheck = "unconfigured";
         target.textContent = "BX-REMOTE-LINK online. Falta adicionar a chave privada do console em Cloudflare → bx-remote-link → Variables and Secrets.";
         return;
       }
-      target.dataset.relayCheck = "ok";
+      target.dataset.bxCheck = "ok";
       target.textContent = "Servidor HTTPS de vínculo acessível. O PS4 precisa do PKG configurado; vídeo, áudio e controles reais ainda não estão disponíveis.";
     } catch (error) {
       if (current !== healthRequestId) return;
-      target.dataset.relayCheck = "failed";
+      target.dataset.bxCheck = "failed";
       target.textContent = error?.name === "AbortError"
         ? "Tempo esgotado. Confira a rede e o endereço HTTPS."
         : "Não foi possível verificar o servidor. Confira o endereço, HTTPS e origem autorizada.";
