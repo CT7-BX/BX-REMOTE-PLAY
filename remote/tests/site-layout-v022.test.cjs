@@ -28,7 +28,7 @@ test("quick actions open the real BX Native player and expose no retired alterna
     assert.match(html, new RegExp('id="' + id + '"'));
   }
   assert.ok(html.includes('href="https://bx-native-stream.4rt949zpj8.workers.dev/"'));
-  assert.match(html, /streaming direto dos jogos ainda está em desenvolvimento/i);
+  assert.match(html, /Player BX Native experimental/i);
   assert.match(html, /id="streamVideo"/);
   assert.match(html, /id="touchOverlay"/);
   assert.match(html, /id="bridgeProbeRequest"/);
